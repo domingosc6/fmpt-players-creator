@@ -1226,6 +1226,26 @@ Database facts learned on the way (verified against first-touch FM26 `odvl`):
   re-sorts at once, and the filter range then decides which columns move: a status
   column outside it stays put and misaligns every row. Players' filter now spans A:L
   with no sort (2026-11-14, restored to 16:47 and redone after exactly that).
+- **Club tests, three more traps (2026-11-15/16)**: `club_family` reads the OFFICIAL name
+  only (nicknames: Sporting's "Leoes" began Maritimo's "LeoesdaMadeira"), needs every
+  word on BOTH sides (FC Porto is not FC Porto Lausanne), and two different initials are
+  two clubs (A. Madrid / R. Madrid). `Clubs.same` matches whole words, not prefixes
+  ("Porto" began Rio Ave's "PorTodosVencer"). Dates of birth up to 2013 (FM27 youth).
+
+## 5i. FM27 Part 2 - current players at the legendary clubs (2026-11-16)
+
+FM27 squads at a country's own clubs with more than 10 legends in its file, B team and
+loaned-out players included (the FM name index lists a club's players by `team.id`).
+Rules in full: memory `fmpt-part2-squad-rules`. In short: only players with 5 or fewer
+changes in every file are touched; loaned-in players are their club's job; a player the
+squad sheets list at a club his FM27 history passes through is placed there; otherwise a
+non-international below the PA bar (fixed PA 120 or less, or a negative code below -75)
+is retired (no club + one PErt on 30/6/2024), and the rest go to their youth club (most
+seasons aged 15-18, B sides to the parent, season = his 17th year, CA 70-95, PA one range
+down) - in the youth tab of the club's country squad sheet AND a players-for-script row.
+Internationals need senior caps on national-football-teams with a matching date of birth.
+Changes to delete in other files: `legends/part2_delete_later.json`. Porto, Benfica and
+Sporting done; the scripts are still `work/part2_*.py` (dry run, plan, writes).
 
 ## 6. Known limitations (not converter bugs)
 

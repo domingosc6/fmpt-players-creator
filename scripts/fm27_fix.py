@@ -216,7 +216,9 @@ def dob_pos(rec):
         except UnicodeDecodeError:
             continue
         doy, year = struct.unpack_from("<HH", rec, i + 20 + n)
-        if 1850 <= year <= 2015 and year != 1900 and 1 <= doy <= 366:
+        # FM27's youngest players were born in 2011 (Kevin Ca at FC Porto); a
+        # 2015 cap left every one of them with no date of birth (2026-11-15)
+        if 1850 <= year <= 2013 and year != 1900 and 1 <= doy <= 366:
             return i + 20 + n
     return -1
 
@@ -1207,12 +1209,32 @@ def club_family(a, b, namer):
     for x in (a, b):
         e = namer.entry("team", x) or {}
         # words of 4+ letters only: FC Porto's "FCP" begins Pacos de Ferreira's
-        # "FCPF", and that made the two one club (Vitor at Pacos, 2026-11-15)
+        # "FCPF", and that made the two one club (Vitor at Pacos, 2026-11-15).
+        # The OFFICIAL name only, never the search terms: nicknames and short
+        # names are shared - Sporting's "Leoes" began Maritimo's "LeoesdaMadeira",
+        # its "Sporting" is a word of SC Braga and Ceara Sporting Club, and every
+        # one of those read as Sporting (2026-11-15)
         pools.append([ws for ws in ([w for w in club_key_words(n) if len(w) >= 4 and not w.startswith("#")]
-                                    for n in [e.get("n")] + list(e.get("t") or []) if n) if ws])
-    flat = [{w for ws in p for w in ws} for p in pools]
-    return any(ws and all(any(f.startswith(w) for f in flat[1 - k]) for w in ws)
-               for k in (0, 1) for ws in pools[k])
+                                    for n in [e.get("n")] if n) if ws])
+    # a year in the name (Felgueiras 1932, Aves 1930) says nothing about which club
+    flat = [{w for ws in p for w in ws if not w.isdigit()} for p in pools]
+    if not all(flat):
+        return False
+    # FM's short official names keep an initial that is the whole difference:
+    # A. Madrid and R. Madrid are both just "madrid" once it is dropped. Two
+    # different initials are two clubs; one side without any is still the same
+    # club (U. Leiria, FC Porto B) (2026-11-15)
+    inits = []
+    for x in (a, b):
+        n = (namer.entry("team", x) or {}).get("n") or ""
+        inits.append({w for w in norm_name(n.replace("-", " ")).replace(".", ". ").split()
+                      if w.endswith(".") and len(w) <= 3})
+    if inits[0] and inits[1] and inits[0] != inits[1]:
+        return False
+    # every word of each name begins a word of the other: FC Porto is not FC Porto
+    # Lausanne, whose extra word the old one-way test let through (2026-11-15)
+    return all(all(any(f.startswith(w) or w.startswith(f) for f in flat[1 - k]) for w in flat[k])
+               for k in (0, 1))
 
 
 def sheet_pick(by_sheet, full, short, career, now=None, namer=None, fit=None):

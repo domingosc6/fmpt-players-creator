@@ -164,7 +164,12 @@ class Clubs:
         # every distinctive word of the text begins one of the club's own words
         # (Naval 1o de Maio, SC Salgueiros): the index sometimes resolves such a
         # name to a namesake club
-        return bool(words) and bool(pool) and all(any(p.startswith(w) for p in pool) for w in words)
+        # A word must BE one of the club's words; only an abbreviation (4 letters
+        # or fewer) may begin one. A plain prefix let "Porto" begin Rio Ave's
+        # hashtag "PorTodosVencer" and "Madrid" match Atletico for Real Madrid
+        # (2026-11-15)
+        return bool(words) and bool(pool) and all(any(p == w or (len(w) <= 4 and p.startswith(w)) for p in pool)
+                                                  for w in words)
 
 
 def decide(legends, comp_rows, sheet_players, clubs, family, sheet_nation, aliases=None, sheet_slots=None):
