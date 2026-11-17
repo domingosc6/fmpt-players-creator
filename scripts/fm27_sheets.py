@@ -8,7 +8,8 @@ connector download_file_content, xlsx export). Two layouts:
 - club blocks: a club name, the row below it "Posicao | Nome | Pais/Nacionalidade",
   then one player per row until a blank row (league tabs, the Avulsos - Europa
   country tabs);
-- lists: a header row with "Jogador" (or "Nome") and "Equipa" columns (Avulsos,
+- lists: a header row with "Jogador" (or "Nome"; England writes "Player" and
+  "Team") and "Equipa" columns (Avulsos,
   Camadas Jovens, free-agent lists without an Equipa column).
 
 A youth tab is "Camadas Jovens", "CJ" or "Primavera"; a list row can also carry
@@ -62,16 +63,17 @@ def parse(path):
         head = None
         for r in range(1, min(nr, 6) + 1):
             labels = {plain(get(r, c)): c for c in range(1, nc + 1) if get(r, c)}
-            if ("jogador" in labels or "nome" in labels) and ("equipa" in labels or "clube" in labels
+            if ("jogador" in labels or "nome" in labels or "player" in labels) and ("equipa" in labels or "clube" in labels
+                                                                                    or "team" in labels
                                                              or "livres" in plain(tab)):
                 head = (r, labels)
                 break
         if head:
             r0, labels = head
-            cn = labels.get("jogador") or labels.get("nome")
-            cp = labels.get("posicao") or labels.get("posição")
-            cc = labels.get("equipa") or labels.get("clube")
-            cx = labels.get("pais") or labels.get("nacionalidade")
+            cn = labels.get("jogador") or labels.get("nome") or labels.get("player")
+            cp = labels.get("posicao") or labels.get("position")
+            cc = labels.get("equipa") or labels.get("clube") or labels.get("team")
+            cx = labels.get("pais") or labels.get("nacionalidade") or labels.get("country")
             flag_col = (cc + 1) if cc else None
             for r in range(r0 + 1, nr + 1):
                 name = get(r, cn)

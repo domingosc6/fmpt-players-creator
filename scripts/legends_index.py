@@ -40,6 +40,7 @@ import convert_edition as c          # noqa: E402
 import fm_db_people                  # noqa: E402
 import fm_names                      # noqa: E402
 import fm26_install                  # noqa: E402
+import progress                      # noqa: E402
 
 S = 4294967297
 OUT = os.path.join(ROOT, "legends", "players_index.csv")
@@ -132,6 +133,7 @@ def main(argv=None):
     namer = fm_names.Names()
     rows = []
     for f in files:
+        progress.say("indexing every record of %s", os.path.basename(f))
         got = index_file(f, types, namer)
         rows += got
         print("%-55s %6d records, %5d legends" % (os.path.basename(f), len(got),

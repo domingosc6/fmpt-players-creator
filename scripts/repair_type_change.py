@@ -21,6 +21,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fm_names
+import progress
 
 PERSON = "1"
 ROW_COL = "1853322860"
@@ -321,6 +322,7 @@ def main(argv=None):
     build = 3733
     new_ops, lines = [], []
     for u, d in sorted(victims.items(), key=lambda kv: label(kv[0], kv[1])):
+        progress.say("repeating the attribute edits of %s after his type change", label(u, d))
         cut = d["Ptyp"][0]
         redo = [(p, v[1]) for p, v in sorted(d.items()) if p != "Ptyp" and v[0] < cut]
         for name, op in redo:

@@ -1241,11 +1241,38 @@ changes in every file are touched; loaned-in players are their club's job; a pla
 squad sheets list at a club his FM27 history passes through is placed there; otherwise a
 non-international below the PA bar (fixed PA 120 or less, or a negative code below -75)
 is retired (no club + one PErt on 30/6/2024), and the rest go to their youth club (most
-seasons aged 15-18, B sides to the parent, season = his 17th year, CA 70-95, PA one range
-down) - in the youth tab of the club's country squad sheet AND a players-for-script row.
-Internationals need senior caps on national-football-teams with a matching date of birth.
-Changes to delete in other files: `legends/part2_delete_later.json`. Porto, Benfica and
-Sporting done; the scripts are still `work/part2_*.py` (dry run, plan, writes).
+seasons aged 15-18, B sides to the parent, season = his 17th year; no season at 15-18 at
+all -> his first club and season; youth CA a random 70-95 above 100 CA, else 85% of it;
+PA one range down) - in the youth tab of the club's country squad sheet AND a
+players-for-script row. The PA bar applies to seniors too. A player listed at another
+club of his history keeps his FM27 CA/PA, Season = his season there with the most league
+games (oldest on a tie). Internationals = senior OR youth caps in FM27 itself
+(`Edition.intl_caps`), placed even below the PA bar. Changes to delete in other files:
+`legends/part2_delete_later.json`. All 46 Portuguese clubs written (Porto, Benfica and
+Sporting 2026-11-16, the other 43 on 2026-11-17); the scripts are still `work/part2_*.py`
+(`part2_clubs` club list, `part2_dry` dry run + plan, `part2_write_xml`,
+`part2_cj_write` youth-tab inserts for every layout, `work/squad_sheet_ids.json` the
+spreadsheet ids).
+
+Facts learned on the way (2026-11-16/17):
+- **FM27 international caps**: `(caps, goals, youth caps, youth goals)` sit 64 bytes after
+  the run `ff ff bf 00 ea 07 bf 00 ea 07 00 00 ff ff ff ff`, which every FM27 player
+  record holds exactly once (probe file: Ronaldo 230/146/10/3).
+- **A third date-of-birth reader**, `dob_pos_sig`: a date followed 12 bytes later by
+  `03 01` and a plausible nation id at +18, taken only when exactly one place fits
+  (Tsoungui, Galcik). `Edition.names()` must NOT use it: those records lay their name
+  ids out differently and read as strangers' names (Paciencia as "Carpegianni Bruno").
+- **Youth-tab layouts**: Portugal, Spain and Italy keep a per-row ORDER FORMULA in column
+  E (`=IF(B2="";"";LET(...))`, GR 1 ... PL 10). Rows deleted or inserted by cells (not
+  whole rows) misalign it into `#REF!`: after a write, copy E2 down the whole column with
+  PASTE_FORMULA. England's tab starts at B2 in English (Player/Position/Country/Team);
+  Austria writes Nome/Clube; Avulsos tabs add Pais do Clube and are only loosely sorted.
+  A club's block is its longest run of consecutive rows (loose rows sit at the bottom),
+  and a spelling that resolves to the club itself beats a relative (Vitoria SC, not FC).
+- **Players-for-script** values are pasted as typed text: numbers and the date of birth
+  (d/m/y, pt locale) become real numbers and dates.
+- **Progress lines** (`scripts/progress.py`): every long script says which player it is
+  on, on stderr; `FMPT_QUIET=1` silences them.
 
 ## 6. Known limitations (not converter bugs)
 

@@ -95,6 +95,7 @@ import fm26_people                   # noqa: E402
 import name_rebuilt_records as nrr   # noqa: E402
 import rebuild_lost_records as rlr   # noqa: E402
 import build                         # noqa: E402
+import progress                      # noqa: E402
 
 S = 4294967297
 SEASON = 2026                       # FM27's current season, 2026/27
@@ -223,13 +224,32 @@ def dob_pos(rec):
     return -1
 
 
+def dob_pos_sig(rec):
+    """FM26/27 people whose name ids defeat both other readers (Antef Tsoungui,
+    Roland Galcik, Peixinho - 10 at the Portuguese clubs, 2026-11-16): a date
+    followed 12 bytes later by 03 01 and, at +18, a plausible nation id. Taken
+    only when exactly one place in the record fits. On 2,441 ordinary records
+    it agreed with dob_pos 2,415 times, disagreed twice, found nothing 24."""
+    hits = []
+    for at in range(len(rec) - 24):
+        if rec[at + 12] != 3 or rec[at + 13] != 1:
+            continue
+        doy, y = struct.unpack_from("<HH", rec, at)
+        if 1850 <= y <= 2013 and y != 1900 and 1 <= doy <= 366 and 0 < struct.unpack_from("<I", rec, at + 18)[0] < 200000:
+            hits.append(at)
+    return hits[0] if len(hits) == 1 else -1
+
+
 def dob_pos_any(rec):
     """dob_pos, else FM17's string-and-date scan: FM27 writes some people with
     name ids whose bytes defeat dob_pos's zero test (Abraham Marcus, Samuel Lino,
-    Schjelderup), though the date still follows the full-name string. Returns
-    (offset, found by the fallback)."""
+    Schjelderup), though the date still follows the full-name string; else
+    dob_pos_sig. Returns (offset, found by a fallback)."""
     i = dob_pos(rec)
-    return (i, False) if i >= 0 else (dob_pos17(rec), True)
+    if i >= 0:
+        return i, False
+    i = dob_pos17(rec)
+    return (i if i >= 0 else dob_pos_sig(rec)), True
 
 
 _NAME_TABLES = {}
@@ -352,7 +372,12 @@ class Edition:
         tabs = name_tables(self.ed)
         s, e = self.db.prows[d]
         rec = self.db.people[s:e]
-        i = dob_pos_any(rec)[0]
+        # not dob_pos_sig's date: it is right, but those records lay their name
+        # ids out differently and the ids read here come out as strangers'
+        # (Goncalo Paciencia as "Carpegianni Bruno", 2026-11-16)
+        i = dob_pos(rec)
+        if i < 0:
+            i = dob_pos17(rec)
         if not tabs or i < 0:
             return {}
         for k in range(i - 4, max(15, i - 140), -1):
@@ -372,6 +397,21 @@ class Edition:
         if d not in self.db.prows:
             return None, None
         return struct.unpack_from("<hh", self.db.people, self.db.prows[d][0] + 11)
+
+    CAPS_ANCHOR = bytes.fromhex("ffffbf00ea07bf00ea070000ffffffff")
+
+    def intl_caps(self, d):
+        """(caps, goals, youth caps, youth goals) - Piap, Pigl, Puia, Puig. FM27
+        only: the block sits 64 bytes after a fixed run that every FM27 player
+        record holds exactly once (521,497 of 521,497); probe file 2026-11-16,
+        Ronaldo 230/146/10/3 exact. None when the run is not there."""
+        if d not in self.db.prows:
+            return None
+        s, e = self.db.prows[d]
+        i = self.db.people.find(self.CAPS_ANCHOR, s, e)
+        if i < 0 or i + 70 > e:
+            return None
+        return struct.unpack_from("<HHBB", self.db.people, i + 64)
 
     def height(self, d):
         """Height in cm, byte 132 (user's examples 2026-11-13: Cicero 189, Adrien
@@ -1591,7 +1631,7 @@ def main(argv=None):
     people = {}                    # uid -> what squad_match needs
     st_of = {}                     # uid -> his status row
 
-    for uid, rs in legends.items():
+    for k_, (uid, rs) in enumerate(legends.items(), 1):
         d = dbid_of(uid)
         kind = "created" if uid in created else ("real" if d else "session")
         role = "staff" if uid in staff else "player"
@@ -1603,6 +1643,7 @@ def main(argv=None):
         elif last_t == 2:
             role = "player"     # created as a non-player, made a player later (Andre Cruz FM17, China FM16)
         name = _NAME.get(uid) or names.get(uid) or ""
+        progress.say("(%d/%d) fixing %s %s (%s record)", k_, len(legends), role, name or uid, kind)
         obs, st = [], GREEN
         props = {c.rec_prop(r) for r in rs}
         if kind == "session":
@@ -1948,6 +1989,7 @@ def main(argv=None):
                        "nca": last_int(ws, "Ncra"), "npa": last_int(ws, "Npta"), "job": last_int(ws, "PCJO")}
 
     # who stays, and his Comparativo row: fm27_membership (user's rules, 2026-11-14)
+    progress.say("membership: matching %d players to the Comparativo", sum(1 for p in people.values() if p["role"] != "staff"))
     namer.fetch([("team", p["club"]) for p in people.values() if p["club"]])
     club_cache = build._club_cache()
 
@@ -2029,6 +2071,7 @@ def main(argv=None):
                    for u, v in verdict.items()}, fh, ensure_ascii=False, indent=0)
     print("membership:", dict(Counter(v["how"] for v in verdict.values())))
     # staff, for the Comparativo Staff tab (matched by work/staff_membership.py)
+    progress.say("membership: matching the staff to the Staff tab")
     def other_staff():
         """Real staff the file edits only on their staff fields (chairmen, directors,
         coaches with no playing history): not legends, but rows of the Staff tab."""
@@ -2148,6 +2191,7 @@ def main(argv=None):
     if a.dry_run:
         return
 
+    progress.say("writing the fixed changes back into %s", os.path.basename(path))
     # write: head ops before each person's first change; his own playing history
     # and club spells swapped for the rebuilt ones where they were rebuilt;
     # moved records retargeted; tail ops at the very end (after every club change)

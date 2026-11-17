@@ -8,7 +8,7 @@ League (the club's nation), Editor File, Obs., FM27.
 import os, sys, json, csv, struct
 ROOT = r"C:\DBC\FMPT\fmpt-players-creator"
 sys.path[:0] = [os.path.join(ROOT, "scripts"), os.path.join(ROOT, "creator")]
-import convert_edition as c, fm_names, fm27_fix as F
+import convert_edition as c, fm_names, fm27_fix as F, progress
 
 S = 4294967297
 country = sys.argv[1] if len(sys.argv) > 1 else "Portugal"
@@ -206,6 +206,7 @@ def main():
         st = status[p["uid"]]
         if st["status"] == "dropped":
             continue                    # not in his club's squad: gone from the file
+        progress.say("preparing a Comparativo row for %s", st.get("name") or p["uid"])
         d = int(st["dbid"]) if st["dbid"] else None
         rs = recs.get(p["uid"], []) + (recs.get(str(d * S), []) if d else [])
         # positions: the database's, overruled by what the file sets

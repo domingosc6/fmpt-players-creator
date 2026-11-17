@@ -20,6 +20,7 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import fm_names
+import progress
 
 S = fm_names.UID_SCALE
 ADDR_PROP = "1094992978"
@@ -148,6 +149,7 @@ def main():
 
     out, lines, i = [], [], 0
     for w in sorted(work, key=lambda w: (w["club"], w["name"])):
+        progress.say("recreating %s (%s) as a created record", w["name"], w["club"])
         got = src.get(w["uid"]) or []
         if not got:
             lines.append((w["name"], w["club"], w["uid"], "-", 0, "NO CHANGES FOUND"))

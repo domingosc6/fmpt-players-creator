@@ -96,6 +96,7 @@ from datetime import date, timedelta
 import xml.etree.ElementTree as ET
 
 import fm_names
+import progress
 from collections import Counter, defaultdict
 
 class _Sentinels(frozenset):
@@ -2595,6 +2596,13 @@ def convert(in_path, out_path, off, shift_staff, flag_year_only, target_season=N
     staff_uids = detect_staff(changes)
     names = person_names(changes)
 
+    def who(p):
+        """A person's name for the progress lines, else his id."""
+        for u in [p] + list(members.get(p, ())):
+            if names.get(u):
+                return names[u]
+        return (namer.person(p) if namer is not None else None) or p
+
     person_recs = [(i, rec) for i, rec in enumerate(changes)
                    if rec.find('integer[@id="database_table_type"]').get("value") == PERSON_TABLE]
     rec_index = {id(rec): i for i, rec in person_recs}
@@ -2830,6 +2838,7 @@ def convert(in_path, out_path, off, shift_staff, flag_year_only, target_season=N
             if not own:
                 continue
             rebuilt_ops[p] = own
+            progress.say("rebuilding the playing history of %s (created record)", who(p))
             fee_log = []
             ops, doubled = ci.choose_repeat(
                 own, lambda o, d: ci.replay_best(o, doubled=d, trusted_build=file_build)[0])
@@ -2900,6 +2909,7 @@ def convert(in_path, out_path, off, shift_staff, flag_year_only, target_season=N
             dob_missing.append(p)
 
     for p in members:
+        progress.say("shifting the dates of %s", who(p))
         if target_season is None:
             # Uniform offset. Staff stay where they are unless --shift-staff, as in
             # target mode: managers have no anchor and the user decides on them
@@ -3067,6 +3077,7 @@ def convert(in_path, out_path, off, shift_staff, flag_year_only, target_season=N
                                         "belongs to, so its ops are shifted as written",
                                      primary, career_sketch(groups[(p, "Plhs")])))
                 continue
+            progress.say("rebuilding the playing history of %s (real record)", who(p))
             if any(u in created for u in members[p]):
                 real_skipped.append((p, "the person has both a created record and a real one "
                                         "(the legend was recreated after FM dropped him) - fix by hand",

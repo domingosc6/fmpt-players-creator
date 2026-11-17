@@ -22,6 +22,8 @@ removed, and the details behind it.
 import re
 import unicodedata
 
+import progress
+
 FM24 = 3569                           # an FM24 record that fails is asked about, not removed
 PROTECTED_FROM = 3733                 # the FM26 editor's build: edited in FM26 or FM27
 YOUTH_BORN_AFTER = (2006, 7, 1)       # 19 or younger on 1 July 2026
@@ -191,7 +193,8 @@ def decide(legends, comp_rows, sheet_players, clubs, family, sheet_nation, alias
 
     # Comparativo rows, best name tier first across every legend, one row each
     cands = []
-    for uid, L in legends.items():
+    for uid, L in progress.each(legends.items(), "checking player %s against the Comparativo and the squad sheets",
+                                lambda kv: kv[1]["name"] or kv[0]):
         names = [L["name"]] + aliases.get(uid, [])
         for r in comp_rows:
             t = max(name_tier(n, r[1]) for n in names)
@@ -300,7 +303,8 @@ def decide_staff(staff, rows, sheet_players, clubs, family, sheet_nation):
     Only head coaches get a NEW row. staff: {uid: {name, club, ca, pa, job,
     protected}}; rows: [(row number, name, role, CA, PA, team)]."""
     cands = []
-    for uid, s in staff.items():
+    for uid, s in progress.each(staff.items(), "checking staff %s against the Staff tab and the squad sheets",
+                                lambda kv: kv[1]["name"] or kv[0]):
         for n, name, _role, ca, pa, team in rows:
             t = name_tier(s["name"], name)
             if not t or not clubs.same(team, None, s["club"], family):

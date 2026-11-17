@@ -21,6 +21,7 @@ if __name__ == "__main__" and not sys.flags.utf8_mode:
     sys.exit(subprocess.call([sys.executable, "-X", "utf8"] + sys.argv))
 
 import build
+import progress
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -272,6 +273,8 @@ def main():
     for i, row in enumerate(rows):
         name = row["name"].strip()
         mode = row["mode"]
+        progress.say("(%d/%d) %s %s", i + 1, len(rows),
+                     {"create": "creating", "fix": "fixing", "retire": "retiring"}.get(mode, mode), name)
         stem = "%s (%s)" % (name, row["dbid"] or "row %d" % (i + 2)) if name in repeated else name
         out_xml = os.path.join(a.out_dir, "FMPT Legends - %s - %s.xml" % (mode, stem))
         if a.only and name not in a.only:
