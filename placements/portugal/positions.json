@@ -1,0 +1,123 @@
+{
+ "Maracás": {
+  "pos": "D C",
+  "db": 2,
+  "ratings": {
+   "DC": 20
+  },
+  "flag": ""
+ },
+ "Tiago Ferreira": {
+  "pos": "D C",
+  "db": 2,
+  "ratings": {
+   "DC": 20
+  },
+  "flag": ""
+ },
+ "Francisco Ramos": {
+  "pos": "DM, M C",
+  "db": 5.06,
+  "ratings": {
+   "DM": 18,
+   "MC": 20,
+   "AMC": 10
+  },
+  "flag": ""
+ },
+ "Alanzinho": {
+  "pos": "AM C",
+  "db": 7,
+  "ratings": {
+   "MC": 12,
+   "AML": 14,
+   "AMC": 20,
+   "ST": 14
+  },
+  "flag": ""
+ },
+ "André Ferreira": {
+  "pos": "GK, D RLC, WB RL, DM, M/AM RLC, ST",
+  "db": 1.03,
+  "ratings": {},
+  "flag": "none >=18, best 1"
+ },
+ "Caio Secco": {
+  "pos": "GK, D RLC, WB RL, DM, M/AM RLC, ST",
+  "db": 1.03,
+  "ratings": {},
+  "flag": "none >=18, best 1"
+ },
+ "Mika": {
+  "pos": "GK, D RLC, WB RL, DM, M/AM RLC, ST",
+  "db": 1.03,
+  "ratings": {},
+  "flag": "none >=18, best 1"
+ },
+ "Dinis Pinto": {
+  "pos": "D/WB R",
+  "db": 3,
+  "ratings": {
+   "DC": 12,
+   "DR": 20,
+   "MR": 17,
+   "AMR": 10,
+   "WBR": 18
+  },
+  "flag": ""
+ },
+ "Fabiano Souza": {
+  "pos": "D R",
+  "db": 3,
+  "ratings": {
+   "DC": 10,
+   "DR": 20,
+   "WBR": 16
+  },
+  "flag": ""
+ },
+ "Gilberto Batista": {
+  "pos": "D C",
+  "db": 2,
+  "ratings": {
+   "DL": 10,
+   "DC": 20,
+   "DM": 16,
+   "MC": 8
+  },
+  "flag": ""
+ },
+ "Mateja Stjepanović": {
+  "pos": "DM, M C",
+  "db": 5.06,
+  "ratings": {
+   "DC": 14,
+   "DR": 12,
+   "DM": 20,
+   "MC": 18
+  },
+  "flag": ""
+ },
+ "Afonso Assis": {
+  "pos": "DM",
+  "db": 5,
+  "ratings": {
+   "DM": 20,
+   "MC": 17
+  },
+  "flag": ""
+ },
+ "Kiko Bondoso": {
+  "pos": "AM L",
+  "db": 9,
+  "ratings": {
+   "ML": 16,
+   "MR": 15,
+   "AML": 20,
+   "AMC": 12,
+   "AMR": 17,
+   "ST": 12
+  },
+  "flag": ""
+ }
+}
