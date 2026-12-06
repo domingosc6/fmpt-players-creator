@@ -1240,13 +1240,16 @@ Rules in full: memory `fmpt-part2-squad-rules`. In short: only players with 5 or
 changes in every file are touched; loaned-in players are their club's job; a player the
 squad sheets list at a club his FM27 history passes through is placed there; otherwise a
 non-international below the PA bar (fixed PA 120 or less, or a negative code below -75)
-is retired (no club + one PErt on 30/6/2024), and the rest go to their youth club (most
-seasons aged 15-18, B sides to the parent, season = his 17th year; no season at 15-18 at
-all -> his first club and season; youth CA a random 70-95 above 100 CA, else 85% of it;
-PA one range down) - in the youth tab of the club's country squad sheet AND a
-players-for-script row. The PA bar applies to seniors too. A player listed at another
-club of his history keeps his FM27 CA/PA, Season = his season there with the most league
-games (oldest on a tie). Internationals = senior OR youth caps in FM27 itself
+is retired (no club + one PErt on 30/6/2024), and the rest go to their youth club - a
+HOME-GROWN club from his FM27 profile (`Edition.home_grown`), the one a squad sheet lists
+him at, else the later one, season = his last season there aged 18 or under (age at
+31/12); no profile club -> the club with most seasons aged 15-18, B sides to the parent;
+no season at 15-18 at all -> his first club and season; youth CA a random 70-95 above
+100 CA, else 85% of it; PA one range down - in the youth tab of the club's country squad
+sheet AND a players-for-script row. The PA bar applies to seniors too. A SENIOR squad
+listing at another club of his history keeps his FM27 CA/PA, Season = his season there
+with the most league games (oldest on a tie); a YOUTH-tab listing counts only at a
+home-grown club (not Jorge Silva's loan at Boavista) and is placed like a youth player. Internationals = senior OR youth caps in FM27 itself
 (`Edition.intl_caps`), placed even below the PA bar. Changes to delete in other files:
 `legends/part2_delete_later.json`. All 46 Portuguese clubs written (Porto, Benfica and
 Sporting 2026-11-16, the other 43 on 2026-11-17); the scripts are still `work/part2_*.py`

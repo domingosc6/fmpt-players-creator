@@ -138,16 +138,6 @@
   "why": "Part 2 (Portugal run, 2026-11-17, the other 43 clubs): a squad player whose changes belong in no other file"
  },
  {
-  "file": "Italy",
-  "name": "Jorge Silva",
-  "dbid": 83111320,
-  "changes": {
-   "Pcti:-": 1,
-   "PErt": 2
-  },
-  "why": "Part 2 (Portugal run, 2026-11-17, the other 43 clubs): a squad player whose changes belong in no other file"
- },
- {
   "file": "Other Nations",
   "name": "Ricardo Dias",
   "dbid": 55013002,
@@ -412,5 +402,25 @@
    "PLcl:-": 1
   },
   "why": "Part 2 (Portugal run, 2026-11-17, the other 43 clubs): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Ukraine",
+  "name": "Heorhii Sudakov",
+  "dbid": 71108249,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Portugal run, 2026-11-18): an international (youth caps count) placed at his home-grown club - his retirement goes"
+ },
+ {
+  "file": "Italy",
+  "name": "Silas Andersen",
+  "dbid": 2000013132,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Portugal run, 2026-11-18): an international (youth caps count) placed at his home-grown club - his retirement goes"
  }
 ]
