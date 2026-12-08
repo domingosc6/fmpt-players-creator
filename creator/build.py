@@ -223,9 +223,13 @@ def person_name(profile, namer=None):
 # ------------------------------------------------------------- ids ---------
 
 FM26_DIR = os.path.join(os.path.dirname(HERE), "FM 26 XML Files")
-PEOPLE_DB = os.path.join(HERE, "cache", "fm26_basic_people_db.bin")
+PEOPLE_DB = os.path.join(HERE, "cache", fm26_install.cache_name("fm26_basic_people_db.bin"))
 FM26_PEOPLE_DAT = os.path.join(fm26_install.db_dir(), "basic_people_db.dat")
 UID_RE = re.compile(r'id="db_unique_id" value="(\d+)"')
+# FM27: its converted files, read once per run (33 large files)
+FM27_DIR = os.environ.get("FM27_FILES_DIR") or os.path.join(os.path.dirname(os.path.dirname(HERE)),
+                                                            "FM 27 converted files")
+_SEEDED = set()
 
 
 def seed_id_ledger(path):
@@ -234,7 +238,13 @@ def seed_id_ledger(path):
     may import next to it (the first probe collided with the Portugal rebuilt
     records, which live in extracts/). Ids the creator minted are kept."""
     used_hi, used_lo = set(), set()
-    for root, _, files in os.walk(FM26_DIR):
+    dirs = [FM26_DIR] + ([FM27_DIR] if fm26_install.EDITION >= 27 else [])
+    walk = [w for d in dirs if d not in _SEEDED for w in os.walk(d)]
+    _SEEDED.update(dirs)
+    for root, _, files in walk:
+        # FM27's superseded copies are never imported
+        if root.startswith(FM27_DIR) and os.path.basename(root) in ("old", "backup"):
+            continue
         for f in files:
             if not f.endswith(".xml"):
                 continue
@@ -484,7 +494,8 @@ def days_at(spells, until, nation_of):
                 if l.get("loan") and l is not s:
                     la, lb = span(l)
                     days -= max(0, (min(b, lb) - max(a, la)).days)
-        if days <= 0:
+        # a spell whose club FM has no id for (Chipyoka Songa's first club) counts nowhere
+        if days <= 0 or s.get("club") is None:
             continue
         clubs[s["club"]] = clubs.get(s["club"], 0) + days
         nat = nation_of(s["club"])
@@ -659,6 +670,8 @@ def nation_resolver(club_divs=None):
     club_divs = club_divs or {}
 
     def of(club):
+        if club is None:
+            return None
         name = _nation_any(club, namer) or (comp_nation(club_divs[club]) if club in club_divs else None)
         if not name:
             return None
@@ -1814,7 +1827,7 @@ def _division_pins():
 
 UNKNOWN_CLUB = 16027118
 BRAZIL_MISSING = 19127225         # the user's pick for a Brazilian season FM26 lacks           # FM26's "Unknown Club": a club the database lacks
-TOP_LEAGUES = os.path.join(HERE, "cache", "fm26_top_leagues.json")
+TOP_LEAGUES = os.path.join(HERE, "cache", fm26_install.cache_name("fm26_top_leagues.json"))
 LEAGUE_PART = re.compile(r"\b(Cup|Stage|Phase|Table|Play-?Offs?|Torneo|Apertura|Clausura|"
                          r"Round|Group|Grp)\b", re.I)
 _TOP_LEAGUE = None

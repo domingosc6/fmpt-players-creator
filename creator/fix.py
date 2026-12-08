@@ -116,7 +116,9 @@ def spells_from(kept, target_club, prime_season):
             sp["join"] = mine[0]["join"]
         if sp["left"] and mine[-1]["leaving"]:
             sp["left"] = mine[-1]["leaving"]
-    return spells
+    # a row whose club the database has no id for gives no spell: a spell needs a
+    # club, and "None" is not one (Chipyoka Songa, FM27 - 2026-12-08)
+    return [sp for sp in spells if sp["club"] is not None]
 
 
 def build_fix(row, out_xml):
@@ -403,8 +405,8 @@ def write_report(path, res, row):
           "|---|---|---|---|---|---|---|---|---|---|---|"]
     show = lambda x: "-" if x is None else x
     for r in res["kept"]:
-        L.append("| %d | %d | %d | %s | %s | %s | %s | %s | %s | %s | %s |" % (
-            r["year"], r["yror"], r["club"], show(r["divi"]), show(r["apps"]), show(r["gols"]),
+        L.append("| %d | %d | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+            r["year"], r["yror"], show(r["club"]), show(r["divi"]), show(r["apps"]), show(r["gols"]),
             "x" if r["ytht"] else "", "x" if r["onln"] else "", show(r["cash"]),
             fmt(r["join"]), fmt(r["leaving"])))
     L.append("")

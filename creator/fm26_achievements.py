@@ -28,7 +28,7 @@ import sys
 import fm26_install
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(HERE, "cache", "fm26_achievements.json.gz")
+CACHE = os.path.join(HERE, "cache", fm26_install.cache_name("fm26_achievements.json.gz"))
 DB_DIR = fm26_install.db_dir()
 NIL = 0xFFFFFFFF
 REC = 36

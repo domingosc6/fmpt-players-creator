@@ -102,6 +102,8 @@ SEASON = 2026                       # FM27's current season, 2026/27
 IDS = os.path.join(ROOT, "creator", "ids.json")
 STATUS = os.path.join(ROOT, "legends", "fm27_status.csv")
 STATUS_COLS = ["file", "uid", "dbid", "name", "kind", "role", "status", "obs"]
+# a match official's own attributes (referees): such a record is not a squad member
+OFFICIAL_PROPS = {"Oref", "Ocra", "Opta", "Octi", "Ocar", "Orep"}
 
 POSITIONS = ["Pgoa", "Pdls", "Pdce", "Pdrs", "Pdmc", "Pmls", "Pmce", "Pmrs",
              "Paml", "Pamc", "Pamr", "Pace", "Pwbl", "Pwbr"]            # offsets 36..49
@@ -659,9 +661,46 @@ def club_ops(uid, club, join, rng):
 
 # ---------------------------------------------------------------- legends ---
 
-def scan(path):
+def decisions(country):
+    """legends/<country>_decisions.json: the user's own verdicts. "remove": {uid: why}
+    drops a record; "move": {"to": uid, "from": uid, "changes": [db_random_id, ...],
+    "drop": [db_random_id, ...]} hands changes another person's edits landed on back
+    to their owner, and "drop" removes single changes outright."""
+    dp = os.path.join(ROOT, "legends", "%s_decisions.json" % country.lower())
+    return json.load(open(dp, encoding="utf-8")) if os.path.exists(dp) else {}
+
+
+def apply_moves(changes, moves):
+    """Two people's edits on one record (Amorebieta's FM16-FM24 edits sitting on
+    Zubizarreta's id, Spain - user, 2026-12-08): each listed change, found by its
+    db_random_id on the "from" record, is retargeted to the "to" record; a change
+    in "drop" is removed. Done before anything reads the file."""
+    moved = dropped = 0
+    for m in moves:
+        to_, from_ = m["to"], m["from"]
+        go, kill = set(m.get("changes", [])), set(m.get("drop", []))
+        for rec in list(changes):
+            u = rec.find('large[@id="db_unique_id"]')
+            r = rec.find('integer[@id="db_random_id"]')
+            if u is None or r is None or u.get("value") != from_:
+                continue
+            if r.get("value") in kill:
+                changes.remove(rec)
+                dropped += 1
+            elif r.get("value") in go:
+                u.set("value", to_)
+                moved += 1
+        if moved != len(go) or dropped != len(kill):
+            raise SystemExit("decisions: moved %d of %d, dropped %d of %d changes from %s - "
+                             "the list no longer matches the file" % (moved, len(go), dropped, len(kill), from_))
+    return moved, dropped
+
+
+def scan(path, moves=None):
     tree = ET.parse(path)
     changes = tree.getroot().find('list[@id="db_changes"]')
+    if moves:
+        apply_moves(changes, moves)
     created, recs = set(), defaultdict(list)
     for rec in changes:
         if c.rec_prop(rec) == "ADDR":
@@ -1188,6 +1227,9 @@ def sheet_clubs(country):
     return out
 
 
+# a file's name -> the nation of its own clubs, where the two differ
+FILE_NATION = {"Czech": "Czech Republic", "USA": "United States", "China": "China PR"}
+
 # squad sheet (Drive title) -> the nation its clubs belong to; the Avulsos sheets
 # cover many nations and are matched on the club name alone
 SHEET_NATION = {"Alemanha": "Germany", "Argentina": "Argentina", "Brasil": "Brazil", "Bulgária": "Bulgaria",
@@ -1514,7 +1556,7 @@ def main(argv=None):
     fm26_file = a.fm26 or os.path.join(r"C:\DBC\FMPT\fm_26_xml_files",
                                        "FMPT Legends - %s - Squads.xml" % country)
 
-    tree, changes, created, recs, staff, names = scan(src)
+    tree, changes, created, recs, staff, names = scan(src, decisions(country).get("move"))
     fm26, fm27, fm24, fm17 = Edition(26), Edition(27), Edition(24), Edition(17)
     namer = fm_names.Names()
     by_sheet = sheet_clubs(country)
@@ -1648,6 +1690,15 @@ def main(argv=None):
         props = {c.rec_prop(r) for r in rs}
         if kind == "session":
             continue                    # a created record's continuation: his own record carries the status
+        # a match official (referee attributes O***, no player or staff ones) is
+        # neither a player nor staff: no squad, no Comparativo row, left as it is
+        # (Mejuto Gonzalez, Iturralde Gonzalez in Spain - 2026-12-08)
+        if any(p_ in OFFICIAL_PROPS for p_ in props) and not any(
+                p_.startswith(("PD", "N")) or p_ == "Plhs" for p_ in props):
+            status.append({"file": country, "uid": uid, "dbid": d, "name": name, "kind": kind,
+                           "role": "official", "status": GREEN, "obs": "match official, left as is"})
+            count["match official, left as is"] += 1
+            continue
         plhs = [r for r in rs if c.rec_prop(r) == "Plhs"]
         if kind == "created" and role == "player" and plhs and not any(c.parse_op(r)[0] == "3" for r in plhs):
             st = PURPLE
@@ -2000,9 +2051,12 @@ def main(argv=None):
     clubs = M.Clubs(namer, resolve)
     grid = json.load(open(os.path.join(ROOT, "work", "players_now.json"), encoding="utf-8"))["values"]
     comp_rows = []
-    for n, r in enumerate(grid[1:1482], start=2):
+    for n, r in enumerate(grid[1:], start=2):
         r = (r + [""] * 12)[:12]
-        if r[1]:
+        # every row, of any Editor File, except the rows an earlier run of this
+        # same file appended (DB column empty): a rerun must not match a legend
+        # to his own appended row (Portugal's appended block starts at 1483)
+        if r[1] and not (r[9] == country and not r[5].strip()):
             comp_rows.append((n, r[1], r[7], r[8], r[3], r[4], r[2], r[6]))
     aliases = {}
     xp = os.path.join(ROOT, "work", "comparativo_%s_extra_uids.json" % country.lower())
@@ -2040,6 +2094,22 @@ def main(argv=None):
                                               namer.club(was) or was, namer.club(cid) or team)] if x)
         count["FM27 move undone"] += 1
     build._club_cache_save(club_cache)
+    # the user's own verdicts, legends/<country>_decisions.json {"remove": {uid: why}}:
+    # a record he decided to remove goes whatever the rules say (Adolfo Aldana's
+    # two Coruna records, Spain - user, 2026-12-08)
+    user_remove = decisions(country).get("remove", {})
+    for uid, why in user_remove.items():
+        if uid.startswith("_"):
+            continue
+        if uid in verdict:
+            verdict[uid] = {"how": "removed", "why": "removed by you: " + why}
+        else:
+            # not judged by membership (an old twin, staff): dropped here
+            drop.add(uid)
+            drop.update(conts.get(uid, []))
+            if uid in move:
+                drop.add(move[uid])
+            count["removed by you"] += 1
     gone = []
     for uid, v in verdict.items():
         row = st_of[uid]
@@ -2141,8 +2211,17 @@ def main(argv=None):
     # FM27 moved him and the file never re-clubs him: his row's club, set back
     # (Sergio Fonseca AVS -> Academico de Viseu, Marco Couto -> Moreirense)
     staken = {v["row"] for v in sverdict.values() if v.get("row")}
-    back = M.moved_back(sstaff, [(n, nm, tm, "Portugal", ca, pa) for n, nm, _r, ca, pa, tm in srows],
+    home = FILE_NATION.get(country, country)
+    back = M.moved_back(sstaff, [(n, nm, tm, home, ca, pa) for n, nm, _r, ca, pa, tm in srows],
                         sverdict, staken)
+    # the user's own staff matches, decisions "staff_row": {uid: {"row": n}}: his
+    # Staff-tab row, club set back to that row's club (Alfonso Garcia: FM27 has him
+    # at Aguilas and he is on no squad sheet, so moved_back (sheet finds only) never paired him with his
+    # Almeria row - user, 2026-12-08)
+    by_row = {n: (n, tm, home) for n, _nm, _r, _ca, _pa, tm in srows}
+    for u, d in decisions(country).get("staff_row", {}).items():
+        if u in sstaff and d.get("row") in by_row:
+            back[u] = by_row[d["row"]]
     for u, (rown, team, nation) in back.items():
         cid = resolve(team, nation)
         if not cid:

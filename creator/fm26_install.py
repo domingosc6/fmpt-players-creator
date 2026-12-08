@@ -52,11 +52,23 @@ def _libraries():
     return list(dict.fromkeys(libs))
 
 
-def db_dir(edition=26):
+# The edition the creator reads (its history, people, leagues, cities and
+# achievements): FM26 unless FMPT_EDITION says otherwise. create_legends sets it
+# from --target-season (2026 = FM27) before any reader is imported.
+EDITION = int(os.environ.get("FMPT_EDITION") or 26)
+
+
+def cache_name(name):
+    """A cache file's name for the current edition: fm26_x -> fm27_x."""
+    return name if EDITION == 26 else name.replace("fm26_", "fm%d_" % EDITION, 1)
+
+
+def db_dir(edition=None):
     """The edition's database folder (2620_fm for FM26, 2700_fm for FM27,
     2430_fm for FM24).
     When no install has it, the default path, so a missing file names where it
     was looked for. FM26_EDITOR_DIR / FM27_EDITOR_DIR override the search."""
+    edition = edition or EDITION
     editor, ver = EDITIONS[edition]
     if edition < 20:
         db = os.path.join("data", "db", ver, ver + "_fm")

@@ -21,10 +21,12 @@ import sys
 import fm26_install
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(HERE, "cache", "fm26_city_nation.json")
-CITIES = os.path.join(HERE, "cache", "fm26_cities.json")
+CACHE = os.path.join(HERE, "cache", fm26_install.cache_name("fm26_city_nation.json"))
+CITIES = os.path.join(HERE, "cache", fm26_install.cache_name("fm26_cities.json"))
 DB_DIR = fm26_install.db_dir()
-LANG_DB = os.path.join(os.path.dirname(os.path.dirname(DB_DIR)), "2600", "2600_fm", "lang_db.dat")
+# FM26 keeps the language tables in 2600_fm next to 2620_fm; FM27 in its own folder
+LANG_DB = (os.path.join(os.path.dirname(os.path.dirname(DB_DIR)), "2600", "2600_fm", "lang_db.dat")
+           if fm26_install.EDITION == 26 else os.path.join(DB_DIR, "lang_db.dat"))
 CITY_TABLE, NATION_TABLE, ROW, START = 2, 11, 43, 12
 
 

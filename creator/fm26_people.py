@@ -26,10 +26,10 @@ import sys
 import fm26_install
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(HERE, "cache", "fm26_people_dob.json")
+CACHE = os.path.join(HERE, "cache", fm26_install.cache_name("fm26_people_dob.json"))
 # every DBID people_db holds: playing history and the site index also name
 # people FM26 no longer has (Kali 7002246, user 2026-10-22: "Record not found")
-IDS_CACHE = os.path.join(HERE, "cache", "fm26_people_ids.json.gz")
+IDS_CACHE = os.path.join(HERE, "cache", fm26_install.cache_name("fm26_people_ids.json.gz"))
 DB_DIR = fm26_install.db_dir()
 
 

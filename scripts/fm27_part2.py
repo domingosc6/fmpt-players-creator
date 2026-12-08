@@ -1,0 +1,1055 @@
+"""FM27 Part 2: the current FM27 players at a country's legendary clubs.
+
+A club is legendary when the country's file has more than 10 legends at it. Its
+FM27 squad (B team and loaned-out players included) is checked player by player.
+The rules are in CLAUDE.md §5i; in short, only a player with 5 or fewer changes
+in every file is touched, and he is placed at a club a squad sheet lists him at,
+retired, or sent to his youth club as a youth player.
+
+    py scripts/fm27_part2.py clubs  Spain            # work/part2/Spain/clubs.json
+    py scripts/fm27_part2.py plan   Spain [--only 1478,1487]
+    py scripts/fm27_part2.py xml    Spain            # writes the country's XML (backup first)
+    py scripts/fm27_part2.py youth  Spain            # squad-sheet batchUpdate requests
+    py scripts/fm27_part2.py pfs    Spain            # players-for-script rows per tab
+    py scripts/fm27_part2.py written Spain           # mark the plan as written
+
+`plan` writes work/part2/<Country>/dry.json (every player and his case),
+plan.json (what the write steps do) and plan.txt (the same, to read). It needs
+Part 1 first: work/<country>_membership.json (fm27_fix) and the squad-sheet
+exports in work/squad_sheets/ (fm27_sheets). The FM27 files are read from
+FM27_FILES_DIR, else "FM 27 converted files" next to the repository.
+
+`youth` writes one request file per squad spreadsheet to work/part2/<Country>/youth/
+(spreadsheet ids from work/squad_sheet_ids.json). Send each with the Sheets
+connector's batchUpdate. Tabs with an order formula (Portugal, Spain, Italy) get
+the formula copied down the whole column at the end of the same batch.
+
+`written` copies plan.json to written_<date>.json. A later plan of ANY country
+reads the youth-tab rows of every written plan as our own output, not as a
+squad-sheet listing.
+"""
+import argparse
+import csv
+import datetime
+import glob
+import json
+import os
+import random
+import re
+import shutil
+import struct
+import sys
+import xml.etree.ElementTree as ET
+from collections import Counter, defaultdict
+
+if __name__ == "__main__" and not sys.flags.utf8_mode:
+    import subprocess
+    sys.exit(subprocess.call([sys.executable, "-X", "utf8"] + sys.argv))
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path[:0] = [HERE, os.path.join(ROOT, "creator"), os.path.join(ROOT, "placements")]
+
+import progress  # noqa: E402
+
+NOTICEABLE = 5
+SEASON = 2026
+RETIRE_DATE = (30, 6, 2024)
+# players the user retired by hand although the rules would place them
+RETIRE_ANYWAY = {2000017350: "Bruno Ramos"}
+# players the user wants left as FM27 has them: no placement, and any small
+# change our files carry on him removed (Pedro Rodriguez, 18, Barcelona Atletic:
+# the La Liga sheet's "Pedro Rodriguez at Barcelona" is the legend Pedro -
+# user, 2026-12-08)
+LEAVE_ALONE = {2000370427: "Pedro Rodríguez is the legend, not this youth player"}
+# good enough: a fixed PA above 120, or one of these negative codes (user, 2026-11-16)
+GOOD_CODES = (-75, -8, -85, -9, -95, -10)
+
+
+def files_dir():
+    return os.environ.get("FM27_FILES_DIR") or os.path.join(os.path.dirname(ROOT), "FM 27 converted files")
+
+
+def country_xml(country):
+    return os.path.join(files_dir(), "FMPT Legends - %s - target2026.xml" % country)
+
+
+def out_dir(country):
+    d = os.path.join(ROOT, "work", "part2", country)
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def load_json(path, default=None):
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    return default
+
+
+def save_json(obj, path):
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, ensure_ascii=False, indent=1)
+
+
+# ------------------------------------------------------------------ names ---
+# the index's country names where the sheets use FM's older ones
+NA_ALIAS = {"Czechia": "Czech Republic", "The Netherlands": "Netherlands", "Türkiye": "Turkey",
+            "The United States of America": "United States", "China": "China PR"}
+# a country file's name -> the nation its own clubs belong to
+FILE_NATION = {"Czech": "Czech Republic", "USA": "United States", "China": "China PR"}
+# clubs the index gives no country (2026-11-16)
+NO_NATION = {"Grupo Desportivo de Ribeirão": "Portugal", "B-SAD": "Portugal", "Três Passos Atlético Clube": "Brazil",
+             # Spain Part 2 (2026-12-08): defunct or index-less clubs
+             "F.C. Cubillas de Albolote": "Spain", "Huracán C.F.": "Spain", "Lorca F.C.": "Spain",
+             "U.D. Vecindario": "Spain", "Racing C. Zaragoza": "Spain", "Lleida": "Spain",
+             "Dalkurd FF": "Sweden", "Saburtalo": "Georgia", "Gee-Lec International Academy": "Nigeria"}
+_AF = ("Cape Verde", "Côte d'Ivoire", "Mozambique", "Cameroon", "The Gambia", "Nigeria", "Guinea-Bissau", "Equatorial Guinea",
+       "Angola", "São Tomé & Príncipe", "Cape Verde Islands", "Senegal", "Ghana", "Mali", "Guinea", "Morocco",
+       "Algeria", "Tunisia", "Egypt", "South Africa", "DR Congo", "Congo", "Gabon", "Burkina Faso", "Togo",
+       "Benin", "Zambia", "Zimbabwe", "Kenya", "Sierra Leone", "Liberia")
+_SA = ("Colombia", "Peru", "Chile", "Uruguay", "Paraguay", "Ecuador", "Bolivia", "Venezuela")
+_EU = ("Bosnia and Herzegovina", "Slovenia", "Montenegro", "North Macedonia", "Albania", "Kosovo", "Belarus",
+       "Lithuania", "Latvia", "Estonia", "Finland", "Iceland", "Republic of Ireland", "Northern Ireland", "Wales",
+       "Cyprus", "Israel", "Georgia", "Armenia", "Azerbaijan", "Moldova", "Luxembourg", "Malta", "Andorra")
+_NA = ("The Dominican Republic", "Dominican Republic", "Canada", "Costa Rica", "Honduras", "Panama", "Jamaica", "Haiti", "El Salvador", "Guatemala")
+CONTINENT = {**{n: "África" for n in _AF}, **{n: "América do Sul" for n in _SA},
+             **{n: "Europa" for n in _EU}, **{n: "América do Norte" for n in _NA}}
+# Portuguese country names as the sheets write them (players-for-script tabs,
+# Avulsos "Pais do Clube", every "Pais" column)
+PT_COUNTRY = {"Luxembourg": "Luxemburgo", "Latvia": "Letónia", "Mali": "Mali", "Georgia": "Geórgia", "The Dominican Republic": "República Dominicana", "Peru": "Perú", "Australia": "Austrália", "Colombia": "Colômbia", "Côte d'Ivoire": "Costa do Marfim",
+              "Mozambique": "Moçambique", "Bosnia and Herzegovina": "Bósnia", "Cameroon": "Camarões",
+              "The Gambia": "Gâmbia", "Nigeria": "Nigéria", "Guinea-Bissau": "Guiné-Bissau",
+              "Equatorial Guinea": "Guiné Equatorial", "Angola": "Angola", "São Tomé & Príncipe": "São Tomé e Príncipe",
+              "Czechia": "Chéquia", "Czech Republic": "Chéquia", "The Netherlands": "Países Baixos",
+              "Netherlands": "Países Baixos", "Croatia": "Croácia", "Greece": "Grécia", "Slovakia": "Eslováquia",
+              "Bulgaria": "Bulgária", "Mexico": "México", "Uzbekistan": "Usbequistão", "Germany": "Alemanha",
+              "Zambia": "Zâmbia", "Belgium": "Bélgica", "Brazil": "Brasil", "Portugal": "Portugal",
+              "Uruguay": "Uruguai", "Paraguay": "Paraguai", "Chile": "Chile", "Ecuador": "Equador",
+              "Venezuela": "Venezuela", "Cape Verde Islands": "Cabo Verde", "Cape Verde": "Cabo Verde", "Senegal": "Senegal",
+              "Ghana": "Gana", "Morocco": "Marrocos", "Egypt": "Egipto", "Tunisia": "Tunísia", "South Africa": "África do Sul",
+              "Slovenia": "Eslovénia", "Albania": "Albânia", "Montenegro": "Montenegro", "Georgia": "Geórgia",
+              "Austria": "Áustria", "Serbia": "Sérvia", "Spain": "Espanha", "France": "França", "Italy": "Itália",
+              "England": "Inglaterra", "Scotland": "Escócia", "Timor-Leste": "Timor-Leste", "Macau": "Macau",
+              "Denmark": "Dinamarca", "Sweden": "Suécia", "Switzerland": "Suíça",
+              "United States": "Estados Unidos", "The United States of America": "Estados Unidos",
+              "Türkiye": "Turquia", "Turkey": "Turquia", "Cyprus": "Chipre", "Panama": "Panamá", "Romania": "Roménia",
+              "Argentina": "Argentina", "Poland": "Polónia", "Norway": "Noruega", "Japan": "Japão",
+              "Korea Republic": "Coreia do Sul", "The Republic of Korea": "Coreia do Sul", "Ukraine": "Ucrânia",
+              "Russia": "Rússia", "Hungary": "Hungria", "Lebanon": "Líbano", "Belarus": "Bielorrússia",
+              "China PR": "China", "Israel": "Israel", "Wales": "País de Gales", "Republic of Ireland": "Irlanda"}
+CODE_EN = {"CRO": "Croatia", "GRE": "Greece", "SVK": "Slovakia", "BUL": "Bulgaria", "MEX": "Mexico", "UZB": "Uzbekistan",
+           "GER": "Germany", "ZAM": "Zambia", "CZE": "Czechia", "NED": "Netherlands", "CMR": "Cameroon",
+           "GAM": "The Gambia", "NGA": "Nigeria", "GNB": "Guinea-Bissau", "EQG": "Equatorial Guinea", "ANG": "Angola",
+           "STP": "São Tomé & Príncipe", "CIV": "Côte d'Ivoire", "MOZ": "Mozambique", "BIH": "Bosnia and Herzegovina",
+           "URU": "Uruguay", "PAR": "Paraguay", "CHI": "Chile", "ECU": "Ecuador", "VEN": "Venezuela", "CPV": "Cape Verde Islands",
+           "SEN": "Senegal", "GHA": "Ghana", "EGY": "Egypt", "TUN": "Tunisia", "RSA": "South Africa", "SVN": "Slovenia",
+           "ALB": "Albania", "MNE": "Montenegro", "GEO": "Georgia", "AUT": "Austria", "SRB": "Serbia", "ENG": "England",
+           "SCO": "Scotland", "TLS": "Timor-Leste", "MAC": "Macau", "DEN": "Denmark", "SWE": "Sweden", "SUI": "Switzerland",
+           "USA": "United States", "TUR": "Turkey", "CYP": "Cyprus", "PAN": "Panama", "ROU": "Romania", "JPN": "Japan",
+           "UKR": "Ukraine", "RUS": "Russia", "HUN": "Hungary", "LIB": "Lebanon", "BLR": "Belarus", "PER": "Peru"}
+PT_NATION = {"KEN": "Quénia", "CUB": "Cuba", "ISR": "Israel", "MLI": "Mali", "UAE": "Emirados Árabes Unidos", "BHR": "Barém", "GLP": "Guadalupe", "FIN": "Finlândia", "ISL": "Islândia", "LUX": "Luxemburgo", "CUW": "Curaçau", "PHI": "Filipinas", "AND": "Andorra", "DOM": "República Dominicana", "BOL": "Bolívia", "PUR": "Porto Rico", "MTN": "Mauritânia", "CAN": "Canadá", "CTA": "República Centro-Africana",
+             "HAI": "Haiti", "GUI": "Guiné", "MTQ": "Martinica", "BFA": "Burkina Faso", "CGO": "Congo", "COD": "RD Congo",
+             "POR": "Portugal", "BRA": "Brasil", "POL": "Polónia", "AUS": "Austrália", "NOR": "Noruega",
+             "ITA": "Itália", "ESP": "Espanha", "ARG": "Argentina", "MAR": "Marrocos", "COL": "Colômbia",
+             "IRL": "Irlanda", "FRA": "França", "SVK": "Eslováquia", "KOR": "Coreia do Sul", "BEL": "Bélgica"}
+# youth tabs this project created, as the squad-sheet export may predate them
+NEW_TABS = {"Noruega": "Noruega - Camadas Jovens", "Polónia": "Polónia - Camadas Jovens",
+            "Croácia": "Croácia - Camadas Jovens", "Grécia": "Grécia - Camadas Jovens",
+            "Eslováquia": "Eslováquia - Camadas Jovens", "Bulgária": "Bulgária - Camadas Jovens",
+            "México": "México - Camadas Jovens", "Chéquia": "República Checa - Camadas Jovens",
+            "Hungria": "Hungria - Camadas Jovens", "Avulsos - Ásia e Oceânia": "Camadas jovens"}
+NAMED = {19342677: "Athletic Club (MG)", 5290566: "César Vallejo"}    # clubs outside the structure (user)
+PT = {"Pgoa": "GR", "Pdrs": "DD", "Pwbr": "DD", "Pdce": "DC", "Pdls": "DE", "Pwbl": "DE", "Pdmc": "Mdef",
+      "Pmce": "MC", "Pamc": "MAC", "Pmrs": "ED", "Pamr": "ED", "Pmls": "EE", "Paml": "EE", "Pace": "PL"}
+SUFFIX = re.compile(r"\s+(\(npl\)|b|ii|c|2|u-?1[6-9]|u-?2[0-3]|sub-?2[0-3]|sub-?1[79]|reservas|reserves|juniors?)$", re.I)
+
+
+def pt_nation(code):
+    return PT_NATION.get(code) or PT_COUNTRY.get(CODE_EN.get(code, ""), code)
+
+
+# ------------------------------------------------------------------ clubs ---
+def cmd_clubs(a):
+    """The country's clubs with more than 10 legends in its file, with their
+    index team ids (main team + reserve/U23/U19 sides)."""
+    import fm27_fix as F  # noqa: F401  (keeps sys.path order the same as plan)
+    import name_rebuilt_records as nrr
+    country = a.country
+    want = FILE_NATION.get(country, country)
+    c, nm = Counter(), {}
+    with open(os.path.join(ROOT, "legends", "players_index.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if r["file"] == country and r["club"] and r["legend"] == "yes":
+                c[int(r["club"])] += 1
+                nm[int(r["club"])] = r["club_name"]
+    suf = re.compile(r"\s+(b|ii|c|2|u-?1[6-9]|u-?2[0-3]|sub-?2[0-3]|sub-?1[79]|reservas|juniors?)$", re.I)
+    out = {}
+    for cid, n in c.most_common():
+        if n <= 10:
+            continue
+        main = nrr.search("type_id:=team && fm_id:=%d" % cid)
+        na = ((main[0].get("nation") or {}).get("name") if main else None) or ""
+        if not main or (country != "Other Nations" and NA_ALIAS.get(na, na) != want):
+            progress.say("skip %s %s (not %s in the index)", cid, nm[cid], want)
+            continue
+        m = main[0]
+        nation_id = (m.get("nation") or {}).get("id")
+        ids = [int(m["id"])]
+        terms = {t.casefold() for t in [m["name"]] + (m.get("search_terms") or [])}
+        short = sorted((t for t in (m.get("search_terms") or []) if t[:1].isupper() and len(t) >= 4), key=len)
+        seen = set()
+        for q in short[:3] + [m["name"]]:
+            flt = "type_id:=team" + (" && nation.id:=%s" % nation_id if nation_id else "")
+            for d in nrr.search(flt, by="name,search_terms", q=q, n=50):
+                if d["id"] in seen or int(d["id"]) == ids[0]:
+                    continue
+                seen.add(d["id"])
+                for t in [d["name"]] + (d.get("search_terms") or []):
+                    if suf.search(t) and suf.sub("", t).strip().casefold() in terms:
+                        ids.append(int(d["id"]))
+                        progress.say("   %s <- %s (%s)", m["name"], d["name"], t)
+                        break
+        out[cid] = (nm[cid], sorted(set(ids), key=ids.index), n)
+        print(cid, nm[cid], n, out[cid][1])
+    path = os.path.join(out_dir(country), "clubs.json")
+    save_json(out, path)
+    print("%d clubs -> %s" % (len(out), path))
+
+
+# ------------------------------------------------------------------- plan ---
+def written_plans():
+    """Every plan already written, of any country (and the two Portugal batches
+    from before this script)."""
+    paths = glob.glob(os.path.join(ROOT, "work", "part2", "*", "written_*.json"))
+    paths += [os.path.join(ROOT, "work", p) for p in ("part2_plan_written_big3.json", "part2_plan_batch2_final.json")]
+    return [p for p in paths if os.path.exists(p)]
+
+
+def ours():
+    """Youth-tab names WE wrote: our own output, not the user's structure, so a
+    rerun must not read them back as a listing (2026-11-18)."""
+    names = set()
+    for p in written_plans():
+        for rows in load_json(p)["cj"].values():
+            for r in rows:
+                names.add(r["row"][0] if isinstance(r, dict) else r[0])
+    return names
+
+
+class Planner:
+    def __init__(self, country):
+        import fm27_fix as F
+        import fm27_membership as M
+        import fm27_sheets
+        import fm_names
+        import name_rebuilt_records as nrr
+        import build
+        import fm26_history
+        self.F, self.M, self.sheets, self.nrr, self.build = F, M, fm27_sheets, nrr, build
+        self.country = country
+        self.fm27 = F.Edition(27)
+        self.fm26 = F.Edition(26)        # date of birth when FM27's record defeats every reader (Irankunda)
+        self.namer = fm_names.Names()
+        self.cache = build._club_cache()
+        self.clubs = M.Clubs(self.namer, self.resolve)
+        self.fam = lambda a, b: F.club_family(a, b, self.namer)
+        self.hist = fm26_history.History(27)
+        self.neg = [c for c, _ in F.NEG_PA]
+        self.sheet = fm27_sheets.load()
+        self.nation_sheet = {v: k for k, v in F.SHEET_NATION.items()}
+        self.struct = {}
+        self.ours = ours()
+        mem = os.path.join(ROOT, "work", "%s_membership.json" % country.lower())
+        if not os.path.exists(mem):
+            sys.exit("no %s: run Part 1 (fm27_fix) for %s first" % (mem, country))
+        # sheet entries already held by a legend of our files: an FM27 player of
+        # the same name at that club is a namesake (Joao Pinto, the FC Porto
+        # right-back, is not the 16-year-old Joao Pinto in FM27's Porto youth)
+        self.legends = [v for v in load_json(mem).values()
+                        if v["how"] in ("row", "sheet", "youth", "protected") and v.get("club")]
+        self.changes = defaultdict(dict)
+        with open(os.path.join(ROOT, "legends", "players_index.csv"), encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r["dbid"]:
+                    d = int(r["dbid"])
+                    self.changes[d][r["file"]] = self.changes[d].get(r["file"], 0) + int(r["changes"] or 0)
+
+    # -- lookups
+    def resolve(self, text, nation):
+        hit = self.build.resolve_club(text, nation, self.cache)
+        return self.F.as_dbid(hit["id"]) if hit else None
+
+    def team_name(self, c):
+        if not c:
+            return ""
+        self.namer.fetch([("team", c)])
+        return (self.namer.entry("team", c) or {}).get("n", str(c))
+
+    def team_nation(self, c):
+        if not c:
+            return ""
+        self.namer.fetch([("team", c)])
+        na = (self.namer.entry("team", c) or {}).get("na") or NO_NATION.get(self.team_name(c), "")
+        return NA_ALIAS.get(na, na)
+
+    def parent_club(self, c):
+        """A B, C or under-21 side follows its parent club."""
+        if not c:
+            return c
+        self.namer.fetch([("team", c)])
+        en = self.namer.entry("team", c) or {}
+        for t in [en.get("n")] + list(en.get("t") or []):
+            if t and SUFFIX.search(t):
+                hit = self.build.resolve_club(SUFFIX.sub("", t).strip(), en.get("na") or None, self.cache)
+                if hit:
+                    pid = self.F.as_dbid(hit["id"])
+                    if pid != c:
+                        return pid
+        return c
+
+    def file_props(self, dbids):
+        """Each small record's changes per file (property names, club refs), cached
+        in work/part2/props.json."""
+        path = os.path.join(ROOT, "work", "part2", "props.json")
+        have = load_json(path, {})
+        need = {d for d in dbids if str(d) not in have}
+        if need:
+            import fm_names
+            S = fm_names.UID_SCALE
+            uids = {str(d * S): d for d in need}
+            for path_ in glob.glob(os.path.join(files_dir(), "FMPT Legends - * - target2026.xml")):
+                f = os.path.basename(path_).split(" - ")[1]
+                progress.say("reading the changes in %s", f)
+                for _ev, el in ET.iterparse(path_):
+                    if el.tag == "record":
+                        u = el.find("large[@id='db_unique_id']")
+                        if u is not None and u.get("value") in uids:
+                            pr = el.find("unsigned[@id='property']")
+                            name = int(pr.get("value")).to_bytes(4, "big").decode("latin1") if pr is not None else "?"
+                            if name in ("Pcti", "PLcl"):
+                                nv = el.find("*[@id='new_value']")
+                                ref = nv.find("integer[@id='DBID']") if nv is not None else None
+                                lg = nv.find("large") if nv is not None else None
+                                name += ":%s" % (ref.get("value") if ref is not None else
+                                                 self.F.as_dbid(lg.get("value")) if lg is not None else "-")
+                            have.setdefault(str(uids[u.get("value")]), {}).setdefault(f, []).append(name)
+                        el.clear()
+            for d in need:
+                have.setdefault(str(d), {})
+            save_json(have, path)
+        return have
+
+    def dob_by_name(self, d, doc):
+        """FM27 keeps the date right after the full-name string; some records defeat
+        dob_pos (Kiwior), so look for the index's own names and read what follows."""
+        s_, e_ = self.fm27.db.prows[d]
+        rec = self.fm27.db.people[s_:e_]
+        for t in self._terms(doc):
+            b = t.encode("utf-8")
+            i = rec.find(struct.pack("<I", len(b)) + b)
+            if i >= 0 and i + 4 + len(b) + 4 <= len(rec):
+                doy, y = struct.unpack_from("<HH", rec, i + 4 + len(b))
+                if 1940 <= y <= 2013 and 1 <= doy <= 366:
+                    t_ = datetime.date(y, 1, 1) + datetime.timedelta(days=doy - 1)
+                    return (t_.day, t_.month, t_.year)
+        return None
+
+    @staticmethod
+    def _terms(doc):
+        return sorted({t for t in [doc.get("name")] + list(doc.get("search_terms") or []) if t and t != t.lower()},
+                      key=len, reverse=True)
+
+    def nation_code(self, d, doc):
+        s_, e_ = self.fm27.db.prows[d]
+        rec = self.fm27.db.people[s_:e_]
+        i = self.F.dob_pos_any(rec)[0]
+        if i < 0:
+            for t in self._terms(doc):
+                b = t.encode("utf-8")
+                k = rec.find(struct.pack("<I", len(b)) + b)
+                if k >= 0:
+                    i = k + 4 + len(b)
+                    break
+        if i < 0 or i + 22 > len(rec):
+            blk = self.fm26.birth_block(d) if self.fm26.has(d) else None     # Irankunda
+            nid = blk["nation"] if blk else 0
+        else:
+            nid = struct.unpack_from("<I", rec, i + self.fm27.lay["nation"])[0]
+        self.namer.fetch([("nation", nid)])
+        en = self.namer.entry("nation", nid) or {}
+        codes = [t.upper() for t in en.get("t") or [] if len(t) == 3 and t.isalpha() and t == t.lower()]
+        return codes[0] if codes else en.get("n", "")
+
+    def position(self, d):
+        b = self.fm27.player_block(d)
+        r = {p: v for p, v in b.items() if p in PT}
+        return PT[max(r, key=r.get)] if r else ""
+
+    # -- rules
+    def youth_ratings(self, d, pa, ca27=None):
+        """CA a random 70-95 for a player above 100 CA in FM27, else 85% of it
+        (user, 2026-11-17). A fixed PA becomes the negative code whose middle is
+        nearest PA - 5 (Kiwior 160 -> -85); a negative PA goes one range down
+        (Irankunda -8 -> -75)."""
+        if ca27 is not None and ca27 <= 100:
+            ca = max(round(ca27 * 0.85), 1)
+        else:
+            ca = random.Random(d).randint(70, 95)
+        if pa is None:
+            return ca, None
+        if pa > 0:
+            return ca, self.F.negative_pa(pa)
+        i = self.neg.index(pa) if pa in self.neg else None
+        return ca, (self.neg[i + 1] if i is not None and i + 1 < len(self.neg) else pa)
+
+    def at_club(self, r, club):
+        return r["club"] and (r["club"] == club or self.fam(self.parent_club(r["club"]), club))
+
+    def home_grown(self, rows, dob, club):
+        """Three non-loan seasons at the club (or its B side) aged 15-21; with no
+        date of birth, three non-loan seasons there at any age."""
+        seasons = {r["year"] for r in rows
+                   if self.at_club(r, club) and not r["onln"] and (not dob or 15 <= r["year"] - dob[2] <= 21)}
+        return len(seasons) >= 3
+
+    def last_youth_season(self, rows, dob, club):
+        """His last non-loan season at the club aged 18 or under (age at 31/12)."""
+        if not dob:
+            return None
+        ys = [r["year"] for r in rows if self.at_club(r, club) and not r["onln"] and r["year"] - dob[2] <= 18]
+        return max(ys) if ys else None
+
+    def hg_youth(self, d, dob, rows, hits):
+        """(club, season) from his PROFILE's home-grown clubs: the one a squad sheet
+        lists him at first, else the later one."""
+        cands = []
+        for c in self.fm27.home_grown(d)[0]:
+            y = self.last_youth_season(rows, dob, c)
+            if y:
+                listed = any(x["club"] and self.clubs.same(x["club"], self.F.SHEET_NATION.get(x["sheet"]), c, self.fam)
+                             for _t, x in hits)
+                cands.append((listed, y, c))
+        if not cands:
+            return None, None
+        _listed, y, c = max(cands)
+        return c, y
+
+    def youth_club(self, dob, rows):
+        """(club, season): most seasons aged 15-18 (B sides to the parent), a tie to
+        the later club, the season his 17th year there; no such season at all ->
+        his first club and season."""
+        by = dob[2] if dob else None
+        if by:
+            seen = defaultdict(set)
+            for r in rows:
+                if r["club"] and 15 <= r["year"] - by <= 18:
+                    seen[self.parent_club(r["club"])].add(r["year"])
+            if seen:
+                club = max(seen, key=lambda c: (len(seen[c]), max(seen[c])))
+                return club, min(seen[club], key=lambda y: (abs(y - by - 17), -y))
+        yt = [(self.parent_club(r["club"]), r["year"]) for r in rows if r["ytht"] and r["club"]]
+        if yt:
+            return yt[-1]
+        first = sorted((r["year"], r.get("yror") or 0, r["club"]) for r in rows if r["club"])
+        return (self.parent_club(first[0][2]), first[0][0]) if first else (None, None)
+
+    def claimed(self, x):
+        for v in self.legends:
+            if self.M.name_tier(v["name"], x["name"]) >= 3 or (
+                    v.get("row_name") and self.M.name_tier(v["row_name"], x["name"]) >= 3):
+                if self.clubs.same(x["club"], self.F.SHEET_NATION.get(x["sheet"]), v["club"], self.fam):
+                    return v["name"]
+        return None
+
+    def sheet_hits(self, names):
+        out = []
+        for x in self.sheet:
+            if x["name"] in self.ours and self.sheets.youth_tab(x["tab"]):
+                continue
+            t = max(self.M.name_tier(nm, x["name"]) or 0 for nm in names)
+            # the same name, accents aside: a one-word sheet name inside a longer
+            # one is another player ("Tiago" is not Tiago Leitao)
+            if t >= 3 and not self.claimed(x):
+                out.append((t, x))
+        return out
+
+    def placement(self, c):
+        """(squad sheet, youth tab, the club as that sheet writes it)."""
+        if c in self.struct:
+            return self.struct[c]
+        na = self.team_nation(c)
+        sh = self.nation_sheet.get(na)
+        if not sh and na in CONTINENT:
+            where = "Avulsos - " + CONTINENT[na]
+            pool = [x for x in self.sheet if x["sheet"] == where]
+            spelled = next((x["club"] for x in pool if x["club"] and self.clubs.same(x["club"], na, c, self.fam)), "")
+            self.struct[c] = (where, "Camadas jovens", spelled)
+            return self.struct[c]
+        pool = [x for x in self.sheet if (sh and x["sheet"] == sh) or (not sh and x["sheet"].startswith("Avulsos"))]
+        texts = {}
+        for x in pool:
+            if x["club"] and x["club"] not in texts:
+                texts[x["club"]] = x
+        spelled = next((t for t, x in texts.items() if self.clubs.same(t, self.F.SHEET_NATION.get(x["sheet"]), c, self.fam)), "")
+        where = texts[spelled]["sheet"] if spelled else (sh or "Avulsos (%s)" % na)
+        cj = sorted({x["tab"] for x in self.sheet if x["sheet"] == where and self.sheets.youth_tab(x["tab"])})
+        self.struct[c] = (where, cj[0] if cj else "no youth tab", spelled)
+        return self.struct[c]
+
+    # -- one player
+    def check(self, cid, label, doc):
+        F, fm27 = self.F, self.fm27
+        fid = doc.get("fm_id") or ""
+        if not fid.isdigit():
+            return dict(club=label, name=doc["name"], dbid=None, case="no DBID in the index")
+        d = int(fid)
+        if not fm27.has(d) or fm27.type(d) not in (2, 3):
+            return dict(club=label, name=doc["name"], dbid=d, case="not a player in the FM27 database")
+        ch = self.changes.get(d, {})
+        ca, pa = fm27.ca_pa(d)
+        dob = fm27.dob(d) or self.dob_by_name(d, doc) or self.fm26.dob(d)
+        full = self.nrr.split_name(doc)
+        names = {doc["name"], (full[0] + " " + full[1]).strip()}
+        rows = self.hist.rows(d)
+        age = (SEASON - dob[2] - ((dob[1], dob[0]) > (7, 1))) if dob else "gen"
+        e = dict(club=label, team=doc["team"]["name"], name=doc["name"], dbid=d, ca=ca, pa=pa,
+                 age=age, dob=dob, files=ch)
+        if ch and max(ch.values()) > NOTICEABLE:
+            e["case"] = "edited (>5 changes) - skipped"
+            return e
+        last = max((r["year"] for r in rows), default=None)
+        if any(r["year"] == last and r["onln"] and r["club"] and self.fam(r["club"], cid) for r in rows):
+            e["case"] = "loaned in - his contracting club's responsibility"
+            return e
+        props = self.props.get(str(d), {})
+        e["props"] = {f: dict(Counter(v)) for f, v in props.items()}
+        if d in LEAVE_ALONE:
+            e["case"] = "left as FM27 has him (user: %s)" % LEAVE_ALONE[d]
+            e["undo"] = sorted(props)
+            return e
+        retired_in = [f for f, v in props.items() if "PErt" in v]
+        e["undo"] = sorted(props)            # files whose small changes go
+        hits = self.sheet_hits(names)
+        here = [(t, x) for t, x in hits if self.clubs.same(x["club"], F.SHEET_NATION.get(x["sheet"]), cid, self.fam)]
+        hist_clubs = {r["club"] for r in rows if r["club"]}
+        there = []
+        for t, x in hits:
+            if (t, x) in here or not x["club"]:
+                continue
+            xid = self.resolve(x["club"], F.SHEET_NATION.get(x["sheet"]))
+            if not xid:
+                continue
+            if self.sheets.youth_tab(x["tab"]):
+                # a YOUTH-tab listing counts only at a club he is home-grown at
+                # (not Jorge Silva's loan at Boavista)
+                hg = fm27.home_grown(d)[0]
+                ok = any(xid == c or self.fam(xid, c) for c in hg) if hg else self.home_grown(rows, dob, xid)
+                if ok and self.last_youth_season(rows, dob, xid):
+                    there.append((t, x, xid))
+            elif any(self.fam(xid, h) for h in hist_clubs):
+                # a senior listing at any club of his history stands (Moutinho at Monaco)
+                there.append((t, x, xid))
+        row, ys = None, None
+        if here:
+            t, x = max(here, key=lambda h: h[0])
+            e["sheet"] = "%s / %s: %s at %s" % (x["sheet"], x["tab"], x["name"], x["club"])
+            e["case"] = "member here" + (" - remove our retirement" if retired_in else "")
+        elif there:
+            t, x, xid = there[0]
+            e["sheet"] = "%s / %s: %s at %s" % (x["sheet"], x["tab"], x["name"], x["club"])
+            youth_listed = self.sheets.youth_tab(x["tab"])
+            e["case"] = "member elsewhere%s -> players-for-script" % (" (youth tab)" if youth_listed else "")
+            row = xid
+            ys = self.last_youth_season(rows, dob, xid) if youth_listed else None
+        else:
+            ic = fm27.intl_caps(d) or (0, 0, 0, 0)
+            e["caps"] = ("%d" % ic[0] if ic[0] else "") + ("+%dy" % ic[2] if ic[2] else "") or None
+            yc, ys = self.hg_youth(d, dob, rows, hits)
+            if yc is None:
+                yc, ys = self.youth_club(dob, rows)
+            e["youth_club"] = "%s %s" % (self.team_name(yc), ys or "")
+            young = e["age"] == "gen" or e["age"] < 21
+            bad = lambda p, top: p is not None and (0 <= p <= top or (p < 0 and p not in GOOD_CODES))
+            if e["caps"]:
+                e["case"] = "international -> youth club (players-for-script)" + (" - remove our retirement" if retired_in else "")
+                row = yc
+            elif retired_in:
+                e["case"] = "not a member - already retired by our file"
+                e["undo"] = []
+            elif young and bad(pa, 120):
+                e["case"] = "not a member - retire (youth threshold)"
+            elif not young and bad(pa, 114):
+                e["case"] = "not a member - retire (PA under 115)"
+            elif young:
+                e["case"] = "young, no place -> youth club (players-for-script)"
+                row = yc
+            elif d in RETIRE_ANYWAY:
+                e["case"] = "senior, no place - retire (user: %s)" % RETIRE_ANYWAY[d]
+            else:
+                e["case"] = "senior, no place -> youth club (players-for-script)"
+                row = yc
+        if row is not None or e["case"].startswith("international"):
+            youth = "member elsewhere" not in e["case"] or "(youth tab)" in e["case"]
+            if youth:
+                yca, ypa = self.youth_ratings(d, pa, ca)
+                season = ys
+            else:
+                # his season at the club the sheet lists him at: most league games
+                # there, the oldest on a tie (Hwang at Daejeon 2016)
+                yca, ypa = ca, pa
+                games = defaultdict(int)
+                for r_ in rows:
+                    if r_["club"] and (r_["club"] == row or self.fam(r_["club"], row)):
+                        games[r_["year"]] += r_["apps"] or 0
+                season = min(games, key=lambda y: (-games[y], y)) if games else SEASON
+            e["script_row"] = [self.position(d), doc["name"], self.nation_code(d, doc), str(row or ""),
+                               str(season or ""), "", str(d), "", str(yca), str(ypa), str(yca), str(yca),
+                               str(max(yca - 45, 1)), "%d/%d/%d" % dob if dob else ""]
+            e["script_team"] = self.team_name(row)
+            if youth and row and "member elsewhere" not in e["case"]:
+                e["cj"] = self.placement(row)        # a youth-tab member is already in the tab
+        return e
+
+    def run(self, club_list):
+        squads = {}
+        for cid, (label, team_ids) in club_list.items():
+            progress.say("reading the FM27 squad of %s", label)
+            squads[cid] = []
+            for tid in team_ids:
+                squads[cid] += self.nrr.search("type_id:=person && team.id:=%d" % tid, n=250)
+        self.props = self.file_props({int(d["fm_id"]) for L in squads.values() for d in L
+                                      if (d.get("fm_id") or "").isdigit()})
+        res = []
+        for cid, (label, _ids) in club_list.items():
+            for k, doc in enumerate(squads[cid], 1):
+                if doc.get("classification_id") != "player":
+                    continue
+                progress.say("(%d/%d) checking %s for %s", k, len(squads[cid]), doc["name"], label)
+                res.append(self.check(cid, label, doc))
+        self.build._club_cache_save(self.cache)
+        return res
+
+    def outputs(self, res):
+        """The write steps' plan: youth-tab rows per squad-sheet tab, players-for-
+        script rows per country tab, this country's XML changes, and the changes
+        to delete later in the other files."""
+        cj, pfs, xml, later = defaultdict(list), defaultdict(list), [], []
+        for e in res:
+            r = e.get("script_row")
+            if r:
+                team = int(r[3]) if r[3] else None
+                if e.get("cj"):
+                    where, tab, spelled = e["cj"]
+                    if where.startswith("Avulsos (Peru"):
+                        where, tab = "Avulsos - América do Sul", "Camadas jovens"
+                    if tab == "no youth tab":
+                        tab = NEW_TABS.get(where, "%s - Camadas Jovens" % where)
+                    spelled = spelled or NAMED.get(team, self.team_name(team))
+                    row = [e["name"], r[0], pt_nation(r[2]), spelled]
+                    if where.startswith("Avulsos"):
+                        na = self.team_nation(team)
+                        row.append(PT_COUNTRY.get(na, na))
+                    cj["%s|%s" % (where, tab)].append({"row": row, "team": team, "dbid": e["dbid"]})
+                na = self.team_nation(team) if team else ""
+                tab = PT_COUNTRY.get(na) or na or "?"
+                if tab == na and na:
+                    progress.say("no Portuguese name for %s: players-for-script tab left as %s", na, na)
+                pfs[tab].append(r)
+            for f in e.get("undo") or []:
+                if f == self.country:
+                    xml.append(("drop small changes", e["name"], e["dbid"], e["props"].get(f)))
+                else:
+                    later.append((f, e["name"], e["dbid"], e["props"].get(f)))
+            if e["case"].startswith(("not a member - retire", "senior, no place - retire")):
+                xml.append(("add backdated retirement", e["name"], e["dbid"], None))
+        return {"country": self.country, "cj": cj, "pfs": pfs, "xml": xml, "later": later}
+
+
+def report(res, plan, labels):
+    out = []
+    for label in labels:
+        R = [e for e in res if e["club"] == label]
+        out.append("\n===== %s %d %s" % (label, len(R), dict(Counter(e["case"] for e in R))))
+        for case in sorted({e["case"] for e in R}):
+            if case.startswith("edited"):
+                continue
+            out.append("  -- " + case)
+            for e in sorted((e for e in R if e["case"] == case), key=lambda e: -(e.get("pa") or 0)):
+                out.append("     %-24s %-28s age %-4s CA/PA %s/%s caps %-4s %s %s %s %s" % (
+                    e["name"], e.get("team", ""), e.get("age"), e.get("ca"), e.get("pa"), e.get("caps") or "",
+                    e.get("props") or "", e.get("sheet") or ("youth club: " + e["youth_club"] if e.get("youth_club") else ""),
+                    ("| ROW " + " ; ".join(e["script_row"]) + " (" + e["script_team"] + ")") if e.get("script_row") else "",
+                    ("| CJ %s / %s as '%s'" % tuple(e["cj"])) if e.get("cj") else ""))
+    out.append("\n\n===== PLAN")
+    for key, rows in sorted(plan["cj"].items()):
+        out.append("\n-- youth tab %s (%d)" % (key.replace("|", " / "), len(rows)))
+        out += ["     " + " | ".join(r["row"]) for r in rows]
+    for tab, rows in sorted(plan["pfs"].items()):
+        out.append("\n-- players-for-script, %s (%d)" % (tab, len(rows)))
+        out += ["     " + " | ".join(r) for r in rows]
+    out.append("\n-- %s XML (%d)" % (plan["country"], len(plan["xml"])))
+    out += ["     %s: %s (%s) %s" % tuple(x) for x in plan["xml"]]
+    out.append("\n-- to delete later in other files (%d)" % len(plan["later"]))
+    out += ["     %s: %s (%s) %s" % tuple(x) for x in plan["later"]]
+    return "\n".join(out)
+
+
+def cmd_plan(a):
+    od = out_dir(a.country)
+    clubs = load_json(os.path.join(od, "clubs.json"))
+    if clubs is None:
+        sys.exit("no clubs.json: run `fm27_part2.py clubs %s` first" % a.country)
+    club_list = {int(k): (v[0], v[1]) for k, v in clubs.items()}
+    if a.only:
+        only = {int(x) for x in a.only.split(",")}
+        club_list = {k: v for k, v in club_list.items() if k in only}
+    p = Planner(a.country)
+    res = p.run(club_list)
+    plan = p.outputs(res)
+    save_json(res, os.path.join(od, "dry.json"))
+    save_json(plan, os.path.join(od, "plan.json"))
+    txt = report(res, plan, [v[0] for v in club_list.values()])
+    with open(os.path.join(od, "plan.txt"), "w", encoding="utf-8") as fh:
+        fh.write(txt)
+    c = Counter(e["case"] for e in res)
+    print("%d players at %d clubs -> %s" % (len(res), len(club_list), od))
+    for k, v in c.most_common():
+        print("  %4d  %s" % (v, k))
+    print("youth rows %d, players-for-script rows %d, XML %d, delete later %d" % (
+        sum(map(len, plan["cj"].values())), sum(map(len, plan["pfs"].values())), len(plan["xml"]), len(plan["later"])))
+
+
+# -------------------------------------------------------------------- xml ---
+def cmd_xml(a):
+    """Back the file up, drop the small changes of the placed players, add a
+    backdated retirement (no club + one PErt on 30/6/2024) for those removed."""
+    import build
+    import fm_names
+    import name_rebuilt_records as nrr
+    S = fm_names.UID_SCALE
+    plan = load_json(a.plan or os.path.join(out_dir(a.country), "plan.json"))
+    path = country_xml(a.country)
+    backup = os.path.join(files_dir(), "backup", "FMPT Legends - %s - target2026 - before part2 %s.xml"
+                          % (a.country, datetime.date.today().isoformat()))
+    os.makedirs(os.path.dirname(backup), exist_ok=True)
+    if not os.path.exists(backup):
+        shutil.copy2(path, backup)
+    drop = {str(x[2] * S) for x in plan["xml"] if x[0] == "drop small changes"}
+    retire = [x[2] for x in plan["xml"] if x[0] == "add backdated retirement"]
+    retire_uids = {str(d * S) for d in retire}
+    tree = ET.parse(path)
+    changes = tree.getroot().find('list[@id="db_changes"]')
+    gone = 0
+    # a retirement replaces whatever small changes the file had for him
+    for rec in list(changes):
+        u = rec.find('large[@id="db_unique_id"]')
+        if u is not None and u.get("value") in (drop | retire_uids):
+            changes.remove(rec)
+            gone += 1
+    docs = nrr.people(retire)
+    added = 0
+    for d in retire:
+        uid = d * S
+        rng = random.Random(uid)
+        progress.say("retiring %s (no club, retired 30/6/2024)", (docs.get(d) or {}).get("name") or d)
+        team = int(((docs.get(d) or {}).get("team") or {}).get("fm_id") or 0)
+        if team:
+            odvl = ET.Element("record")
+            ET.SubElement(odvl, "unsigned", id="id", value="1868854892")
+            ET.SubElement(odvl, "integer", id="Ttea", value=str(team))
+            changes.append(build.scalar_op(uid, "Pcti", ET.Element("null"), rng, odvl))
+            added += 1
+        for op in build.retirement_ops(uid, rng, RETIRE_DATE):
+            changes.append(op)
+            added += 1
+    tree.write(path, encoding="unicode", xml_declaration=False)
+    print("removed %d records (%d players), added %d (%d retirements); backup %s"
+          % (gone, len(drop | retire_uids), added, len(retire), backup))
+    # the changes in other files go to the delete-later list
+    dl_path = os.path.join(ROOT, "legends", "part2_delete_later.json")
+    dl = load_json(dl_path, [])
+    have = {(x["file"], x["dbid"]) for x in dl}
+    why = "Part 2 (%s run, %s): a squad player whose changes belong in no other file" % (
+        a.country, datetime.date.today().isoformat())
+    new = [{"file": f, "name": n, "dbid": d, "changes": c or {}, "why": why}
+           for f, n, d, c in plan["later"] if (f, d) not in have]
+    if new:
+        save_json(dl + new, dl_path)
+    print("%d entries added to %s" % (len(new), dl_path))
+
+
+# ------------------------------------------------------------------ youth ---
+# squad spreadsheet -> youth tab -> sheet id (the gid in the tab's link)
+SID = {("Portugal", "Camadas Jovens"): 305147662, ("Brasil", "Camadas Jovens"): 1903841201,
+       ("Bélgica", "Bélgica - Camadas Jovens"): 545690891, ("Espanha", "Espanha - CJ"): 8626514,
+       ("Itália", "Itália - Primavera"): 1111778258, ("Argentina", "Argentina - Camadas Jovens"): 1942387323,
+       ("Avulsos - América do Sul", "Camadas jovens"): 544959554,
+       ("Alemanha", "Alemanha - CJ"): 1741989129, ("Avulsos - América do Norte", "Camadas jovens"): 1688818967,
+       ("Avulsos - Europa", "Camadas jovens"): 735278878, ("Avulsos - África", "Camadas jovens"): 819594948,
+       ("Avulsos - Ásia e Oceânia", "Camadas jovens"): 1700000003, ("Dinamarca", "Dinamarca - CJ"): 583096370,
+       ("França", "França - CJ"): 468174960, ("Inglaterra", "Camadas Jovens"): 676349231,
+       ("Países Baixos", "Países Baixos - CJ"): 928209655, ("Suécia", "Suécia - Camadas Jovens"): 1993946801,
+       ("Suíça", "Switzerland - CJ"): 468706216, ("Sérvia", "Sérvia - Camadas Jovens"): 519352086,
+       ("Áustria", "Áustria - Camadas Jovens"): 574548539, ("Ucrânia", "Ucrânia - Camadas Jovens"): 983215303,
+       # created by Part 2 on 2026-11-17
+       ("Bulgária", "Bulgária - Camadas Jovens"): 1700000004, ("Chéquia", "República Checa - Camadas Jovens"): 1700000005,
+       ("Croácia", "Croácia - Camadas Jovens"): 1700000006, ("Eslováquia", "Eslováquia - Camadas Jovens"): 1700000007,
+       ("Grécia", "Grécia - Camadas Jovens"): 1700000008, ("México", "México - Camadas Jovens"): 1700000009,
+       ("Hungria", "Hungria - Camadas Jovens"): 1700000010,
+       ("Polónia", "Polónia - Camadas Jovens"): 1700000001, ("Noruega", "Noruega - Camadas Jovens"): 1700000002,
+       # found for Spain Part 2 (2026-12-08)
+       ("Estados Unidos da América", "Camadas Jovens"): 1368168491, ("Escócia", "Camadas Jovens"): 1834344107,
+       ("Roménia", "Roménia - Camadas Jovens"): 394962847, ("Turquia", "Turquia - Camadas Jovens"): 999993960,
+       ("Japão", "Japão - Camadas Jovens"): 1721333786, ("Rússia", "Rússia - Camadas Jovens"): 1723598620}
+# tabs whose order column is a formula (copied down after every write)
+FORMULA_TABS = {("Portugal", "Camadas Jovens"), ("Espanha", "Espanha - CJ"), ("Itália", "Itália - Primavera")}
+BY_NAME = {"Brasil", "Argentina"}
+SPELL = {("Espanha", "Mallorca"): "Real Mallorca", ("Espanha", "Alavés"): "Deportivo Alavés"}
+ORDEM = {"GR": 1, "DC": 2, "DD": 3, "DE": 4, "Mdef": 5, "MDef": 5, "MC": 6, "MAC": 7, "MO": 7, "ED": 8, "EE": 9, "PL": 10}
+EN_POS = {"GR": "GK", "DC": "CB", "DD": "RB", "DE": "LB", "Mdef": "DM", "MDef": "DM", "MC": "CM", "MAC": "AM",
+          "MO": "AM", "ED": "RW", "EE": "LW", "PL": "ST"}
+EN_NAT = {"Portugal": "Portugal", "Espanha": "Spain", "Inglaterra": "England", "Escócia": "Scotland",
+          "Áustria": "Austria", "Colômbia": "Colombia", "Bélgica": "Belgium", "França": "France", "Brasil": "Brazil",
+          "Timor-Leste": "Timor-Leste", "Macau": "Macau", "Nigéria": "Nigeria", "Gana": "Ghana", "Irlanda": "Ireland",
+          "País de Gales": "Wales", "Alemanha": "Germany", "Países Baixos": "Netherlands", "Itália": "Italy",
+          "Camarões": "Cameroon", "Costa do Marfim": "Ivory Coast", "Senegal": "Senegal", "Guiné-Bissau": "Guinea-Bissau",
+          "Cabo Verde": "Cape Verde", "Angola": "Angola", "Estados Unidos": "USA", "Jamaica": "Jamaica"}
+
+
+def new_tab(sid, title, header, rows):
+    """A new youth tab in the Belgica CJ tab's look, placed last."""
+    def cell(v, head=False, first=False):
+        b = {"bottom": {"style": "SOLID"}, "right": {"style": "SOLID"}}
+        if head:
+            b["top"] = {"style": "SOLID"}
+        if first:
+            b["left"] = {"style": "SOLID"}
+        tf = {"fontFamily": "Source Sans Pro"}
+        if head:
+            tf.update(bold=True, fontSize=11)
+        return {"userEnteredValue": {"stringValue": v},
+                "userEnteredFormat": {"textFormat": tf, "verticalAlignment": "MIDDLE", "borders": b}}
+    data = [{"values": [cell(h, True, i == 0) for i, h in enumerate(header)]}] + \
+           [{"values": [cell(v, False, i == 0) for i, v in enumerate(r)]} for r in rows]
+    width = lambda c, px: {"updateDimensionProperties": {"range": {"sheetId": sid, "dimension": "COLUMNS",
+                                                                   "startIndex": c, "endIndex": c + 1},
+                                                         "properties": {"pixelSize": px}, "fields": "pixelSize"}}
+    return [{"addSheet": {"properties": {"title": title, "sheetId": sid,
+                                         "gridProperties": {"rowCount": 200, "columnCount": max(6, len(header)),
+                                                            "frozenRowCount": 1}}}},
+            {"updateCells": {"start": {"sheetId": sid, "rowIndex": 0, "columnIndex": 0},
+                             "fields": "userEnteredValue,userEnteredFormat", "rows": data}},
+            width(0, 160), width(3, 150)]
+
+
+def num(v):
+    try:
+        return float(str(v).replace(",", "."))
+    except (TypeError, ValueError):
+        return None
+
+
+def cmd_youth(a):
+    """Youth-tab rows into the squad sheets, inside the club's block in the tab's
+    own order (an order column, else by name for Brasil/Argentina, else at the end
+    of the block); a club with no block starts one in alphabetical place, an
+    Avulsos club after the last club of its country. England's tab is in English.
+    A sheet with no youth tab gets a new one."""
+    import xlsx_read
+    import fm27_fix as F
+    import fm27_membership as M
+    import fm_names
+    import build
+    namer = fm_names.Names()
+    cache = build._club_cache()
+
+    def resolve(t, n):
+        h = build.resolve_club(t, n, cache)
+        return F.as_dbid(h["id"]) if h else None
+    clubs = M.Clubs(namer, resolve)
+    fam = lambda x, y: F.club_family(x, y, namer)
+    ids = load_json(os.path.join(ROOT, "work", "squad_sheet_ids.json"))
+    plan = load_json(a.plan or os.path.join(out_dir(a.country), "plan.json"))
+    od = os.path.join(out_dir(a.country), "youth")
+    os.makedirs(od, exist_ok=True)
+    by_sheet = defaultdict(list)
+    for key, rows in sorted(plan["cj"].items()):
+        sheet, tab = key.split("|")
+        by_sheet[sheet].append((tab, rows))
+    for sheet, tabs in by_sheet.items():
+        reqs = []
+        xlsx = os.path.join(ROOT, "work", "squad_sheets", "%s.xlsx" % sheet)
+        book = xlsx_read.read(xlsx) if os.path.exists(xlsx) else {}
+        # an xlsx export cuts tab names to Excel's 31 characters ("República Checa -
+        # Camadas Jovens" reads "... Joven"): key them back by the full name
+        for t, _ in tabs:
+            if t not in book and len(t) > 31 and t[:31] in book:
+                book[t] = book.pop(t[:31])
+        for tab, rows in tabs:
+            if (sheet, tab) in SID and tab not in book:
+                sys.exit("%s / %s exists but the export %s predates it: export the sheet again" % (sheet, tab, xlsx))
+            if tab in book and (sheet, tab) not in SID:
+                sys.exit("%s / %s has no sheet id: add its gid to SID" % (sheet, tab))
+            if tab not in book:
+                sid = 1700000000 + (sum(map(ord, sheet + tab)) * 7919) % 99999989
+                rows = sorted(rows, key=lambda r: (r["row"][3].casefold(), ORDEM.get(r["row"][1], 99)))
+                reqs += new_tab(sid, tab, ["Jogador", "Posição", "País", "Equipa"], [r["row"][:4] for r in rows])
+                print("%-26s NEW TAB %s (%d rows, sheet id %d - add it to SID)" % (sheet, tab, len(rows), sid))
+                continue
+            sid = SID[(sheet, tab)]
+            cells = book[tab]
+            nr = max(r for r, _ in cells)
+            nc = max(c for _, c in cells)
+            get = lambda r, c: str(cells.get((r, c)) or "").strip()
+            hr = next(r for r in range(1, 6) if any(M.plain(get(r, c)) in ("jogador", "nome", "player") for c in range(1, nc + 1)))
+            lab = {M.plain(get(hr, c)): c for c in range(1, nc + 1) if get(hr, c)}
+            cn = lab.get("jogador") or lab.get("nome") or lab.get("player")
+            cp, cx = cn + 1, cn + 2
+            ct = lab.get("equipa") or lab.get("clube") or lab.get("team")
+            cpc = lab.get("pais do clube")
+            english = "player" in lab
+            last = max(r for r in range(hr + 1, nr + 1) if get(r, cn))
+            # an order column: labelled Ordem, or the column after the last one
+            # with numbers on most rows (Spain, Italy)
+            co = lab.get("ordem")
+            if not co:
+                nxt = (cpc or ct) + 1
+                filled = [get(r, nxt) for r in range(hr + 1, last + 1) if get(r, cn)]
+                if filled and sum(1 for v in filled if num(v) is not None) > 0.8 * len(filled):
+                    co = nxt
+            width = max(c for c in (cn, cp, cx, ct, cpc or 0, co or 0) if c) - cn + 1
+            data = {r: {c: get(r, c) for c in range(cn, cn + width)} for r in range(hr + 1, last + 1)}
+            nation = F.SHEET_NATION.get(sheet)
+            uses_mo = sum(1 for d in data.values() if d[cp].startswith("MO")) > sum(1 for d in data.values() if d[cp].startswith("MAC"))
+            uses_MDef = sum(1 for d in data.values() if d[cp].startswith("MDef")) > sum(1 for d in data.values() if d[cp].startswith("Mdef"))
+            inserts = {}
+            for item in rows:
+                row, team = item["row"], item["team"]
+                name, pos, nat = row[0], row[1], row[2]
+                if uses_mo and pos == "MAC":
+                    pos = "MO"
+                if uses_MDef and pos == "Mdef":
+                    pos = "MDef"
+                exact, loose = [], []
+                for t in dict.fromkeys(d[ct] for d in data.values() if d[ct]):
+                    rid = resolve(t, nation)
+                    if rid == team:
+                        exact.insert(0, t)          # the club itself before a relative (Vitoria SC, not FC)
+                    elif rid and fam(rid, team):
+                        exact.append(t)
+                    elif clubs.same(t, nation, team, fam):
+                        loose.append(t)             # "Real Mallorca", "Deportivo Alaves"
+                mine = exact or loose
+                spelled = mine[0] if mine else SPELL.get((sheet, row[3]), row[3])
+                # the club's block: its longest run of consecutive rows
+                runs, cur = [], []
+                for r in sorted(data):
+                    if data[r][ct] == spelled and (not cur or r == cur[-1] + 1):
+                        cur.append(r)
+                    elif data[r][ct] == spelled:
+                        runs.append(cur)
+                        cur = [r]
+                runs.append(cur)
+                block = max(runs, key=len)
+                if block:
+                    at = block[-1] + 1
+                    if co:
+                        after = [r for r in block if (num(data[r][co]) or 99) <= ORDEM.get(pos, 99)]
+                        at = (after[-1] + 1) if after else block[0]
+                    elif sheet in BY_NAME:
+                        after = [r for r in block if data[r][cn].casefold() <= name.casefold()]
+                        at = (after[-1] + 1) if after else block[0]
+                elif cpc:
+                    same = [r for r, d in data.items() if d[ct] and d[cpc].casefold() == (row[4] if len(row) > 4 else "").casefold()]
+                    at = (same[-1] + 1) if same else last + 1
+                else:
+                    later = [r for r, d in data.items() if d[ct] and d[ct].casefold() > spelled.casefold()]
+                    at = later[0] if later else last + 1
+                vals = {cn: name, cp: EN_POS.get(pos, pos) if english else pos,
+                        cx: EN_NAT.get(nat, nat) if english else nat, ct: spelled}
+                if cpc:
+                    vals[cpc] = row[4] if len(row) > 4 else ""
+                if co:
+                    vals[co] = ORDEM.get(pos, "")
+                inserts.setdefault(at, []).append([vals.get(c, "") for c in range(cn, cn + width)])
+                print("%-26s %-24s %-5s -> %-32s row %d (%s)" % (sheet, name, pos, spelled, at,
+                                                               "in its block" if block else "new block"))
+            for at in sorted(inserts, reverse=True):          # bottom-up: row numbers stay valid
+                vs = sorted(inserts[at], key=lambda v: (v[ct - cn] != (data.get(at - 1) or {}).get(ct), ORDEM.get(v[cp - cn], 99)))
+                reqs.append({"insertDimension": {"range": {"sheetId": sid, "dimension": "ROWS", "startIndex": at - 1,
+                                                           "endIndex": at - 1 + len(vs)}, "inheritFromBefore": at > hr + 1}})
+                reqs.append({"updateCells": {"start": {"sheetId": sid, "rowIndex": at - 1, "columnIndex": cn - 1},
+                                             "fields": "userEnteredValue",
+                                             "rows": [{"values": [{"userEnteredValue": {"numberValue": v} if isinstance(v, int)
+                                                                   else {"stringValue": v}} for v in r]} for r in vs]}})
+            if co and (sheet, tab) in FORMULA_TABS:
+                end = last + sum(map(len, inserts.values()))
+                # the first data row's formula, wherever the inserts above it pushed it:
+                # rows inserted AT the first data row (Espanha's "A." clubs) sit above it
+                # and are blank, so copying row hr+1 itself would wipe the column
+                top = hr + len(inserts.get(hr + 1, []))
+                src = {"sheetId": sid, "startRowIndex": top, "endRowIndex": top + 1, "startColumnIndex": co - 1, "endColumnIndex": co}
+                dst = dict(src, startRowIndex=hr, endRowIndex=end)
+                reqs.append({"copyPaste": {"source": src, "destination": dst, "pasteType": "PASTE_FORMULA"}})
+        path = os.path.join(od, "%s.json" % sheet)
+        save_json({"spreadsheetId": ids.get(sheet), "requests": reqs}, path)
+        if not ids.get(sheet):
+            print("!! no spreadsheet id for %s in work/squad_sheet_ids.json" % sheet)
+    build._club_cache_save(cache)
+    print("requests in", od)
+
+
+# -------------------------------------------------------------------- pfs ---
+def cmd_pfs(a):
+    """Players-for-script rows per tab, as typed values: numbers stay numbers and
+    the date of birth is a date serial (days since 30/12/1899), ready for the
+    Sheets connector's append_values."""
+    plan = load_json(a.plan or os.path.join(out_dir(a.country), "plan.json"))
+    out = {}
+    for tab, rows in plan["pfs"].items():
+        typed = []
+        for r in rows:
+            t = []
+            for i, v in enumerate(r):
+                if i == 13 and v:
+                    d, m, y = map(int, v.split("/"))
+                    t.append((datetime.date(y, m, d) - datetime.date(1899, 12, 30)).days)
+                elif re.fullmatch(r"-?\d+", v or ""):
+                    t.append(int(v))
+                else:
+                    t.append(v)
+            typed.append(t)
+        out[tab] = typed
+    path = os.path.join(out_dir(a.country), "pfs.json")
+    save_json(out, path)
+    for tab, rows in sorted(out.items()):
+        print("%-24s %d rows" % (tab, len(rows)))
+    print("->", path)
+
+
+def cmd_written(a):
+    od = out_dir(a.country)
+    dst = os.path.join(od, "written_%s.json" % datetime.datetime.now().strftime("%Y%m%d-%H%M"))
+    shutil.copy2(os.path.join(od, "plan.json"), dst)
+    print("->", dst)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name, fn in (("clubs", cmd_clubs), ("plan", cmd_plan), ("xml", cmd_xml), ("youth", cmd_youth),
+                     ("pfs", cmd_pfs), ("written", cmd_written)):
+        p = sub.add_parser(name)
+        p.add_argument("country", help="the file's country, as in 'FMPT Legends - <Country> - target2026.xml'")
+        p.set_defaults(fn=fn)
+        if name == "plan":
+            p.add_argument("--only", help="club DBIDs, comma-separated")
+        if name in ("xml", "youth", "pfs"):
+            p.add_argument("--plan", help="default work/part2/<Country>/plan.json")
+    a = ap.parse_args()
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

@@ -20,6 +20,13 @@ if __name__ == "__main__" and not sys.flags.utf8_mode:
     import subprocess
     sys.exit(subprocess.call([sys.executable, "-X", "utf8"] + sys.argv))
 
+# the FM database the readers use follows the target season (2025 = FM26,
+# 2026 = FM27), and has to be set before they are imported
+_ts = next((sys.argv[i + 1] for i, x in enumerate(sys.argv[:-1]) if x == "--target-season"), None) or \
+    next((x.split("=", 1)[1] for x in sys.argv if x.startswith("--target-season=")), None)
+if _ts and not os.environ.get("FMPT_EDITION"):
+    os.environ["FMPT_EDITION"] = str(int(_ts) - 1999)
+
 import build
 import progress
 
@@ -47,8 +54,11 @@ def write_report(path, result, row):
     lines.append("")
     lines.append("## Profile")
     lines.append("- Name: first %s, last %s, common %s, full %s" % (p.first, p.last, p.common or "-", p.full or "-"))
-    lines.append("- DOB (real): %d/%d/%d -> shifted %d/%d/%d"
-                 % (p.dob[0], p.dob[1], p.dob[2], p.dob[0], p.dob[1], p.dob[2] + result["offset"]))
+    if p.dob:
+        lines.append("- DOB (real): %d/%d/%d -> shifted %d/%d/%d"
+                     % (p.dob[0], p.dob[1], p.dob[2], p.dob[0], p.dob[1], p.dob[2] + result["offset"]))
+    else:
+        lines.append("- DOB: none in any source - Pdob left unset, add it by hand")
     lines.append("- Nation: %s (DBID %s)" % (p.nation, result["nation_dbid"]))
     lines.append("- Place of birth: %s" % (p.birthplace or "-"))
     born_in, eth, label = result["ethnicity"]
@@ -218,21 +228,24 @@ def target_ids(rows):
 
 def import_downloads(folder):
     """Move the bookmarklets' files into cache/. A browser saves a repeat as
-    "zerozero_183908 (1).txt": the newest copy of each player wins."""
+    "zerozero_183908 (1).txt": the newest copy of each player wins. An nft page
+    (nft_<id>.txt) goes in as nft_player_<id>.txt, the name sources/nft.fetch
+    looks for first."""
     import shutil
     cache = os.path.join(HERE, "cache")
     newest = {}
     for f in os.listdir(folder):
-        m = re.match(r"^((?:zerozero_\d+|bdfutbol_j\d+))(?: \(\d+\))?\.txt$", f)
+        m = re.match(r"^((?:zerozero_\d+|bdfutbol_j\d+|nft_\d+))(?: \(\d+\))?\.txt$", f)
         if m:
             path = os.path.join(folder, f)
             if m.group(1) not in newest or os.path.getmtime(path) > os.path.getmtime(newest[m.group(1)]):
                 newest[m.group(1)] = path
     for key, path in sorted(newest.items()):
-        shutil.copy2(path, os.path.join(cache, key + ".txt"))
-        print("imported", os.path.basename(path), "->", "cache/%s.txt" % key)
+        name = ("nft_player_%s.txt" % key[4:]) if key.startswith("nft_") else key + ".txt"
+        shutil.copy2(path, os.path.join(cache, name))
+        print("imported", os.path.basename(path), "->", "cache/%s" % name)
     for f in os.listdir(folder):
-        if re.match(r"^(?:zerozero_\d+|bdfutbol_j\d+)(?: \(\d+\))?\.txt$", f):
+        if re.match(r"^(?:zerozero_\d+|bdfutbol_j\d+|nft_\d+)(?: \(\d+\))?\.txt$", f):
             os.remove(os.path.join(folder, f))
     if not newest:
         print("no bookmarklet files in", folder)
@@ -248,7 +261,7 @@ def main():
                          "already in --out-dir and are merged as they are")
     ap.add_argument("--import-downloads", nargs="?", const=os.path.expanduser("~/Downloads"),
                     metavar="DIR", help="first move the bookmarklet files (zerozero_*.txt, "
-                    "bdfutbol_*.txt) from DIR (default ~/Downloads) into cache/")
+                    "bdfutbol_*.txt, nft_*.txt) from DIR (default ~/Downloads) into cache/")
     ap.add_argument("--target-season", type=int, default=2025,
                     help="season the legends are moved to (2025 = 2025/26, FM26)")
     a = ap.parse_args()
@@ -278,6 +291,11 @@ def main():
         stem = "%s (%s)" % (name, row["dbid"] or "row %d" % (i + 2)) if name in repeated else name
         out_xml = os.path.join(a.out_dir, "FMPT Legends - %s - %s.xml" % (mode, stem))
         if a.only and name not in a.only:
+            # a fix row whose id the database lost was built as a creation, under
+            # that name (Pavoni, Mac Allister in FM27 - 2026-12-08)
+            alt = os.path.join(a.out_dir, "FMPT Legends - create - %s.xml" % stem)
+            if mode == "fix" and not os.path.exists(out_xml) and os.path.exists(alt):
+                out_xml, mode = alt, "create"
             if os.path.exists(out_xml):
                 done.append(out_xml)
                 summary.append((name, mode, "KEPT", "not rebuilt this run", 0))

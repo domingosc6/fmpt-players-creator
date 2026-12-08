@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Builds the two bookmarklets (zerozero, bdfutbol) from the extractor
-scripts in ../sources, so a bookmark reads a page exactly the way the tested
-parsers expect. No Claude needed: open a player's page in any browser, click
-the bookmark, and it saves the page's career as zerozero_<id>.txt or
-bdfutbol_<id>.txt (in Downloads). `create_legends.py --import-downloads`
-then moves them into cache/.
+"""Builds the bookmarklets (zerozero, bdfutbol, nft) so a bookmark reads a page
+exactly the way the tested parsers expect. No Claude needed: open a player's
+page in any browser, click the bookmark, and it saves zerozero_<id>.txt,
+bdfutbol_<id>.txt or nft_<id>.txt (in Downloads). `create_legends.py
+--import-downloads` then moves them into cache/.
+
+All three are built from the extractor scripts in ../sources (*_extract.js);
+the importer stores an nft file as cache/nft_player_<id>.txt, where
+sources/nft.fetch looks first.
 
 Usage:  python3 bookmarklets/make.py    ->  bookmarklets/bookmarklets.html
 """
@@ -22,6 +25,7 @@ SAVE = {
     "zerozero": ("__zz", r"/(?:jogador|joueur|player|jugador|giocatore)/[^/]+/(\d+)", "zerozero_%s.txt",
                  "www.zerozero.pt/jogador/"),
     "bdfutbol": ("__bdf", r"/j/(j\d+)\.html", "bdfutbol_%s.txt", "www.bdfutbol.com/es/j/"),
+    "nft": ("__nft", r"/player/(\d+)/", "nft_%s.txt", "www.national-football-teams.com/player/"),
 }
 # the extractors read one language's labels and values (Portuguese zerozero,
 # Spanish bdfutbol); another language's page gives an empty profile, so the
@@ -32,6 +36,13 @@ LANGUAGE = {
     "bdfutbol": "if(!location.pathname.startsWith('/es/')){alert('This bookmark reads the Spanish page. "
                 "Opening it now: click the bookmark again there.');"
                 "location.pathname=location.pathname.replace(/^\\/[a-z]{2}\\//,'/es/');return;}",
+    # national-football-teams: English position names; /de/ /fr/ /es/ are the
+    # other languages. Its "not a bot" check is passed by the user, never here.
+    "nft": "if(/^\\/(de|fr|es)\\//.test(location.pathname)){alert('This bookmark reads the English page. "
+           "Opening it now: click the bookmark again there.');"
+           "location.pathname=location.pathname.replace(/^\\/(de|fr|es)\\//,'/');return;}"
+           "if(document.body.innerText.slice(0,3000).includes('not a bot')){alert('The site is showing its "
+           "bot check. Pass it, then click again.');return;}",
 }
 
 
@@ -51,7 +62,7 @@ def bookmarklet(name):
         "if(!m){alert('Not a %s player page');return;}"
         "%s"
         "const txt=window.%s;"
-        "if(txt.split('\\n').filter(l=>/^\\d{4}/.test(l)).length===0)"
+        "if(txt.split('\\n').filter(l=>/^(?:club: )?\\d{4}/.test(l)).length===0)"
         "{if(!confirm('No career rows found on this page. Save anyway?'))return;}"
         "const a=document.createElement('a');"
         "a.href=URL.createObjectURL(new Blob([txt+'\\n'],{type:'text/plain;charset=utf-8'}));"
@@ -75,10 +86,12 @@ color:#fff;text-decoration:none;font-weight:600}code{background:#eee;padding:1px
 <p>Drag each button to your bookmarks bar.</p>
 %s
 <h2>Use</h2><ol>
-<li>Open a player's page: <code>%s...</code> or <code>%s...</code></li>
-<li>Click the matching bookmark. It saves <code>zerozero_&lt;id&gt;.txt</code> or
-<code>bdfutbol_&lt;id&gt;.txt</code> to your Downloads.</li>
-<li>Run <code>/usr/bin/python3 creator/create_legends.py sheet.csv --import-downloads</code>:
+<li>Open a player's page: <code>%s...</code>, <code>%s...</code> or
+<code>www.national-football-teams.com/player/...</code></li>
+<li>Click the matching bookmark. It saves <code>zerozero_&lt;id&gt;.txt</code>,
+<code>bdfutbol_&lt;id&gt;.txt</code> or <code>nft_&lt;id&gt;.txt</code> to your Downloads.
+If national-football-teams shows its "not a bot" check, pass it first, then click.</li>
+<li>Run <code>py creator/create_legends.py sheet.csv --import-downloads</code>:
 the files move into <code>creator/cache/</code> and the batch reads them.</li></ol>
 <p>A page with several career tables (veterans, futsal, coaching) is read as the batch expects;
 those rows are dropped by the parser, not the bookmark.</p></body></html>""" % (

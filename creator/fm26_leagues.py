@@ -27,7 +27,7 @@ import sys
 import fm26_install
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(HERE, "cache", "fm26_league_history.json")
+CACHE = os.path.join(HERE, "cache", fm26_install.cache_name("fm26_league_history.json"))
 DB_DIR = fm26_install.db_dir()
 HISTORY, TEAMS, COMPS = ("server", 75), ("server", 28), ("client", 5)
 

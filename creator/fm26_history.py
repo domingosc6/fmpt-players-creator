@@ -28,10 +28,11 @@ NONE = 0xFFFFFFFF          # an empty club or division cell
 HEADER = {"pl_hist_dt": 8, "pl_hist_id": 8, "pl_hist_index": 12}
 
 
-def _load(name, edition=26):
+def _load(name, edition=None):
+    edition = edition or fm26_install.EDITION
     path = os.path.join(HERE, "cache", "fm%d_%s.bin" % (edition, name))
     if not os.path.exists(path):
-        src = DB_DIR if edition == 26 else fm26_install.db_dir(edition)
+        src = fm26_install.db_dir(edition)
         raw = open(os.path.join(src, name + ".dat"), "rb").read()
         # the zstd stream starts after a short `tad` header whose length varies by
         # edition (FM24's index has 8 bytes, FM26's 12); FM24 stores pl_hist_id
@@ -53,7 +54,7 @@ def _date(doy, year):
 
 
 class History:
-    def __init__(self, edition=26):
+    def __init__(self, edition=None):
         idx = _load("pl_hist_index", edition)
         n = struct.unpack_from("<I", idx, 0)[0]
         pairs = struct.unpack_from("<%dI" % (2 * n), idx, 4)
