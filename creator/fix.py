@@ -263,7 +263,14 @@ def build_fix(row, out_xml):
         pr["club"] = build.team_ref(r["club"]) if r["club"] else None
         pr["divi"] = build.comp_ref(r["divi"]) if r["divi"] else None
         pr["apps"], pr["gols"] = r["apps"], r["gols"]
-        pr["ytht"], pr["onln"] = r["ytht"], r["onln"]
+        # the database ticks youth on seasons he played at 19+ (Alberto Lora, Sporting
+        # Gijon 2008/09 at 21, 8 apps): the tick only stands at 18 or younger on
+        # 1 July, the youth-flag rule everywhere else (user, 2026-12-09)
+        youth = r["ytht"] and not (dob and rtc.age_on_1_july(dob, r["year"]) > 18)
+        if r["ytht"] and not youth:
+            flags.append("Youth tick dropped on %d/%02d at %s: aged %d on 1 July." % (
+                r["year"], (r["year"] + 1) % 100, r["club"], rtc.age_on_1_july(dob, r["year"])))
+        pr["ytht"], pr["onln"] = youth, r["onln"]
         # FM26's own negative fee codes (-2) are refused by the editor, and the
         # row's later cells - join, leaving, club, division - then fail with it
         # (user, 2026-10-23: Pedro Ferreira's Varzim 2019/20). Only real fees go.
@@ -359,9 +366,9 @@ def build_fix(row, out_xml):
 def write_report(path, res, row):
     doc = res["doc"]
     fmt = lambda d: "%d/%d/%d" % d if d else "-"
-    L = ["# %s - fix probe (FM26 DBID %s)" % (row["name"], row["dbid"]), "",
-         "FM26 has him as **%s** at %s. Prime season %s, target %s at club %s, offset %+d years."
-         % (doc.get("classification_id"), (doc.get("team") or {}).get("name", "-"),
+    L = ["# %s - fix probe (FM%d DBID %s)" % (row["name"], build.fm26_install.EDITION, row["dbid"]), "",
+         "FM%d has him as **%s** at %s. Prime season %s, target %s at club %s, offset %+d years."
+         % (build.fm26_install.EDITION, doc.get("classification_id"), (doc.get("team") or {}).get("name", "-"),
             row["prime_season"], row["target_season"], res["target_id"], res["offset"]),
          "", "Record id: `%s` (DBID x 4294967297)" % res["uid"], "", "## Verification"]
     v = res["verify"]
@@ -542,7 +549,7 @@ def build_retire(row, out_xml):
 def write_retire_report(path, res, row):
     doc = res["doc"]
     L = ["# %s - retire (FM26 DBID %s)" % (row["name"], row["dbid"]), "",
-         "FM26 has him as **%s** at %s." % (doc.get("classification_id"),
+         "FM%d has him as **%s** at %s." % (build.fm26_install.EDITION, doc.get("classification_id"),
                                              (doc.get("team") or {}).get("name", "-")), "",
          "## Written",
          "- Pcti -> none (was %s)" % (res["team"] or "-"),

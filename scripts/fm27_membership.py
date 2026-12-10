@@ -57,6 +57,15 @@ def fold(s):
 
 
 def name_tier(mine, theirs):
+    """Djukic and Đukić are one name: Đ is written D or Dj (user, 2026-12-09)."""
+    t = _name_tier(mine, theirs)
+    if "đ" in (str(mine) + str(theirs)).lower():
+        dj = lambda x: str(x or "").replace("Đ", "Dj").replace("đ", "dj")
+        t = max(t, _name_tier(dj(mine), dj(theirs)))
+    return t
+
+
+def _name_tier(mine, theirs):
     """With the special characters first, then without them (user, 2026-11-15:
     Pepe and Pepe-with-accents are two players): 4 the same name, 3 the same once
     accents and special letters are gone, 2 the same words in any order or one
@@ -143,6 +152,9 @@ def rule_name(got, fallback):
     return got.get("Pfln") or fallback
 
 
+CLUB_TYPE_WORDS = {"real", "racing", "sporting", "atletico", "deportivo", "club", "clube", "union"}
+
+
 class Clubs:
     """Does a club written as text (Comparativo Team, a squad sheet) name club id cid?"""
 
@@ -170,7 +182,13 @@ class Clubs:
         # or fewer) may begin one. A plain prefix let "Porto" begin Rio Ave's
         # hashtag "PorTodosVencer" and "Madrid" match Atletico for Real Madrid
         # (2026-11-15)
+        # a club-type word the sheet spells out where FM keeps only its initial: the
+        # sheet's "Real Mallorca" is FM's Mallorca, "r.c.d. mallorca sad" (2026-12-09)
+        e = self.namer.entry("team", cid) or {}
+        inits = {t for n in [e.get("n")] + list(e.get("t") or []) if n
+                 for t in re.findall(r"(?<![a-z])([a-z])\.", plain(n))}
         return bool(words) and bool(pool) and all(any(p == w or (len(w) <= 4 and p.startswith(w)) for p in pool)
+                                                  or (w in CLUB_TYPE_WORDS and w[0] in inits)
                                                   for w in words)
 
 
@@ -243,9 +261,37 @@ def decide(legends, comp_rows, sheet_players, clubs, family, sheet_nation, alias
             if young:
                 out[uid] = {"how": "youth", "sheet": "%s / %s: %s" % (found[0]["sheet"], found[0]["tab"], found[0]["name"])}
                 continue
-            why = "only in a youth tab (%s / %s: %s) and not 19 or younger" % (found[0]["sheet"], found[0]["tab"], found[0]["name"])
+            # older and only in a youth tab at his club: kept there, his career and age
+            # fixed as for anyone else (user, 2026-12-09: Morata, Thiago, Sergi Roberto)
+            out[uid] = {"how": "sheet", "youth_tab": True,
+                        "sheet": "%s / %s: %s" % (found[0]["sheet"], found[0]["tab"], found[0]["name"])}
+            continue
         else:
             why = "not in the Comparativo nor in any squad sheet at his club"
+            # his full name (two words or more, same once accents go) in a SENIOR tab
+            # at another club: the sheet and the file disagree on his club, which is
+            # the user's call - held (kept, orange), never dropped (user rule
+            # 2026-11-14, restored 2026-12-09 for Italy: Materazzi at Perugia vs Inter)
+            # (one-word names too when the very same, youth tabs included: Casemiro,
+            # Rodrygo - the file's youth version at his first club, the sheet's senior)
+            other = [x for x in sheet_players if "sele" not in plain(x["sheet"])
+                     and ((len(L["name"].split()) >= 2 and name_tier(L["name"], x["name"]) >= 3)
+                          or name_tier(L["name"], x["name"]) == 4)]
+            # his surname on his own club's sheet (a senior tab): the file holds his full
+            # legal name and the sheet his common one (Robert Charlton = Bobby Charlton,
+            # Sulzeer Jeremiah Campbell = Sol Campbell) - held, never dropped (2026-12-09)
+            sur = fold(L["name"]).split()[-1:] if fold(L["name"]) else []
+            kin = [x for x in sheet_players if not x["youth"] and sur and len(sur[0]) > 2
+                   and fold(x["name"]).split()[-1:] == sur and at_club(L, x["club"], sheet_nation(x))]
+            if kin and not other:
+                out[uid] = {"how": "hold", "why": "his surname is on his club's squad sheet (%s / %s: %s) - the same player under another name?"
+                            % (kin[0]["sheet"], kin[0]["tab"], kin[0]["name"])}
+                continue
+            if other:
+                out[uid] = {"how": "hold", "why": "the squad sheets list him at another club (%s / %s: %s at %s)"
+                            % (other[0]["sheet"], other[0]["tab"], other[0]["name"], other[0]["club"]),
+                            "other": other}
+                continue
         if L["protected"]:
             out[uid] = {"how": "protected", "why": why}
         elif L.get("fm24"):
@@ -260,6 +306,30 @@ def decide(legends, comp_rows, sheet_players, clubs, family, sheet_nation, alias
                 if out[u].get("row") == row:
                     out[u]["shared_row"] = [v for v in us if v != u]
     return out
+
+
+def sheet_home(legends, out, sheet_players, sheet_nation):
+    """A legend the file never puts at a club (no club set, no open spell) whom the
+    squad sheets list under his full name: he goes to that club (user, 2026-12-09,
+    squad sheet first: Unai Emery is Sevilla's T, FM27 has him at Aston Villa).
+    Only when every listing of him names ONE club - a senior tab wins over a youth
+    tab. Returns {uid: (sheet club text, sheet nation, "sheet / tab: name")}."""
+    got = {}
+    for uid, L in legends.items():
+        v = out.get(uid) or {}
+        if L.get("file_club") or v.get("how") in ("row", "sheet", "youth"):
+            continue
+        name = L.get("name") or ""
+        if not name:
+            continue
+        hits = [x for x in sheet_players if (len(name.split()) >= 2 and name_tier(name, x["name"]) >= 3)
+                or name_tier(name, x["name"]) == 4]
+        senior = [x for x in hits if not x["youth"] and "sele" not in plain(x["sheet"])]
+        pick = senior or [x for x in hits if "sele" not in plain(x["sheet"])]
+        if pick and len({fold(x["club"]) for x in pick}) == 1:
+            x = pick[0]
+            got[uid] = (x["club"], sheet_nation(x), "%s / %s: %s" % (x["sheet"], x["tab"], x["name"]), x.get("pos") or "")
+    return got
 
 
 def moved_back(legends, comp_rows, out, taken_rows):

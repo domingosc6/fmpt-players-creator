@@ -824,7 +824,9 @@ def created_twin(uid, rs, cands, names, dob_of, namer):
         # the shared word must be his surname, or his whole one-word name ("Miguel",
         # "Costinha"): a first name alone pairs Chiquinho Conde with Francisco
         # Crisanto, who merely shares his birthday and club
-        if not theirs or not ((theirs[-1] in mine) or (len(short) == 1 and short <= set(theirs))):
+        # any of his surnames counts, not only the last (Ivan Helguera Borja is the
+        # real Ivan Helguera - user, 2026-12-09); the birthday check above stays
+        if not theirs or not ((set(theirs[1:] or theirs) & mine) or (len(short) == 1 and short <= set(theirs))):
             continue
         cpc, csp, _ = file_club(crs)
         # the same club is required: a birthday and a common name word alone pair
@@ -1017,6 +1019,39 @@ def _list_rows(nv):
                 r[f] = copy.deepcopy(e)
         out.append(r)
     return out
+
+
+# What the FM24 -> FM26 converter wrote under the FM24 build itself: its career and
+# spell rebuilds and the contract dates it appends to every record. A record whose
+# only FM24-build changes are these was never edited in FM24 (2026-12-09: Cheryshev,
+# FM18 profile, held as "FM24" for two contract dates).
+CONVERTER_STAMPED = {"Plhs", "Pnph", "PPsT", "Pcjd", "PCNj", "Pcsd", "Pcex"}
+
+
+# Portuguese names the squad sheets use for a nationality, folded -> FM's name, folded
+PT_NATIONS = {
+    "brasil": "brazil", "espanha": "spain", "italia": "italy", "inglaterra": "england",
+    "alemanha": "germany", "franca": "france", "holanda": "netherlands", "paises baixos": "netherlands",
+    "escocia": "scotland", "belgica": "belgium", "suecia": "sweden", "suica": "switzerland",
+    "dinamarca": "denmark", "noruega": "norway", "russia": "russia", "croacia": "croatia",
+    "servia": "serbia", "grecia": "greece", "turquia": "turkey", "polonia": "poland", "japao": "japan",
+    "estados unidos": "usa", "mexico": "mexico", "uruguai": "uruguay", "paraguai": "paraguay",
+    "colombia": "colombia", "nigeria": "nigeria", "gana": "ghana", "camaroes": "cameroon",
+    "marrocos": "morocco", "argelia": "algeria", "costa do marfim": "ivory coast", "cabo verde": "cape verde",
+    "mocambique": "mozambique", "guine-bissau": "guinea-bissau", "republica checa": "czech republic",
+    "hungria": "hungary", "romenia": "romania", "ucrania": "ukraine", "irlanda": "republic of ireland",
+    "pais de gales": "wales", "egito": "egypt", "tunisia": "tunisia", "eslovaquia": "slovakia",
+    "eslovenia": "slovenia", "equador": "ecuador", "africa do sul": "south africa", "coreia do sul": "korea republic",
+    "irlanda do norte": "northern ireland", "finlandia": "finland", "islandia": "iceland", "austria": "austria",
+}
+
+
+def edited_in_fm24(ws):
+    for r in ws:
+        b = c.rec_build(r) or 0
+        if b >= M.PROTECTED_FROM or (b >= M.FM24 and c.rec_prop(r) not in CONVERTER_STAMPED):
+            return True
+    return False
 
 
 def is_authored(plhs):
@@ -1228,6 +1263,27 @@ def sheet_clubs(country):
 
 
 # a file's name -> the nation of its own clubs, where the two differ
+def _other_files():
+    """dbid -> the files that change him (legends/players_index.csv)."""
+    out = defaultdict(set)
+    p = os.path.join(ROOT, "legends", "players_index.csv")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r["dbid"] and int(r["changes"] or 0) > 0:
+                    out[r["dbid"]].add(r["file"])
+    return out
+
+
+OTHER_FILES = _other_files()
+
+
+def name_tier_full(a, b):
+    """The same player by name: a full name the same once accents go, or the very
+    same one-word name."""
+    return (len(a.split()) >= 2 and M.name_tier(a, b) >= 3) or M.name_tier(a, b) == 4
+
+
 FILE_NATION = {"Czech": "Czech Republic", "USA": "United States", "China": "China PR"}
 
 # squad sheet (Drive title) -> the nation its clubs belong to; the Avulsos sheets
@@ -1618,6 +1674,49 @@ def main(argv=None):
         base = by_high.get(iu >> 32)
         if base and len(base) == 1:
             conts[base[0]].append(u)
+
+    def nation_ids(ws, d):
+        """Every nationality the file or the databases give him: each Pnti the file
+        ever set, FM27's/FM26's main nation and the name index's."""
+        out = set()
+        for r in ws:
+            if c.rec_prop(r) == "Pnti":
+                nv = r.find('*[@id="new_value"]')
+                out.update(as_dbid(int(e.get("value"))) for e in (nv.iter() if nv is not None else [])
+                           if e.get("id") in ("DBID", "Nnat") and e.get("value"))
+        if d:
+            for ed in (fm27, fm26):
+                if ed.has(d):
+                    try:
+                        n_ = (ed.birth_block(d) or {}).get("nation")
+                    except Exception:
+                        n_ = None
+                    if n_:
+                        out.add(n_)
+            n_ = ((docs.get(d) or {}).get("nation") or {}).get("fm_id")
+            if n_:
+                out.add(int(n_))
+        out.discard(None)
+        return out
+
+    def nation_terms(ids):
+        """Every way a squad sheet may write those nations: FM's name and search
+        terms (its three-letter code among them), plus the Portuguese name."""
+        ids = [i for i in ids if i]
+        namer.fetch([("nation", i) for i in ids])
+        out = set()
+        for i in ids:
+            e = namer.entry("nation", i) or {}
+            for t in [e.get("n")] + list(e.get("t") or []):
+                if t:
+                    out.add(M.fold(t))
+        out |= {M.fold(pt) for pt, en in PT_NATIONS.items() if M.fold(en) in out}
+        return out
+
+    def sheet_nation_hits(text, terms):
+        """The sheet's nationality cell ("ITA/BRA", "Brasil") names one of them."""
+        parts = [M.fold(x) for x in re.split(r"[/,;]", text or "") if x.strip()]
+        return any(x in terms for x in parts)
 
     def nation_name(ws, d):
         """His nationality's name: the file's latest Pnti, else the database's."""
@@ -2017,7 +2116,7 @@ def main(argv=None):
         # protected: edited in FM26 or FM27 (user, 2026-11-14 - FM24 builds are
         # also what the FM24->FM26 converter stamped on its own rebuilds)
         protected = max([c.rec_build(r) or 0 for r in ws] or [0]) >= M.PROTECTED_FROM
-        edited24 = max([c.rec_build(r) or 0 for r in ws] or [0]) >= M.FM24
+        edited24 = edited_in_fm24(ws)
         if uid in move:
             edited24 = protected = False    # FM26 had already lost him: nobody saw this record
         loan = None
@@ -2035,7 +2134,7 @@ def main(argv=None):
                        "name": M.rule_name(got, (namer.person(d) if d else None) or name),
                        "ca": ca, "pa": pa, "dob": last_dob(ws) or dob_of.get(uid), "protected": protected,
                        "fm24": edited24, "loan": loan, "slots": legend_pos(d, ws)[1],
-                       "nation": nation_name(ws, d), "file_club": any(file_club(ws)[:2]),
+                       "nation": nation_name(ws, d), "nation_ids": nation_ids(ws, d), "file_club": any(file_club(ws)[:2]),
                        # staff: ability as staff (Ncra/Npta) and the contract job (PCJO)
                        "nca": last_int(ws, "Ncra"), "npa": last_int(ws, "Npta"), "job": last_int(ws, "PCJO")}
 
@@ -2093,10 +2192,68 @@ def main(argv=None):
                                           "FM27 moved him to %s; club set back to %s (Comparativo)" % (
                                               namer.club(was) or was, namer.club(cid) or team)] if x)
         count["FM27 move undone"] += 1
+    # no club in the file, but the squad sheets list him at one club: he goes there
+    # (user, 2026-12-09, squad sheet first)
+    for uid, (team, nation, where, _pos) in M.sheet_home(players, verdict, fm27_sheets.load(),
+                                                    lambda x: SHEET_NATION.get(x["sheet"])).items():
+        cid = resolve(team, nation)
+        if not cid:
+            continue
+        was = players[uid]["club"]
+        verdict[uid] = {"how": "sheet", "sheet": where, "club": cid}
+        players[uid]["club"] = cid
+        final_club[uid] = cid
+        tail.extend(club_ops(int(st_of[uid]["uid"]), cid, None, rng))
+        row = st_of[uid]
+        row["status"] = YELLOW if row["status"] in (GREEN, BLUE, ORANGE) else row["status"]
+        row["obs"] = "; ".join(x for x in [row["obs"], "no club in the file; set to %s, where the squad sheets list him (%s), FM27 had %s"
+                                           % (namer.club(cid) or team, where, namer.club(was) or was or "no club")] if x)
+        count["club set from the squad sheets"] += 1
+    # his changes belong in another file: another country's file also edits him and
+    # the squad sheets list him only in that country (user, 2026-12-09: Abel Ruiz is
+    # Portugal's, at Braga) - every change here dropped
+    for uid, v in list(verdict.items()):
+        if v.get("how") == "row":
+            continue
+        L = players[uid]
+        dbid = st_of[uid].get("dbid")
+        others = {f for f in OTHER_FILES.get(str(dbid), set()) if f != country} if dbid else set()
+        if not others or not L.get("name"):
+            continue
+        hits = [x for x in fm27_sheets.load() if name_tier_full(L["name"], x["name"])
+                and "sele" not in M.plain(x["sheet"])]
+        nats = {SHEET_NATION.get(x["sheet"]) for x in hits}
+        mine = FILE_NATION.get(country, country)
+        owner = [f for f in others if FILE_NATION.get(f, f) in nats]
+        if hits and owner and mine not in nats:
+            verdict[uid] = {"how": "removed", "why": "his changes belong in the %s file (squad sheets: %s at %s)"
+                            % (owner[0], hits[0]["name"], hits[0]["club"])}
+            count["removed: belongs in another file"] += 1
     build._club_cache_save(club_cache)
     # the user's own verdicts, legends/<country>_decisions.json {"remove": {uid: why}}:
     # a record he decided to remove goes whatever the rules say (Adolfo Aldana's
     # two Coruna records, Spain - user, 2026-12-08)
+    # moved to a senior team: held because a SENIOR squad tab lists him at another
+    # club, and his name and one of his nationalities agree with that row (user,
+    # 2026-12-09: Toloi, a Goias legend the Serie A - Atual tab has at Atalanta) -
+    # every change dropped. Youth tabs and protected (FM26/27) records stay held.
+    for uid, v in list(verdict.items()):
+        if v.get("how") != "hold" or not v.get("other") or players[uid].get("protected"):
+            continue
+        # a one-word name is too common to prove it is him (user, 2026-12-09: Paulinho,
+        # a Corinthians legend matched to a Livorno Paulinho) - stays held; a free-agent
+        # tab or a row with no club is no senior team (Felipe, Jogadores livres)
+        if len((players[uid].get("name") or "").split()) < 2:
+            continue
+        terms = nation_terms(players[uid].get("nation_ids") or set())
+        hit = next((x for x in v["other"] if not x["youth"] and (x.get("club") or "").strip()
+                    and "livre" not in M.fold(x.get("tab") or "")
+                    and sheet_nation_hits(x.get("nation"), terms)), None)
+        if hit:
+            verdict[uid] = {"how": "removed", "moved_senior": True,
+                            "why": "moved to a senior team: %s / %s has him at %s (%s) - changes dropped"
+                                   % (hit["sheet"], hit["tab"], hit["club"], hit.get("nation"))}
+            count["removed: moved to a senior team"] += 1
     user_remove = decisions(country).get("remove", {})
     for uid, why in user_remove.items():
         if uid.startswith("_"):
@@ -2126,6 +2283,10 @@ def main(argv=None):
             row["status"] = ORANGE if row["status"] in (GREEN, BLUE) else row["status"]
             row["obs"] += ("; " if row["obs"] else "") + v["why"] + " - FM24 record, kept until you decide"
             count["FM24 record not found - asked"] += 1
+        elif v["how"] == "hold":
+            row["status"] = ORANGE if row["status"] in (GREEN, BLUE) else row["status"]
+            row["obs"] += ("; " if row["obs"] else "") + v["why"] + " - kept until you decide"
+            count["held: sheets list him at another club"] += 1
         elif v["how"] == "protected":
             row["status"] = ORANGE if row["status"] in (GREEN, BLUE) else row["status"]
             row["obs"] += ("; " if row["obs"] else "") + v["why"] + " - kept (FM24+ record), added to the Comparativo"
@@ -2169,7 +2330,7 @@ def main(argv=None):
                        "club": cl, "club_name": namer.club(cl) if cl else None,
                        "ca": last_int(rs, "Ncra"), "pa": last_int(rs, "Npta"), "job": last_int(rs, "PCJO"),
                        "dob": last_dob(rs), "protected": max(builds or [0]) >= M.PROTECTED_FROM,
-                       "fm24": max(builds or [0]) >= M.FM24, "nation": nation_name(rs, d), "in_fm27": fm27.has(d),
+                       "fm24": edited_in_fm24(rs), "nation": nation_name(rs, d), "in_fm27": fm27.has(d),
                        "status": GREEN if fm27.has(d) else RED,
                        "obs": "" if fm27.has(d) else "gone from FM27; staff are not recreated", "legend": False,
                        # FM27's own staff the file only touches (Ptaj, a club set): they may
@@ -2234,6 +2395,23 @@ def main(argv=None):
         sstaff[u]["obs"] = "FM27 moved him to %s; club set back to %s (Comparativo)" % (
             namer.club(was) or was or "no club", namer.club(cid) or team)
         count["staff FM27 move undone"] += 1
+    # no club in the file, the squad sheets list him at one club: he goes there
+    # (user, 2026-12-09: Unai Emery, Sevilla's T, whom FM27 has at Aston Villa)
+    for u, (team, nation, where, pos) in M.sheet_home(sstaff, sverdict, fm27_sheets.load(),
+                                                  lambda x: SHEET_NATION.get(x["sheet"])).items():
+        cid = resolve(team, nation)
+        if not cid or (sverdict.get(u) or {}).get("how") == "twin":
+            continue
+        was = sstaff[u]["club"]
+        sverdict[u] = {"how": "sheet", "sheet": where,
+                       "append": sstaff[u].get("job") == M.HEAD_COACH or M.plain(pos).strip(". ") in ("t", "treinador")}
+        sstaff[u]["club"] = cid
+        sstaff[u]["club_name"] = namer.club(cid) or team
+        tail.extend(club_ops(int(st_of[u]["uid"]) if u in st_of else int(u), cid, None, rng))
+        sstaff[u]["status"] = YELLOW
+        sstaff[u]["obs"] = "no club in the file; set to %s, where the squad sheets list him (%s), FM27 had %s" % (
+            namer.club(cid) or team, where, namer.club(was) or was or "no club")
+        count["staff club set from the squad sheets"] += 1
     for u, v in sverdict.items():
         if v["how"] == "removed":
             drop.add(u)

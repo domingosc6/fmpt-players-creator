@@ -75,8 +75,10 @@ def check_spells(path, uid, prop_id, expected):
     """Compare the replayed spells with the model's shifted spells: a list of
     {club, join, left(None = open)}. Returns a list of problem lines."""
     rows, dropped = replay_spells(path, uid, prop_id)
-    got = sorted((r["team"], r["join"], None if r["left"] == EMPTY else r["left"]) for r in rows)
-    want = sorted((s["club"], s["join"], s["left"]) for s in expected)
+    # a spell with no join date (Darmian, 2026-12-09) must sort, not crash
+    key = lambda t: [(x is None, x if x is not None else 0) for x in t]
+    got = sorted(((r["team"], r["join"], None if r["left"] == EMPTY else r["left"]) for r in rows), key=key)
+    want = sorted(((s["club"], s["join"], s["left"]) for s in expected), key=key)
     problems = ["dropped op, snapshot matched no row: %s" % d for d in dropped]
     if got != want:
         problems.append("replayed spells differ from the model:\n  got  %s\n  want %s" % (got, want))

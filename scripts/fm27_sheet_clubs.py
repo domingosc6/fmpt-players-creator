@@ -13,7 +13,14 @@ import os
 import sys
 import unicodedata
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fm27_sheets  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+# block headers: Portuguese "Posicao | Nome", English "Pos. | Name" (Italy)
+POS_HEAD = ("posicao", "pos.", "pos", "position")
 
 
 def plain(s):
@@ -26,18 +33,18 @@ def main(country, dump):
     out, counts, squads = {}, {}, {}
     for sh in sheets:
         title = sh["properties"]["title"]
-        youth = plain(title).startswith("camadas")
+        youth = fm27_sheets.youth_tab(title)
         grid = [[(c.get("formattedValue") or "").strip() for c in (r.get("values") or [])]
                 for r in (sh.get("data") or [{}])[0].get("rowData", [])]
         n = 0
-        if grid and grid[0] and plain(grid[0][0]) == "jogador":
+        if grid and grid[0] and plain(grid[0][0]) in ("jogador", "player"):
             # a list tab (Camadas Jovens, Avulsos): Jogador | Posicao | Pais | Equipa | ...
             for line in grid[1:]:
                 line = line + [""] * 5
                 name, pos, nat, club, flag = line[:5]
                 if not (name and club):
                     continue
-                y = youth or bool(flag.strip()) and plain(title).startswith("avulsos")
+                y = youth or bool(flag.strip()) and "avulsos" in plain(title)
                 squads.setdefault(club, []).append([pos, name, nat, y])
                 ent = [club, y]
                 if ent not in out.setdefault(name, []):
@@ -47,10 +54,10 @@ def main(country, dump):
             continue
         for r, row in enumerate(grid):
             for c, cell in enumerate(row):
-                if plain(cell) not in ("posicao", "posição") or r == 0:
+                if plain(cell) not in POS_HEAD or r == 0:
                     continue
                 nxt = row[c + 1] if c + 1 < len(row) else ""
-                if plain(nxt) != "nome":
+                if plain(nxt) not in ("nome", "name", "jogador", "player"):
                     continue
                 club = grid[r - 1][c] if c < len(grid[r - 1]) else ""
                 if not club:
@@ -59,7 +66,7 @@ def main(country, dump):
                     line = grid[rr]
                     name = line[c + 1] if c + 1 < len(line) else ""
                     pos = line[c] if c < len(line) else ""
-                    if plain(pos) in ("posicao",) or (not name and not pos):
+                    if plain(pos) in POS_HEAD or (not name and not pos):
                         break
                     if name and club:
                         nat = line[c + 2] if c + 2 < len(line) else ""
