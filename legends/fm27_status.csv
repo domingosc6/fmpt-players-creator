@@ -4287,7 +4287,7 @@ Spain,941470610932917640,,Gabriel Moya Sanz,created,player,orange,his surname is
 Spain,82153404312575510,19127830,Gabriel Paulista,real,player,green,
 Spain,3865472367993397442,963205,Gabriel Peñalba,recreated,player,purple,"recreated as new player 3865472367993397442 (already missing in FM26); from FM17: height 193, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; no date of birth to move - set his age by hand; profile from FM18 - redo by hand"
 Spain,3865472080230588543,9346,Gabriel Vidal,recreated,player,purple,"recreated as new player 3865472080230588543 (already missing in FM26); from FM17: nationality, birth city, personality, ethnicity; hair colour, hair length and preferred moves not copied yet; profile from FM16 - redo by hand; not in the squad sheet - club left as FM27 has it; no club in the file; set to Club Real Hervido, where the squad sheets list him (Espanha / Espanha - CJ: Gabriel Vidal), FM27 had no club"
-Spain,288864966226886952,67256616,Gaizka Larrazabal,real,player,purple,"his move opened on 1/7/2027: career read a year late, moved into 2026/2027; no date of birth to move - set his age by hand"
+Spain,288864966226886952,67256616,Gaizka Larrazabal,real,player,dropped,"his changes belong in the Portugal file (edited there in FM26, here only before) - every change dropped"
 Spain,144199405189227875,,Gaizka Mendieta Zabala,created,player,green,
 Spain,193402935729658610,45030130,Gaku Shibasaki,real,player,green,
 Spain,81725372166723787,19028171,Ganso,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
@@ -4374,7 +4374,8 @@ Spain,47141561051872,10976,Iván Ania,real,player,purple,profile from FM16 - red
 Spain,98554189886832353,,Iván Bolado,created,player,green,
 Spain,32003373287977702,7451366,Iván Cuéllar,real,player,purple,profile from FM16 - redo by hand
 Spain,3633241346797495342,,Iván de la Peña López,created,player,green,
-Spain,1562476939190107456,,Iván Helguera Borja,created,player,orange,"career reads season 2025, not 2026"
+Spain,3865471844007387208,707843,Iván Helguera,recreated,player,purple,"recreated as new player 3865471844007387208; from FM26: nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM16 - redo by hand"
+Spain,1562476939190107456,,Iván Helguera Borja,created,player,dropped,"removed by you: Iván Helguera Borja (created, Real Madrid): the real record Iván Helguera Bujía is the one kept - user, 2026-12-10 - every change dropped"
 Spain,31972217595205264,7444112,Iván Ramis,real,player,blue,"staff in FM27: made a player first, retirements cleared, 33 attribute(s) and positions from FM17; body type not copied yet; profile from FM19, its empty attributes filled from FM24 - check it; club set to Eibar (his open club spell)"
 Spain,3688333532860825312,,Iván Zarandona,created,player,green,
 Spain,3501942388377543989,,Jacinto Quincoces,created,player,green,
@@ -4428,7 +4429,7 @@ Spain,18043617176197779,4201107,Joan Barbarà,real,player,purple,profile from FM
 Spain,40931038340410,9530,Joan Capdevila,real,player,purple,profile from FM15 - redo by hand
 Spain,1154650354892170545,,Joan Gamper,created,staff,green,
 Spain,4154797822759167275,,Joan Segarra,created,player,green,
-Spain,3386454458704618794,,Joaquim Rifé,created,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+Spain,3386454458704618794,,Joaquim Rifé,created,player,green,PA 149 -> -8 (your call)
 Spain,3498487086607835,814555,Joaquín,real,player,blue,"staff in FM27: made a player first, retirements cleared, 33 attribute(s) and positions from FM17; body type not copied yet; profile from FM15, its empty attributes filled from FM24 - check it; not in the squad sheet - club left as FM27 has it"
 Spain,4045163873381148061,,Joaquín Alonso González,created,player,green,
 Spain,60312864247137851,14042683,Joaquín Correa,real,player,green,
@@ -4916,7 +4917,7 @@ Spain,3923917428258815673,,Rúben Navarro Méndez,created,player,green,
 Spain,54885387088363,12779,Salva,real,player,purple,profile from FM16 - redo by hand
 Spain,3865472428122939600,67088751,Salva Chamorro,recreated,player,blue,"recreated as new player 3865472428122939600 (already missing in FM26); from FM17: height 186; hair colour, hair length and preferred moves not copied yet; no date of birth to move - set his age by hand"
 Spain,3865471848302354505,67093719,Samu,recreated,player,orange,"recreated as new player 3865471848302354505 (already missing in FM26); from FM17: height 179, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; not in the squad sheet - club left as FM27 has it; the squad sheets list him at another club (Espanha / Espanha - CJ: Samu at Málaga CF) - kept until you decide"
-Spain,8590841772697505043,2000211219,Samu Aghehowa,real,player,orange,"not in the Comparativo nor in any squad sheet at his club - FM24 record, kept until you decide"
+Spain,8590841772697505043,2000211219,Samu Aghehowa,real,player,dropped,"his changes belong in the Portugal file (edited there in FM26, here only before) - every change dropped"
 Spain,3865473536224502226,67142868,Samu Castillejo,recreated,player,blue,"recreated as new player 3865473536224502226; from FM26: height 182, home-grown 1 club(s), 1 nation(s), body type, 1 language(s); hair colour, hair length and preferred moves not copied yet"
 Spain,454356000415036,105788,Samuel Eto'o,real,player,purple,profile from FM19 - redo by hand
 Spain,3865472333633659066,85059774,Samuel Umtiti,recreated,player,blue,"recreated as new player 3865472333633659066 (already missing in FM26); from FM24: height 182, home-grown 1 club(s), 1 nation(s), nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet"
@@ -5032,7 +5033,7 @@ Spain,3865471921316798554,115937,Víctor Muñoz,recreated,player,purple,"recreat
 Spain,287962915720334527,67046591,Víctor Ruiz,real,player,orange,"staff in FM27: made a player first, retirements cleared, 39 attribute(s) and positions from FM24; body type not copied yet; reputations from CA 140; profile from FM15, its empty attributes filled from FM24 - check it; the squad sheets list him at another club (Espanha / Espanha - CJ: Victor Ruíz at Espanyol de Barcelona) - kept until you decide"
 Spain,18040829742422026,4200458,Víctor Sánchez,real,player,purple,profile from FM16 - redo by hand
 Spain,287962176985959443,67046419,Víctor Sánchez,real,player,blue,"staff in FM27: made a player first, retirements cleared, 42 attribute(s) and positions from FM17; body type not copied yet; profile from FM15, its empty attributes filled from FM24 - check it"
-Spain,3539220556452583,824039,Víctor Valdés,real,player,dropped,moved to a senior team: Espanha / La Liga EA Sports Atual has him at Barcelona (ESP) - changes dropped - every change dropped
+Spain,3539220556452583,824039,Víctor Valdés,real,player,purple,profile from FM18 - redo by hand; FM27 moved him to Real San Sebastián; club set back to Barcelona (Comparativo)
 Spain,288226433438841962,67107946,Víctor Álvarez,real,player,green,club set to Espanyol (his open club spell); PA 134 -> -7
 Spain,503090994334095,117135,Walter Pandiani,real,player,purple,profile from FM16 - redo by hand
 Spain,382488304044400406,89054998,William,real,player,purple,profile from FM19 - redo by hand

@@ -2,7 +2,8 @@
   "_": "the user's own verdicts for fm27_fix: every change on a record in remove is dropped",
   "remove": {
     "17364552781771": "Adolfo Aldana (real record, Coruna) - user, 2026-12-08",
-    "3998172387608263872": "Adolfo Aldana Torres (created, Coruna) - user, 2026-12-08"
+    "3998172387608263872": "Adolfo Aldana Torres (created, Coruna) - user, 2026-12-08",
+    "1562476939190107456": "Iván Helguera Borja (created, Real Madrid): the real record Iván Helguera Bujía is the one kept - user, 2026-12-10"
   },
   "move": [
     {
@@ -74,6 +75,18 @@
     "18094495358798041": {
       "row": 51,
       "why": "Alfonso Garcia, Chairman at Almeria (Staff row 51); FM27 has him at Aguilas with PA 135 and no CA - user, 2026-12-08"
+    }
+  },
+  "not_twin": {
+    "_": "real records the user keeps although the file also has a created record of the same legend",
+    "3040162536410371": "Iván Helguera Bujía, kept over the created Iván Helguera Borja - user, 2026-12-10"
+  },
+  "set": {
+    "_": "the user's own values: row = his Comparativo row, pa = his PA",
+    "3386454458704618794": {
+      "row": 930,
+      "pa": -8,
+      "_": "Joaquim Rife, Barcelona: row 930 (Joaquin Rife), PA -8; not Joaquin of Betis - user, 2026-12-10"
     }
   }
 }

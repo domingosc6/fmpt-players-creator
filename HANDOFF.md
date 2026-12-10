@@ -60,17 +60,15 @@ The Staff tab was not redone for Spain, Italy or England.
 
 ## Open questions and doubts to raise with the user
 
-- **Víctor Valdés (Spain)**: his record sits at Real Sociedad and the squad sheet
-  has him at Barcelona, so the senior-team rule dropped him. The Comparativo row
-  28 (Barcelona) now reads "dropped". Confirm this is wanted for a legend whose
-  record simply has the wrong club.
+- Settled 2026-12-10: Valdés back at Barcelona (row 28 purple), Samu Aghehowa
+  and Gaizka Larrazabal belong to the Portugal file (row 1147 green again, Spain
+  rows 2352 and 2669 dropped), Iván Helguera Bujía kept (row 2445) and the created
+  Borja record removed (row 2446).
+- Joaquim Rifé (Spain): paired with row 930 and given PA -8 by the user's
+  decision (green). The row itself still reads CA 114 against his 144.
 - **One-word names held by the sheets at another club** (Casemiro, Neymar,
   Joelinton, Jorginho, Juanfran, Rodri, Mané, Sergio, Toño, Danilo, Neto,
   Maurício): held orange; some are clearly real moves the user can confirm.
-- **Samu Aghehowa (Spain)**: an "ask" record (FM24, not in any sheet at his
-  club); his row 1147 is now orange.
-- **Iván Helguera (Spain)**: the file holds one record now; row 2445 (the old
-  second record) is marked "dropped" as a duplicate of row 2446.
 - Second nationalities in FM27 are not decodable, so the nationality test uses
   the file, the FM27/FM26 main nationality and the name index only.
 

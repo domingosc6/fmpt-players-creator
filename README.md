@@ -485,6 +485,18 @@ py -X utf8 scripts/fm27_purple.py <Country> --no-creator
 
 Who was skipped and why is in `work/purple/<country>_skipped.md`. A rerun of
 `fm27_fix.py` must be followed by `fm27_purple.py <Country> --no-creator`.
+If that rerun gave a purple player another club (Víctor Valdés, Spain), rerun
+the creator for him alone, with his record id; everyone else keeps their
+changes:
+
+```powershell
+py -X utf8 scripts/fm27_purple.py Spain --only 3539220556452583
+```
+
+Your own verdicts for a country go in `legends/<country>_decisions.json`
+(`remove` drops a record, `not_twin` keeps a real record that the old-twin rule
+would drop, `set` pairs a record with a Comparativo row and sets its PA), and names a legend also goes by in
+`legends/<country>_name_aliases.json`.
 
 Index every record of every FM27 file:
 

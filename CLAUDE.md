@@ -1364,9 +1364,26 @@ has seen the probe.
 - *The creator's missing date of birth.* When the creator writes no `Pdob` ("No
   DOB in any source", 41 players), the merge keeps the file's own - removing it
   showed FM27's real age (Josué: youth attributes at 34).
+- *Newer changes in another file* (2026-12-10): a record this file never edited
+  in FM26/27 that another country's FM26 source DID edit (build 3733+,
+  `fm27_fix.fm26_edited`) belongs to that file - every change here dropped (Samu
+  Aghehowa and Gaizka Larrazabal, Portugal's; same case as Abel Ruiz).
+- *A held legend whose row is at the sheet's club reclaims it* (2026-12-10):
+  `moved_back` also takes held players, even with a club the file set, when the
+  squad sheet that holds him names the club of his Comparativo row (exact name,
+  CA/PA within 10). Victor Valdes: an FM16 pass moved him Barcelona -> Real
+  Sociedad; club set back to Barcelona.
+- *User decisions* (`legends/<country>_decisions.json`): `remove` drops a record,
+  `not_twin` keeps a real record the old-twin rule would drop (Ivan Helguera
+  Bujia kept, the created Ivan Helguera Borja removed), `set` pairs a record with
+  a Comparativo row and/or sets its PA ({uid: {"row": 930, "pa": -8}}: Joaquim
+  Rife, not Joaquin of Betis).
+- *A purple player whose club changed after a rerun*: `fm27_purple.py <Country>
+  --only <uid>` reruns the creator for him alone and swaps his changes into the
+  cached output; a plain `--no-creator` rerun keeps the stale club.
 - *Squad-sheet doubts to keep in mind:* a legend the sheet places at a club his
   record does not (Víctor Valdés: record at Real Sociedad, sheet at Barcelona) is
-  dropped by the senior-team rule; Neymar (record PSG, sheet Santos) is a
+  set back by `moved_back` (see above); Neymar (record PSG, sheet Santos) is a
   one-word name, so held.
 
 **`fm27_purple.py` in short.** Every REAL record flagged purple ("profile from

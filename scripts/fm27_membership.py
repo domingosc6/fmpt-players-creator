@@ -341,11 +341,22 @@ def moved_back(legends, comp_rows, out, taken_rows):
     got = {}
     for uid, L in legends.items():
         v = out.get(uid) or {}
-        if v.get("how") not in ("sheet", "youth", "protected") or L.get("file_club"):
+        # a held legend too: the squad sheet that has him "at another club" may simply
+        # have him where his row is (user, 2026-12-10: Victor Valdes, created at
+        # Barcelona, FM27 has him at Real Sociedad)
+        if v.get("how") not in ("sheet", "youth", "protected", "hold"):
+            continue
+        # the file's own club stands - unless he is held and the squad sheet's club
+        # for him is where his row is (Valdes: an FM16 pass moved him from Barcelona
+        # to Real Sociedad; the sheet and his row both say Barcelona)
+        held_at = [fold(x.get("club") or "") for x in v.get("other") or []] if v.get("how") == "hold" else []
+        if L.get("file_club") and not held_at:
             continue
         hits = []
         for r in comp_rows:
             if r[0] in taken_rows or name_tier(L["name"], r[1]) < 3:
+                continue
+            if L.get("file_club") and not any(c and (c in fold(r[2]) or fold(r[2]) in c) for c in held_at):
                 continue
             ca, pa = num(r[4]), num(r[5])
             if L["ca"] is not None and ca is not None and abs(L["ca"] - ca) > 10:

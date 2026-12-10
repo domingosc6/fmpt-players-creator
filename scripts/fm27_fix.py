@@ -1278,6 +1278,29 @@ def _other_files():
 OTHER_FILES = _other_files()
 
 
+def fm26_edited(country, _cache={}):
+    """The record ids the user edited in FM26 (a change at build 3733 or later) in a
+    country's FM26 source file, cached in work/fm26_edited_<country>.json by mtime."""
+    if country in _cache:
+        return _cache[country]
+    src = os.path.join(r"C:\DBC\FMPT\fm_26_xml_files", "FMPT Legends - %s - Squads.xml" % country)
+    cp = os.path.join(ROOT, "work", "fm26_edited_%s.json" % country.lower())
+    got = set()
+    if os.path.exists(src):
+        mt = os.path.getmtime(src)
+        if os.path.exists(cp) and json.load(open(cp, encoding="utf-8")).get("mtime") == mt:
+            got = set(json.load(open(cp, encoding="utf-8"))["uids"])
+        else:
+            text = open(src, encoding="utf-8").read()
+            for m in re.finditer(r'db_unique_id" value="(\d+)"\s*/>(.*?)</record>', text, re.S):
+                v = re.search(r'id="version" value="(\d+)"', m.group(2))
+                if v and int(v.group(1)) >= M.PROTECTED_FROM:
+                    got.add(m.group(1))
+            json.dump({"mtime": mt, "uids": sorted(got)}, open(cp, "w", encoding="utf-8"))
+    _cache[country] = got
+    return got
+
+
 def name_tier_full(a, b):
     """The same player by name: a full name the same once accents go, or the very
     same one-word name."""
@@ -1862,6 +1885,10 @@ def main(argv=None):
             doc = docs.get(d) or {}
             fix = rebuilt.get(uid)
             ctwin = created_twin(uid, rs, twin_cands, names, dob_of, namer)
+            # the user's call that this real record is the one to keep, not an old twin
+            # (user, 2026-12-10: Ivan Helguera Bujia over the created Ivan Helguera Borja)
+            if uid in decisions(country).get("not_twin", {}):
+                ctwin = None
             if ctwin and t27 is not None:
                 # the legend lives on as the created record; this one only carries
                 # older editions' changes to FM27's own copy of him, which would
@@ -2068,6 +2095,13 @@ def main(argv=None):
                 tail.append(build.int_op(int(new_uid), "PPAB", ca, rng, odvl=pa))
                 obs.append("PA %d -> %d (below CA)" % (pa, ca))
                 count["PA raised to CA"] += 1
+        # the user's own values for a record, decisions "set": {uid: {"pa": n}} (user,
+        # 2026-12-10: Joaquim Rife is 144 / -8)
+        want = decisions(country).get("set", {}).get(str(uid), {})
+        if role == "player" and want.get("pa") is not None and want["pa"] != pa:
+            tail.append(build.int_op(int(new_uid), "PPAB", want["pa"], rng, odvl=pa))
+            obs.append("PA %s -> %d (your call)" % (pa, want["pa"]))
+            count["PA set by you"] += 1
         if role == "player" and uid not in replace:
             cs = career_season(rs)
             if cs is not None and cs != SEASON:
@@ -2113,6 +2147,8 @@ def main(argv=None):
         if (role == "player" and pa and pa > 0 and born_ and born_[2] >= YOUNG_FROM
                 and not any(c.rec_prop(r) == "PPAR" for r in ws)):
             pa = negative_pa(pa)        # what the negative-PA rule writes
+        if decisions(country).get("set", {}).get(str(uid), {}).get("pa") is not None:
+            pa = decisions(country)["set"][str(uid)]["pa"]
         # protected: edited in FM26 or FM27 (user, 2026-11-14 - FM24 builds are
         # also what the FM24->FM26 converter stamped on its own rebuilds)
         protected = max([c.rec_build(r) or 0 for r in ws] or [0]) >= M.PROTECTED_FROM
@@ -2175,6 +2211,11 @@ def main(argv=None):
     verdict = M.decide(players, comp_rows, fm27_sheets.load(), clubs,
                        lambda a_, b_: club_family(a_, b_, namer), lambda x: SHEET_NATION.get(x["sheet"]), aliases,
                        lambda code: sheet_slots(code)[0])
+    # the user's own pairing of a legend with a Comparativo row, decisions "set":
+    # {uid: {"row": n}} (user, 2026-12-10: Joaquim Rife is row 930, Joaquin Rife)
+    for u_, w_ in decisions(country).get("set", {}).items():
+        if u_ in players and w_.get("row"):
+            verdict[u_] = {"how": "row", "row": int(w_["row"]), "row_name": players[u_]["name"]}
     taken = {v["row"] for v in verdict.values() if v.get("row")}
     back = M.moved_back(players, comp_rows, verdict, taken)
     for uid, (rown, team, nation) in back.items():
@@ -2229,6 +2270,19 @@ def main(argv=None):
             verdict[uid] = {"how": "removed", "why": "his changes belong in the %s file (squad sheets: %s at %s)"
                             % (owner[0], hits[0]["name"], hits[0]["club"])}
             count["removed: belongs in another file"] += 1
+    # newer changes in another file: this file never edited him in FM26/27 and another
+    # country's file did (user, 2026-12-10: Samu Aghehowa, Portugal file edited him in
+    # FM26, Spain only in FM24 - the same case as Abel Ruiz) - every change here dropped
+    for uid, v in list(verdict.items()):
+        if v.get("how") in ("row", "removed") or players[uid].get("protected"):
+            continue
+        dbid = st_of[uid].get("dbid")
+        others = sorted(f for f in OTHER_FILES.get(str(dbid), set()) if f != country) if dbid else []
+        newer = [f for f in others if str(uid) in fm26_edited(f)]
+        if newer:
+            verdict[uid] = {"how": "removed", "why": "his changes belong in the %s file (edited there in FM26, here only before)"
+                            % newer[0]}
+            count["removed: newer changes in another file"] += 1
     build._club_cache_save(club_cache)
     # the user's own verdicts, legends/<country>_decisions.json {"remove": {uid: why}}:
     # a record he decided to remove goes whatever the rules say (Adolfo Aldana's

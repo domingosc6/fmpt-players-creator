@@ -9,7 +9,10 @@
    stay as the file has them.
 Run after fm27_fix. The file as fm27_fix left it is kept in work/purple/<c>_prepurple.xml
 so a rerun never merges twice.
-Usage: py -X utf8 scripts/fm27_purple.py Spain [--no-creator]"""
+--only <uid>[,<uid>...] reruns the creator for those records alone (a club or prime
+season changed after a fm27_fix rerun) and swaps their changes into the cached
+creator output; everyone else keeps the changes already made.
+Usage: py -X utf8 scripts/fm27_purple.py Spain [--no-creator | --only <uid>,<uid>]"""
 import csv, json, os, re, shutil, subprocess, sys, xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts")); sys.path.insert(0, os.path.join(ROOT, "creator"))
@@ -100,11 +103,29 @@ csv_path = os.path.join(WD, "%s_purple.csv" % c)
 with open(csv_path, "w", newline="", encoding="utf-8") as fh:
     w = csv.DictWriter(fh, list(picked[0])); w.writeheader(); w.writerows(picked)
 print("%s: %d purple real records picked, %d skipped" % (country, len(picked), len(skipped)))
-if "--no-creator" not in sys.argv:
+allx = os.path.join(OUT, "FMPT Legends - %s_purple - all.xml" % c)
+only = set(sys.argv[sys.argv.index("--only") + 1].split(",")) if "--only" in sys.argv else None
+if only is not None:
+    sub = [p for p in picked if str(p["Exists"] * 4294967297) in only]
+    if len(sub) != len(only):
+        sys.exit("--only: not picked this run: %s" % sorted(only - {str(p["Exists"] * 4294967297) for p in sub}))
+    sub_csv, sub_out = os.path.join(WD, "%s_purple_only.csv" % c), OUT + "_only"
+    with open(sub_csv, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, list(sub[0])); w.writeheader(); w.writerows(sub)
+    subprocess.check_call([sys.executable, "-X", "utf8", os.path.join(ROOT, "creator", "create_legends.py"), sub_csv,
+                           "--target-season", "2026", "--out-dir", sub_out], env=dict(os.environ, FMPT_QUIET="1"))
+    new = list(ET.parse(os.path.join(sub_out, "FMPT Legends - %s_purple_only - all.xml" % c)).getroot()
+               .find('list[@id="db_changes"]'))
+    t_all = ET.parse(allx); l_all = t_all.getroot().find('list[@id="db_changes"]')
+    for r in list(l_all):
+        if uid(r) in only:
+            l_all.remove(r)
+    l_all.extend(r for r in new if uid(r) in only)
+    t_all.write(allx, encoding="utf-8", xml_declaration=False)
+elif "--no-creator" not in sys.argv:
     env = dict(os.environ, FMPT_QUIET="1")
     subprocess.check_call([sys.executable, "-X", "utf8", os.path.join(ROOT, "creator", "create_legends.py"), csv_path,
                            "--target-season", "2026", "--out-dir", OUT], env=env)
-allx = os.path.join(OUT, "FMPT Legends - %s_purple - all.xml" % c)
 cre = list(ET.parse(allx).getroot().find('list[@id="db_changes"]'))
 # only players picked THIS run: a --no-creator rerun after fm27_fix dropped someone
 # must not bring his creator changes back
