@@ -215,6 +215,7 @@ in this order:
 | 4 | save the Comparativo Players tab A1:L and Staff tab as `work/players_now.json` / `work/staff_now.json` (a Sheets API `values.get` result) | |
 | 5 | `fm27_fix.py` | the file fixed in place (unfixed copy in `old/`), `legends/fm27_status.csv`, `work/<country>_membership.json` |
 | 6 | `fm27_purple.py` | purple (pre-FM24) profiles rebuilt by the creator in fix mode and merged into the file |
+| 6b | `fm27_finish.py` | the finishing pass on the file: row dates from the spells, loans, B-team dates, days at club and nation, date moved to the nation, second names, youth international data, achievements; report `work/finish/<country>_finish.md` |
 | 7 | `fm27_comparativo.py`, `fm27_comparativo_append.py --all`, `fm27_comparativo_rows.py`, then `fm27_comparativo_reqs.py` or `fm27_comparativo_xlsx.py` | the Comparativo statuses and the rows to append |
 | 8 | `legends_index.py` | `legends/players_index.csv` |
 
@@ -492,6 +493,20 @@ changes:
 ```powershell
 py -X utf8 scripts/fm27_purple.py Spain --only 3539220556452583
 ```
+
+Then the finishing pass, always last (it keeps the file as purple left it in
+`work/finish/<country>_prefinish.xml`, so a rerun never finishes twice):
+
+```powershell
+py -X utf8 scripts/fm27_finish.py <Country>
+py -X utf8 scripts/fm27_finish.py <Country> --dry-run
+```
+
+`--dry-run` writes only the report: the second names it would change (and the
+ones it leaves for you because they are not names), the youth players whose
+international data it clears, the achievements it removes, and per player the
+row dates, loans, B-team dates and days at club it writes. A rerun of
+`fm27_fix.py` is followed by `fm27_purple.py --no-creator`, then `fm27_finish.py`.
 
 Your own verdicts for a country go in `legends/<country>_decisions.json`
 (`remove` drops a record, `not_twin` keeps a real record that the old-twin rule

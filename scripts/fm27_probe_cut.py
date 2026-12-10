@@ -19,8 +19,13 @@ for arg in sys.argv[2:]:
     if root is None:
         root = t.getroot()
     lst = t.getroot().find('list[@id="db_changes"]')
-    got = [r for r in lst if (r.find('large[@id="db_unique_id"]') is not None
-                              and r.find('large[@id="db_unique_id"]').get("value") in uids)]
+    # a record the file creates needs its ADDR entry (table 55) first, or the editor
+    # shows "<Record not found>" (2026-12-10)
+    addr = [r for r in lst if r.find('integer[@id="database_table_type"]') is not None
+            and r.find('integer[@id="database_table_type"]').get("value") == "55"
+            and any(e.get("id") == "db_unique_id" and e.get("value") in uids for e in r.iter("large"))]
+    got = addr + [r for r in lst if (r.find('large[@id="db_unique_id"]') is not None
+                                     and r.find('large[@id="db_unique_id"]').get("value") in uids)]
     allrecs.extend(got)
     for u, (n, st, ob) in uids.items():
         k = sum(1 for r in got if r.find('large[@id="db_unique_id"]').get("value") == u)

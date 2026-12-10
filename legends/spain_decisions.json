@@ -3,7 +3,8 @@
   "remove": {
     "17364552781771": "Adolfo Aldana (real record, Coruna) - user, 2026-12-08",
     "3998172387608263872": "Adolfo Aldana Torres (created, Coruna) - user, 2026-12-08",
-    "1562476939190107456": "Iván Helguera Borja (created, Real Madrid): the real record Iván Helguera Bujía is the one kept - user, 2026-12-10"
+    "1562476939190107456": "Iván Helguera Borja (created, Real Madrid): the real record Iván Helguera Bujía is the one kept - user, 2026-12-10",
+    "3020001959918253": "Enzo Maresca (real record) is Italian: the Italy sheet's Maresca at Piacenza (nation written ESP) is him, a senior team - user, 2026-12-10"
   },
   "move": [
     {
@@ -88,5 +89,8 @@
       "pa": -8,
       "_": "Joaquim Rife, Barcelona: row 930 (Joaquin Rife), PA -8; not Joaquin of Betis - user, 2026-12-10"
     }
+  },
+  "same_player": {
+    "1838096161263609103": "Sergio Fernández González is from Deportivo: the sheet's Sergio at Deportivo is him - user, 2026-12-10"
   }
 }

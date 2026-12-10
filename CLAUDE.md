@@ -1328,7 +1328,8 @@ nothing yet. Commands for each step are in `README.md` (Runbook §7-§9).
 (2) the Comparativo Players / Staff tabs saved as `work/players_now.json` /
 `work/staff_now.json`; (3) `fm27_fix.py` (always restarts from `old/<name> -
 unfixed.xml`); (4) `fm27_purple.py <Country>` (first time with the creator,
-after any later `fm27_fix.py` rerun with `--no-creator`); (5) a probe of named
+after any later `fm27_fix.py` rerun with `--no-creator`), then
+`fm27_finish.py <Country>`; (5) a probe of named
 players for the user (`fm27_probe_cut.py`); (6) the Comparativo
 (`fm27_comparativo.py`, `fm27_comparativo_append.py --all`,
 `fm27_comparativo_rows.py`, then the write); (7) `legends_index.py`; (8) Part 2
@@ -1385,6 +1386,68 @@ has seen the probe.
   record does not (Víctor Valdés: record at Real Sociedad, sheet at Barcelona) is
   set back by `moved_back` (see above); Neymar (record PSG, sheet Santos) is a
   one-word name, so held.
+
+**Rules settled 2026-12-10 (user, after the Portugal/Italy/England reruns):**
+- *The same player at another club has his nationality and his position.* A
+  squad-sheet listing at another club (the hold) and a Comparativo row a moved
+  legend goes back to (`moved_back`) count only when the row's nationality and
+  position agree with his, where both are known (`M.same_kind`: positions in
+  broad groups gk / def / mid / att). Portugal's Aldair is not Roma's Brazilian
+  centre-back; Italy's Brazilian Nene is not Benfica's Portuguese striker.
+- *Which file owns a person edited in several:* the one whose FM26 source has
+  the NEWEST change for him, then the MOST changes (`fm26_stats`). Replaces the
+  squad-sheet test and the FM26-only test: Sydney van Hooijdonk is Portugal's
+  (65 changes vs the Netherlands' 3, both FM26); Samu Aghehowa, Abel Ruiz and
+  Marcus Edwards (England) are Portugal's.
+- *Where a legend's nationality comes from* (2026-12-10): the file's `Pnti`, the
+  FM27/FM26 birth block and FM26's other nationalities - never the name index's
+  "nation", which is his CLUB's country (Rudiger at Real Madrid read as Spanish).
+  The senior-team drop may still use it, since it only drops on agreement. The
+  sheets write a nation as a FIFA-style code or its Portuguese name
+  (`SHEET_NATIONS`, `PT_NATIONS`); a cell naming no nation we know ("MAL", which
+  could be two) never blocks a match. `same_player` in the decisions file says a
+  listing is him whatever it says (Dadasov, Vojak, Sergio Fernandez); Avulsos
+  tabs count as senior (Ali Adnan, dropped).
+- *The old-twin rule never drops a record the user edited in FM26/27* (Rui
+  Areias, made in FM26, read as a twin of the created Crisanto Rodrigues).
+
+**`fm27_finish.py`, the last step** (user's check of ten Spain players,
+2026-12-10). Runs after `fm27_purple.py` on every kept player:
+- *The spell wins.* Where the career is written in the file (created record, or
+  a Clear on both grids), the first row of each club spell carries its Date
+  Joined and the last row its Date Left, the rows between neither (Caceres at
+  Valencia). A B side with no spell of its own belongs to its parent's spell.
+- *Loans.* A spell inside another club's spell is a loan and its rows get On
+  Loan (Enrique Montero at San Fernando) - not a B or C side of that club, and
+  not two sides of one club inside each other (Real Madrid C in Real Madrid B).
+- *B team then first team.* Where the first team's spell opens inside the B
+  spell's last season, it starts when he joined the B team and the B spell runs
+  to the end of its last season (Etxeberria, the user's own screenshot).
+- *Days at club / nation* (`Pdcn`) and *Date When Moved To Based Nation*
+  (`PCNj`) from the final spells, as of the season's first day; the nation date
+  is the start of his latest unbroken stay there (Caceres: Valencia, not his
+  earlier Zaragoza spell).
+- *Second names.* Where the Second Name holds several surnames: the one his
+  common name uses (Albano Bizzarri, Diego Costa, Javi Guerrero); without one,
+  the first surname for a Spanish-speaking nationality and the last otherwise,
+  an unknown nationality taking the file's country. Left alone and listed:
+  a field that is not a name (author's jokes), four surnames or more, a record
+  with no first name. The full name is written if the file had none.
+- *Youth players* (born 2005+ or found in a youth tab): caps, goals, youth caps
+  and goals 0, debut and first-goal dates cleared, positive PA made negative.
+- *Changes FM27 cannot take* (user's probe): the FM24 weight (`Pwes`, shown as a
+  failed "Created" row) is dropped; on a record the file creates, a grid edit or
+  delete before any row was added there is dropped (Victor Munoz's FM15 favourite
+  people); where FM27 has him as a non-player and the author's own type change
+  comes after his attribute edits, one type change goes at the head of his
+  changes and the author's goes (Gabi).
+- *Achievements* are never shifted; one in a season at or after 2026 minus the
+  career shift is removed (Gabi 3 of 9). Real records only, FM27's own rows
+  (`fm26_achievements` pointed at the FM27 cache).
+`fm27_fix` itself, same day: a real player whose career is only a Clear has his
+date of birth moved by the seasons between the edition that last set it and
+FM26 (Diego Llorente, FM18, +8); a staff record turned player takes its height
+from the newest release that had him as a player (Iborra, FM24).
 
 **`fm27_purple.py` in short.** Every REAL record flagged purple ("profile from
 FMxx - redo by hand") gets prime season = 2026 - (file DOB year - real DOB

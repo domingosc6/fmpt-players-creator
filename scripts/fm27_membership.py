@@ -192,6 +192,64 @@ class Clubs:
                                                   for w in words)
 
 
+# The same player at another club has his nationality and plays where he plays
+# (user, 2026-12-10: the Portugal file's Aldair is not Roma's Brazilian centre-back,
+# and Italy's Brazilian Nene is not Benfica's Portuguese striker). Positions are
+# compared in broad groups; either side unknown never blocks a match.
+_GROUP_OF_SLOT = {"GK": {"gk"}, "D L": {"def"}, "D C": {"def"}, "D R": {"def"}, "WB L": {"def"},
+                  "WB R": {"def"}, "DM": {"mid"}, "M L": {"mid", "att"}, "M C": {"mid"},
+                  "M R": {"mid", "att"}, "AM L": {"mid", "att"}, "AM C": {"mid", "att"},
+                  "AM R": {"mid", "att"}, "ST": {"att"}}
+_GROUP_OF_CODE = {"gk": {"gk"}, "gr": {"gk"}, "g": {"gk"},
+                  "d": {"def"}, "wb": {"def"}, "cb": {"def"}, "lb": {"def"}, "rb": {"def"}, "dc": {"def"},
+                  "dd": {"def"}, "de": {"def"}, "lwb": {"def"}, "rwb": {"def"}, "df": {"def"}, "def": {"def"},
+                  "dm": {"mid"}, "cdm": {"mid"}, "mdef": {"mid"}, "m": {"mid"}, "mc": {"mid"}, "cm": {"mid"},
+                  "am": {"mid", "att"}, "cam": {"mid", "att"}, "mac": {"mid", "att"}, "lm": {"mid", "att"},
+                  "rm": {"mid", "att"}, "md": {"mid", "att"}, "me": {"mid", "att"}, "mad": {"mid", "att"},
+                  "mae": {"mid", "att"}, "ed": {"mid", "att"}, "ee": {"mid", "att"}, "lw": {"mid", "att"},
+                  "rw": {"mid", "att"}, "mf": {"mid"}, "mid": {"mid"},
+                  "st": {"att"}, "pl": {"att"}, "cf": {"att"}, "fw": {"att"}, "ss": {"att"}, "a": {"att"}}
+
+
+def slot_groups(gk, slots):
+    out = set()
+    for sl in slots or ():
+        out |= _GROUP_OF_SLOT.get(sl, set())
+    if gk:
+        out.add("gk")
+    return out
+
+
+def code_groups(code):
+    """Broad groups of a sheet code (CB, GR, MAC (PL)) or a Comparativo position
+    (D/WB L, AM RC, DM, M C)."""
+    out = set()
+    for tok in re.split(r"[\s/,()\-]+", fold(code or "")):
+        if tok in ("l", "r", "c", "lc", "rc", "rl", "rlc"):
+            continue
+        out |= _GROUP_OF_CODE.get(tok, set())
+    return out
+
+
+KNOWN_NATIONS = set()      # filled by fm27_fix from FM's nation names
+
+
+def same_kind(L, nation_text, pos_text):
+    """Nationality and position agree with the legend, where both are known."""
+    if L.get("same_player"):
+        return True
+    terms = L.get("nation_terms") or set()
+    parts = [fold(x).strip() for x in re.split(r"[/,;]", nation_text or "") if x.strip()]
+    if KNOWN_NATIONS:
+        parts = [x for x in parts if x in KNOWN_NATIONS]
+    if terms and parts and not any(x in terms for x in parts):
+        return False
+    mine, theirs = L.get("groups") or set(), code_groups(pos_text)
+    if mine and theirs and not (mine & theirs):
+        return False
+    return True
+
+
 def decide(legends, comp_rows, sheet_players, clubs, family, sheet_nation, aliases=None, sheet_slots=None):
     """legends: {uid: {name, club, ca, pa, dob, protected}} (players only).
     comp_rows: [(row number, name, team, league nation, CA, PA, position, country)].
@@ -276,7 +334,8 @@ def decide(legends, comp_rows, sheet_players, clubs, family, sheet_nation, alias
             # Rodrygo - the file's youth version at his first club, the sheet's senior)
             other = [x for x in sheet_players if "sele" not in plain(x["sheet"])
                      and ((len(L["name"].split()) >= 2 and name_tier(L["name"], x["name"]) >= 3)
-                          or name_tier(L["name"], x["name"]) == 4)]
+                          or name_tier(L["name"], x["name"]) == 4)
+                     and same_kind(L, x.get("nation"), x.get("pos"))]
             # his surname on his own club's sheet (a senior tab): the file holds his full
             # legal name and the sheet his common one (Robert Charlton = Bobby Charlton,
             # Sulzeer Jeremiah Campbell = Sol Campbell) - held, never dropped (2026-12-09)
@@ -362,6 +421,8 @@ def moved_back(legends, comp_rows, out, taken_rows):
             if L["ca"] is not None and ca is not None and abs(L["ca"] - ca) > 10:
                 continue
             if not pa_ok(L["pa"], pa):
+                continue
+            if len(r) > 7 and not same_kind(L, r[7], r[6]):
                 continue
             hits.append(r)
         if len(hits) == 1:

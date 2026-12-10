@@ -1,4 +1,4 @@
-# Handoff - FMPT Legends, FM27 conversion (2026-12-10)
+# Handoff - FM27 conversion of FMPT Legends (2026-12-11)
 
 Read this first, then `CLAUDE.md` (§2 for how the user wants the work done, §5g
 to §5j for the FM27 rules) and `README.md` (every command). The older handoff
@@ -11,7 +11,8 @@ The 33 country files of FMPT Legends were converted from FM26 to FM27 (a
 uniform +1 year, `convert_edition.py --offset 1 --from-season 2025`) into
 `C:\DBC\FMPT\FM 27 converted files\`. Each country then goes through two parts:
 
-- **Part 1** (`scripts/fm27_fix.py`, then `scripts/fm27_purple.py`): fix the
+- **Part 1** (`scripts/fm27_fix.py`, `scripts/fm27_purple.py`, then
+  `scripts/fm27_finish.py`): fix the
   file against the FM27 database, decide which legends stay, give each one a
   status, and write the statuses to the Comparativo sheet.
 - **Part 2** (`scripts/fm27_part2.py`): clean the FM27 squads of the country's
@@ -30,7 +31,22 @@ uniform +1 year, `convert_edition.py --offset 1 --from-season 2025`) into
 
 The Staff tab was not redone for Spain, Italy or England.
 
-## Done in the last session (2026-12-09/10)
+## Done 2026-12-10/11
+
+- `scripts/fm27_finish.py`, the last step of Part 1 (after the user checked ten
+  Spain players): spells drive row dates, loans flagged, B team then first team,
+  days at club/nation and the based-nation date, second names by naming custom,
+  youth international data cleared and PA made negative, achievements past the
+  hypothetical shift removed, and the changes FM27 rejects dropped (weight, grid
+  edits before any row, type change after attributes). Run on all four countries.
+- Matching across clubs now checks nationality and position (Aldair, Nene); the
+  file with FM26 edits, then the most changes, owns a shared person (Van
+  Hooijdonk to Portugal); FM26-edited records are never old twins (Rui Areias).
+- Nationality never from the name index (it is the club's country); the sheets'
+  FIFA codes and Portuguese names are read. User verdicts in the decisions files.
+- Portugal, Spain, Italy, England rerun; Comparativo statuses refreshed.
+
+## Done 2026-12-09/10
 
 - Senior-team rule: a legend the squad sheets list at another club, in a senior
   tab (Atual or Histórica) with a matching nationality, is dropped (Toloi).
