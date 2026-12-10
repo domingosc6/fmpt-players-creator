@@ -1,8 +1,10 @@
-# CLAUDE.md — FMPT Legends Database (FM editor tooling) — v2
+# CLAUDE.md — FMPT Legends Database (FM editor tooling) — v3
 
 Guidance for Claude Code on this **personal** project (unrelated to any work
 repo; no work conventions apply). Reference document — read top to bottom when
-resuming.
+resuming. **Start with `HANDOFF.md`** (where the work stands, what is next),
+then §2 (how the user wants the work done) and §5j (the per-country FM27 run).
+`README.md` has every command, for running the pipeline by hand.
 
 ## 0. Repository layout
 
@@ -13,8 +15,9 @@ script; this section is what Claude needs to work in it.
 
 | folder | what it is |
 |---|---|
-| `scripts/` | the edition converter and its helpers (§3); `checks/` is the promotion gate, `batch/` the batch runner |
-| `creator/` | Legends Creator: creates and fixes FM26 legends from a sheet. Rules in `creator/PLAN.md` |
+| `scripts/` | the edition converter and its helpers (§3); `checks/` is the promotion gate, `batch/` the batch runner; `fm27_*.py` the FM27 work (§5g-§5j) |
+| `creator/` | Legends Creator: creates and fixes legends from a sheet (FM26, or FM27 with `--target-season 2026`). Rules in `creator/PLAN.md` |
+| `legends/` | FM27 state, tracked: `fm27_status.csv`, `players_index.csv`, `part2_delete_later.json`, the user's per-country `<country>_decisions.json` / `<country>_name_aliases.json`, `club_aliases.json` |
 | `placements/` | club/slot proposals per sheet player; `santa_clara/` is the same pipeline for one sheet |
 | `comparativo/` | club fields (stadium, morale, training, youth, finances) for the Comparativo sheet, read from FM26's database; layouts in the script header |
 
@@ -25,7 +28,20 @@ data, `scripts/archive/` (frozen versions), `scripts/probes/` (one-off
 investigations), the caches (`creator/cache/`, `scripts/fm_names_cache.json`,
 `placements/nft_cache/`), run outputs (`creator/out/`, `placements/*.json`,
 `placements/xlsx/`), `work/`, and the packaged `Legends Creator/` + its zip
-(rebuilt by `creator/make_package.py`).
+(rebuilt by `creator/make_package.py`). Outside the repo, next to it:
+`../fm_26_xml_files/` (FM26 sources of the FM27 conversion) and
+`../FM 27 converted files/` (the FM27 files; `old/` = unfixed copies, never
+write there; `backup/` = copies taken before a Part 2 write).
+
+- **Scripts that the pipeline depends on live in `scripts/`, never only in
+  `work/`** (gitignored). The user wants to rerun everything by hand from
+  `README.md`; a one-off may start in `work/`, but once it is a step of the
+  pipeline it moves to `scripts/` with a `__file__`-based ROOT and a usage line
+  in its docstring (done 2026-12-10 for `fm27_purple.py`, `fm27_probe_cut.py`,
+  `fm27_comparativo_rows.py`, `fm27_comparativo_reqs.py`, `xlsx_to_dump.py`,
+  `pfs_to_csv.py`).
+- **Spreadsheet ids and other private data stay out of git** (public repo): they
+  live in `work/` (`work/squad_sheet_ids.json`) and in Claude's memory.
 
 - **Scripts run from any directory.** Each one finds the repo's data from its
   own location (`__file__`); paths given as arguments are relative to the
@@ -98,7 +114,31 @@ record preserved for future editions. Report any person with a `PErt` addition.
   DOB, club, career), which the user fills with attributes. Do not start unasked.
 
 ### Working style
-- Conversation in **English**, even when source material is Portuguese.
+- Conversation in **English**, even when source material is Portuguese. Text
+  written in the user's voice (sheet notes, commit messages, docs): plain prose,
+  no emojis.
+- **Trial on one country first**, give the user named examples per kind of fix
+  to check in the editor (a probe file: `scripts/fm27_probe_cut.py`), and only
+  then run the rest. Biggest countries first.
+- **After the user reports issues, ask about the doubtful cases** (with
+  AskUserQuestion, always leaving room for "something else / more info") before
+  writing to a file or a sheet. Never decide a borderline pairing, drop or move
+  alone.
+- **Doubtful records are held, never removed or moved**: status orange, listed
+  per country in the report.
+- **Histories are REBUILT, never patched** (build in memory from the changes and
+  the database, then Clear and rewrite). Fixes go into the converted files in
+  place, the unfixed copy is kept.
+- **Ask for a probe file** (`C:\DBC\FMPT\probe_file.xml`, saved by the user
+  from the editor) instead of guessing a property code or a byte layout.
+- **Never run two writers of the shared state at once**: the creator,
+  `fm27_purple.py`, `fm27_fix.py`, Part 2 and the Comparativo builders all touch
+  `creator/ids.json` and the names cache. Run them one after another.
+- **Long runs go in the background** with `FMPT_QUIET=1`, and one progress line
+  per player otherwise (`scripts/progress.py`).
+- **Python on Windows**: `py -X utf8 ...`. Browser work goes through the user's
+  own Chrome (Claude in Chrome), never the built-in pane.
+- **Commit only when asked**; push `creator/ids.json` after minting ids.
 - **Always ASK before shifting managers/staff** (`--shift-staff`).
 - **Flag anything unfamiliar** in a new file rather than guessing.
 - Don't over-build; the user drives scope.
@@ -1277,6 +1317,96 @@ Facts learned on the way (2026-11-16/17):
 - **Progress lines** (`scripts/progress.py`): every long script says which player it is
   on, on stderr; `FMPT_QUIET=1` silences them.
 
+## 5j. FM27 per country - the full run, and the rules settled on the way (2026-12-10)
+
+Done: Portugal (Part 1 + Part 2), Spain (Part 1 + Part 2), Italy and England
+(Part 1, Comparativo written 2026-12-10; Part 2 not yet). Every other country:
+nothing yet. Commands for each step are in `README.md` (Runbook §7-§9).
+
+**Order for one country.** (1) squad sheets exported to `work/squad_sheets/`
+(`.xlsx`, Drive), `fm27_sheets.py`, `xlsx_to_dump.py` + `fm27_sheet_clubs.py`;
+(2) the Comparativo Players / Staff tabs saved as `work/players_now.json` /
+`work/staff_now.json`; (3) `fm27_fix.py` (always restarts from `old/<name> -
+unfixed.xml`); (4) `fm27_purple.py <Country>` (first time with the creator,
+after any later `fm27_fix.py` rerun with `--no-creator`); (5) a probe of named
+players for the user (`fm27_probe_cut.py`); (6) the Comparativo
+(`fm27_comparativo.py`, `fm27_comparativo_append.py --all`,
+`fm27_comparativo_rows.py`, then the write); (7) `legends_index.py`; (8) Part 2
+(`fm27_part2.py clubs/plan/xml/youth/pfs/written`, §5i). Commit after the user
+has seen the probe.
+
+**Rules settled 2026-12-09/10 (user):**
+- *Moved to a senior team.* A legend held because a squad sheet lists him at
+  ANOTHER club is dropped (every change) when that listing is in a senior tab -
+  Atual or Histórica, both count - and one of his nationalities matches the
+  row's nation cell (three-letter codes, "ITA/BRA", or Portuguese names; the
+  nations come from the file's `Pnti`, the FM27/FM26 birth block and the name
+  index - FM27 second nationalities are not decodable). Toloi (Goiás legend,
+  Serie A - Atual at Atalanta) is the case. NOT counted: one-word names (too
+  common: Paulinho matched a Livorno Paulinho - they stay held, orange), free
+  agent tabs ("Jogadores livres") and rows with no club. Youth tabs and protected
+  (FM26/27) records stay held. Status "dropped", reason "moved to a senior team:
+  <sheet> / <tab> has him at <club> (<nation>)".
+- *"Edited in FM24" ignores the converter's stamps.* The FM24->FM26 converter
+  stamped build 3569 on its own `Plhs`/`Pnph`/`PPsT` rebuild ops and on the
+  contract dates it appended (`Pcjd`/`PCNj`/`Pcsd`/`Pcex`), so "any change at
+  build >= 3569" held almost every old record as an FM24 edit (Cheryshev).
+  `fm27_fix.edited_in_fm24` counts those properties only from build 3733 (FM26)
+  up. Real FM24 edits left: Trent Alexander-Arnold, a handful in Spain.
+- *The user's FM26 work is read from the FM26 source*, never from build 3733 in
+  the FM27 file: there 3733 is mostly `fm27_fix`'s own rebuild, stamped with the
+  FM26 header.
+- *Purple records with a career or date of birth set in FM26* keep fm27_fix's
+  version and skip the purple rebuild, when that version's career ends by 2025
+  (Patacas, Domingos and 12 more in Portugal). A broken one (rows in 2026:
+  Sérgio China) is still rebuilt. Keeping ONLY the FM26 changes was rejected:
+  the type change, attributes and date of birth live in the older changes.
+- *The creator's missing date of birth.* When the creator writes no `Pdob` ("No
+  DOB in any source", 41 players), the merge keeps the file's own - removing it
+  showed FM27's real age (Josué: youth attributes at 34).
+- *Squad-sheet doubts to keep in mind:* a legend the sheet places at a club his
+  record does not (Víctor Valdés: record at Real Sociedad, sheet at Barcelona) is
+  dropped by the senior-team rule; Neymar (record PSG, sheet Santos) is a
+  one-word name, so held.
+
+**`fm27_purple.py` in short.** Every REAL record flagged purple ("profile from
+FMxx - redo by hand") gets prime season = 2026 - (file DOB year - real DOB
+year) and the membership club, the creator runs in fix mode for FM27, and its
+changes replace the file's for the properties the creator owns (age, career,
+spells, contract, honours, home-grown, type change - type change and retirement
+clears first in the file, the rest last). Height, positions, moves, attributes
+and personality stay as the file has them. `work/purple/<c>_prepurple.xml` keeps
+the file as fm27_fix left it, so a rerun never merges twice; skips and reasons
+in `work/purple/<c>_skipped.md`. Only players picked in the run get creator ops.
+
+**Writing the Comparativo (Players tab).**
+- `fm27_comparativo_rows.py` claims ONLY rows whose FM27 column (L) is empty: a
+  row statused by another country is never touched. For a RERUN of a country
+  already written, blank that country's L in a COPY of the grid dump (Editor
+  File = the country) and run on the copy: its rows are claimed again, kl.tsv has
+  their new statuses and app.tsv only the legends that have no row yet. Compare
+  with the live sheet ignoring the appended-row note ("row added by the FM27
+  check - may duplicate a row under another spelling"), which existing appended
+  rows keep. A legend whose record now sits at another club may fail to reclaim
+  his row and reappear in app.tsv: check app.tsv names against the country's
+  existing rows before writing (Sarriegi, Spain 2026-12-10).
+- Many status changes: write the whole L column at once - a one-column TSV of
+  rows 1..last with the new values, uploaded to Drive (converted), copied in as a
+  temp tab, one PASTE_VALUES (`fm27_comparativo_reqs.py ... <l_sheet_id>`).
+- A big block (hundreds of rows): `fm27_comparativo_xlsx.py` writes the block
+  with its G:J colours into an .xlsx (from a G:J format dump of the tab); upload,
+  copy in as a temp tab, then appendDimension, last row's format over the block,
+  one values paste B:L, one formats paste G:J, setBasicFilter A:L, delete the
+  tab. Small blocks: `fm27_comparativo_reqs.py` with the TSV temp tab.
+- Uploads use the Drive connector's file reference (`sha256:<hash>:<path>`), so
+  nothing is retyped. Read the tab back and compare every written cell with what
+  was meant; then trash the Drive temp files.
+- Players filter is A:L with NO criteria and no sort; never send sortSpecs. The
+  Staff tab's filter hides rows: never copyPaste there, write by address.
+- Statuses written 2026-12-10: Spain 120 changed + 89 appended (2679-2767),
+  Italy 803 appended (2768-3570), England 48 reclaimed unchanged + 1037 appended
+  (3571-4607). The Staff tab was not redone for Spain/Italy/England.
+
 ## 6. Known limitations (not converter bugs)
 
 - **Year-only dates don't round-trip.** A row whose match key holds a year-only
@@ -1292,9 +1422,14 @@ Facts learned on the way (2026-11-16/17):
   database, so failures are never edition/DB coupling.
 
 ## 7. Environment notes
-- Python: use `/usr/bin/python3` (asdf shims fail without `.tool-versions`; same
-  for ruby).
+- Python: macOS `/usr/bin/python3` (asdf shims fail without `.tool-versions`;
+  same for ruby); Windows `py -X utf8` (Python 3.14, the main machine since
+  2026-11). `pfs_to_csv.py` and `fm27_comparativo_xlsx.py` need `openpyxl`.
 - Reddit URLs are not fetchable from Claude Code — ask the user to paste content.
+- Google: the Comparativo, squad sheets and players-for-script sheet are private;
+  read and write them through the Sheets/Drive connectors (ids in Claude's
+  memory and `work/squad_sheet_ids.json`). A result too big for the context is
+  saved to a file - request a wide range on purpose to get the whole tab on disk.
 
 ## 8. Reference identifications (from test files, unverified vs a DBID map)
 - Profiles decoded: Maradona @ Napoli (cat 4), Doesburg (cat 4, Dutch GK),
