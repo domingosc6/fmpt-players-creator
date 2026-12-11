@@ -126,3 +126,12 @@ def test_built_ahead_moved_back(country, uid, who):
     rows = ci.replay([r for p, r in changes(country)[uid] if p == "Plhs"])
     played = [r["year"] for r in rows if r["apps"]]
     assert max(r["year"] for r in rows) <= 2026 and max(played) <= 2025
+
+
+def test_dob_decision_jorge():
+    """The user's "dob" decision (2026-12-11): Jorge's 2007 did not fit a career with
+    youth seasons from 2009; every Pdob change now reads his real 28/3/1996."""
+    dobs = [r.find('*[@id="new_value"]') for p, r in changes("France")["82578210937987186"]
+            if p == "Pdob"]
+    assert dobs and all((d.get("day"), d.get("month"), d.get("year")) == ("28", "3", "1996")
+                        for d in dobs)

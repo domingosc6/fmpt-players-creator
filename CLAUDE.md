@@ -1448,6 +1448,9 @@ has seen the probe.
   rule; retirements, achievements and old values never move). Jorge and Daniel
   Bravo (France) -1, Ingesson and Simplicio (Italy) -2 - the last two are players the
   converter took for staff and moved +10 from FM17.
+  `"dob": {uid: {"date": "28/3/1996"}}` sets a date of birth that does not fit the
+  career on every `Pdob` change of the record (Jorge, France: 2007 against youth
+  seasons from 2009 - created records are not covered by the converter's age guard).
 
 **`fm27_finish.py`, the last step** (user's check of ten Spain players,
 2026-12-10). Runs after `fm27_purple.py` on every kept player:

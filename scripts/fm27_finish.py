@@ -24,6 +24,9 @@ ten Spain players, 2026-12-10). Per kept player:
    "shift": {uid: {"years": -1, "why": ...}}): every date of birth, contract and loan
    date and every playing-history and club-spell year moves by that many years, before
    anything else reads the record (Jorge and Daniel Bravo, France, 2026-12-11).
+   "dob": {uid: {"date": "28/3/1996", "why": ...}} then sets the date of birth itself,
+   on every Pdob change of the record, where the author's own does not fit the career
+   (Jorge: 2007 against youth seasons from 2009, user 2026-12-11).
 5. Achievements (real records, FM27's own): never shifted; one won in a season at or
    after the legend's shifted prime (2026 - career shift) is removed (Gabi).
 
@@ -192,6 +195,17 @@ def main(argv=None):
         if ops.get(u):
             shift_record(ops[u], int(d["years"]))
             count["records moved by your decision"] += 1
+    dobs = (json.load(open(dp, encoding="utf-8")) if os.path.exists(dp) else {}).get("dob", {})
+    for u, d in dobs.items():
+        day, mon, yr = (int(x) for x in d["date"].split("/"))
+        hit = [r for r in ops.get(u, []) if prop(r) == "Pdob"
+               and r.find('*[@id="new_value"]') is not None
+               and r.find('*[@id="new_value"]').tag == "date"]
+        for r in hit:
+            nv = r.find('*[@id="new_value"]')
+            nv.set("day", str(day)); nv.set("month", str(mon)); nv.set("year", str(yr))
+        count["dates of birth set by your decision" if hit
+              else "date of birth decisions with no Pdob change (not applied)"] += 1
 
     namer = fm_names.Names()
     import fm27_fix as F

@@ -1,6 +1,18 @@
 {
-  "shift": {
-    "82578210937987186": {"years": -1, "why": "Jorge: every season one year ahead of Wikipedia (CRB 2024 read 2025, Remo 2025 read 2026, an empty 2027) - built for FM28; user, 2026-12-11"},
-    "2955651952279862657": {"years": -1, "why": "Daniel Bravo: Nice 1980-1983 read 2024-2026, all played, plus an empty 2027 - built for FM28; user, 2026-12-11"}
+ "shift": {
+  "82578210937987186": {
+   "years": -1,
+   "why": "Jorge: every season one year ahead of Wikipedia (CRB 2024 read 2025, Remo 2025 read 2026, an empty 2027) - built for FM28; user, 2026-12-11"
+  },
+  "2955651952279862657": {
+   "years": -1,
+   "why": "Daniel Bravo: Nice 1980-1983 read 2024-2026, all played, plus an empty 2027 - built for FM28; user, 2026-12-11"
   }
+ },
+ "dob": {
+  "82578210937987186": {
+   "date": "28/3/1996",
+   "why": "Jorge: the file had 2007 against youth seasons from 2009 and a career on his real years; Wikipedia 28/3/1996; user, 2026-12-11"
+  }
+ }
 }
