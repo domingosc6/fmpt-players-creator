@@ -1,4 +1,84 @@
 [
   "pairs of club DBIDs that are one club though their names share nothing",
-  [2000263090, 1472, "AVS Futebol SAD = Desp. Aves (user, 2026-11-15)"]
+  [
+    2000263090,
+    1472,
+    "AVS Futebol SAD = Desp. Aves (user, 2026-11-15)"
+  ],
+  "squad-sheet club names that are FM clubs no word test can see (2026-12-11)",
+  {
+    "sheet": "HB Tórshavn",
+    "club": 805,
+    "why": "Havnar Bóltfelag"
+  },
+  {
+    "sheet": "B68 Toftir",
+    "club": 803,
+    "why": "Tofta Ítróttarfelag, Bóltfelagið 1968"
+  },
+  {
+    "sheet": "RAEC Mouscron",
+    "club": 8154758,
+    "why": "Royal Excel Mouscron"
+  },
+  {
+    "sheet": "Egaleo FC",
+    "club": 129657,
+    "why": "AO Aigaleo"
+  },
+  {
+    "sheet": "VB Vágur",
+    "club": 120386,
+    "why": "Vágs Bóltfelag"
+  },
+  {
+    "sheet": "Sporting Lokeren",
+    "club": 536364,
+    "why": "KSC Lokeren"
+  },
+  {
+    "sheet": "Sibir Novosibirsk",
+    "club": 58155660,
+    "why": "FC Novosibirsk"
+  },
+  {
+    "sheet": "Safa Beirut",
+    "club": 114821,
+    "why": "Safa Sporting Club"
+  },
+  {
+    "sheet": "Politehnica Timisoara",
+    "club": 57102772,
+    "why": "ACS Poli Timişoara"
+  },
+  {
+    "sheet": "NK Varteks",
+    "club": 447,
+    "why": "NK Varaždin (Varteks is its old name)"
+  },
+  {
+    "sheet": "Fram Reykjavik",
+    "club": 1071,
+    "why": "Fram"
+  },
+  {
+    "sheet": "Enosis Paralimni",
+    "club": 461,
+    "why": "EN Paralimniou"
+  },
+  {
+    "sheet": "Artmedia Petrzalka",
+    "club": 1301169,
+    "why": "FC Petržalka"
+  },
+  {
+    "sheet": "AB Copenhagen",
+    "club": 480,
+    "why": "Akademisk Boldklub Gladsaxe"
+  },
+  {
+    "sheet": "33 FC",
+    "club": 7522626,
+    "why": "33 Football Club"
+  }
 ]

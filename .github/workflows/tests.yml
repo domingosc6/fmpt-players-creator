@@ -1,0 +1,19 @@
+name: tests
+
+# The rules layer: every test that needs no FM data on disk. The data and slow
+# layers run by hand on the machine that holds the FM27 files (see README, Tests).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install pytest
+      - run: python -X utf8 -m pytest -m "not data and not slow"

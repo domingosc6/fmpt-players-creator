@@ -139,6 +139,12 @@ record preserved for future editions. Report any person with a `PErt` addition.
 - **Python on Windows**: `py -X utf8 ...`. Browser work goes through the user's
   own Chrome (Claude in Chrome), never the built-in pane.
 - **Commit only when asked**; push `creator/ids.json` after minting ids.
+- **Tests (`tests/`, README "Tests").** Run the rules layer
+  (`py -X utf8 -m pytest -m "not data and not slow"`) after any change to a script; it
+  also runs as the pre-commit hook. A rule the user settles gets a test in the same
+  change, a decision on a named legend a row in `tests/test_golden.py`. Run the `slow`
+  layer after a country run, never while a writer is running. A failing test is a
+  finding to report, not something to relax.
 - **Always ASK before shifting managers/staff** (`--shift-staff`).
 - **Flag anything unfamiliar** in a new file rather than guessing.
 - Don't over-build; the user drives scope.
@@ -1410,6 +1416,38 @@ has seen the probe.
   tabs count as senior (Ali Adnan, dropped).
 - *The old-twin rule never drops a record the user edited in FM26/27* (Rui
   Areias, made in FM26, read as a twin of the created Crisanto Rodrigues).
+
+**Rules settled 2026-12-11 (user, Comparativo duplicates and the 29 other countries):**
+- *Comparativo duplicates* (green-shaded names: same Player, Country and Team): a
+  legend in two files stays in the one with his newer / more work (Helder Lopes,
+  Formosinho, Bruno Gama, Lucas Joao, Carrico, Diogo Jota are Portugal's; Luis
+  Alberto Spain's; Xabi Alonso and Flo England's); the REAL record is kept over its
+  created twin (Rivera, Hangeland); Fabian dropped everywhere. Recorded as `remove`
+  in the decisions files; the 20 duplicate rows were deleted from the tab.
+- *The Selecoes squad sheet is never matched against* (mostly old data):
+  `fm27_sheets.build()` skips it.
+- *Club names on the sheets* are Portuguese and transliterated: FC Copenhaga,
+  Torpedo Moskva, Krylya Sovetov, Djurgaardens. `Clubs.same` now takes either name
+  of "A [B]", collapses dotted initials (S.P.A.L.), maps a few exonyms and lets a
+  5+ letter word match a near spelling (ratio 0.8). What no word test sees goes in
+  `legends/club_aliases.json` as `{"sheet", "club", "why"}` (HB Torshavn, Varteks).
+  Before this, 19 Copenhagen legends were dropped as "at another club".
+- *Near spellings of a NAME count at the same club* (`M.near_name`): Cruijff =
+  Cruyff, Kuijt = Kuyt, Rivellino = Rivelino, Shovkovskyi = Shovkovskiy. Surname
+  with the same first letter and nearly the same, position and nationality not
+  clashing (Starkovs is not Isakovs, Pinto is not Pinho). Green, the obs names the
+  sheet's spelling.
+- *His OWN country's sheet at another club moves him there* (yellow), instead of
+  the senior-team drop, which stays for another country's sheet (Toloi): Van der
+  Sar (file Juventus, Dutch sheet Ajax), Everton Ribeiro, Alphonso Davies.
+
+- *A legend built a season or two ahead* (2026-12-11, found by the test suite's
+  "career past 2026" check, confirmed against Wikipedia): `"shift": {uid: {"years": -1}}`
+  in the decisions file, applied by `fm27_finish.shift_record` before anything else
+  (dates of birth, contract and loan dates, both grids under the ordered-produced
+  rule; retirements, achievements and old values never move). Jorge and Daniel
+  Bravo (France) -1, Ingesson and Simplicio (Italy) -2 - the last two are players the
+  converter took for staff and moved +10 from FM17.
 
 **`fm27_finish.py`, the last step** (user's check of ten Spain players,
 2026-12-10). Runs after `fm27_purple.py` on every kept player:

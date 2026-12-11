@@ -19,6 +19,7 @@ The user's rules (2026-11-14), applied to every PLAYER legend of a file:
 decide() returns {uid: {...}} with "how" one of: row, sheet, youth, protected,
 removed, and the details behind it.
 """
+import difflib
 import re
 import unicodedata
 
@@ -85,6 +86,51 @@ def _name_tier(mine, theirs):
     return 1 if (wa <= wb or wb <= wa) else 0
 
 
+def _translit(w):
+    # the usual ways one name is transliterated: Cruijff/Cruyff, Shovkovskyi/
+    # Shovkovskiy, Maxym/Maksim
+    for a, b in (("ij", "y"), ("iy", "y"), ("yi", "y"), ("ii", "i"), ("x", "ks"), ("tch", "ch"), ("aa", "a")):
+        w = w.replace(a, b)
+    return w
+
+
+def _near(a, b, need):
+    if a == b:
+        return True
+    if min(len(a), len(b)) < 3:
+        return False
+    ta, tb = _translit(a), _translit(b)
+    r = max(difflib.SequenceMatcher(None, a, b).ratio(), difflib.SequenceMatcher(None, ta, tb).ratio())
+    return r >= need
+
+
+def _surname(a, b):
+    # the surname: same first letter and nearly the same (Starkovs is not Isakovs,
+    # Pinto is not Pinho)
+    return a == b or (a[:1] == b[:1] and len(a) >= 4 and _near(a, b, 0.82))
+
+
+def near_name(mine, theirs):
+    """The same player spelled another way on a squad sheet (user, 2026-12-11:
+    Johan Cruijff = Johan Cruyff, Dirk Kuijt = Kuyt, Roberto Rivellino = Rivelino,
+    Shovkovskyi = Shovkovskiy). Only used at the SAME club, with position and
+    nationality not clashing. Words in order, the surname nearly the same; a
+    one-word name must be one of the other's words (6+ letters)."""
+    drop = {"al", "el", "da", "de", "do", "dos", "van", "von", "der", "den", "di"}
+    wa = [w for w in fold(mine).replace('"', " ").split() if w not in drop]
+    wb = [w for w in fold(theirs).replace('"', " ").split() if w not in drop]
+    if not wa or not wb:
+        return False
+    if len(wa) == len(wb):
+        if len(wa) == 1:
+            return len(wa[0]) >= 6 and _near(wa[0], wb[0], 0.85)
+        return _surname(wa[-1], wb[-1]) and all(_near(x, y, 0.6) for x, y in zip(wa[:-1], wb[:-1]))
+    short, long_ = (wa, wb) if len(wa) < len(wb) else (wb, wa)
+    if len(short) == 1:
+        return len(short[0]) >= 6 and any(_near(short[0], w, 0.85) for w in long_)
+    return _surname(short[-1], long_[-1]) and all(any(_near(x, w, 0.75) for w in long_) for x in short)
+
+
 def pos_atoms(s):
     """'D/WB R, M/AM RC' -> {(D, R), (WB, R), (M, R), (AM, R), (AM, C), ...}."""
     out = set()
@@ -120,6 +166,8 @@ def tie(L, pos, nation, slots_of=None):
 
 def club_words(s):
     # 4+ letters: abbreviations (FCP, Est., Vit.) begin too many other clubs' words
+    # S.P.A.L. is SPAL: initials written with dots are one word (2026-12-11)
+    s = re.sub(r"(?<![A-Za-z])(?:[A-Za-z]\.){2,}", lambda m: m.group().replace(".", ""), str(s or ""))
     return [w for w in re.split(r"[\s.\-/()'#]+", plain(s)) if len(w) > 3 and w not in GENERIC and not w.isdigit()]
 
 
@@ -171,6 +219,16 @@ class Clubs:
     def same(self, text, nation, cid, family):
         if not cid or not text:
             return False
+        # "Tirol Innsbruck [Wacker Innsbruck]": the sheet gives the club under two
+        # names, either one is enough (2026-12-11)
+        alts = [a.strip() for a in re.split(r"[\[\]]", text) if a.strip()]
+        if len(alts) > 1:
+            return any(self.same(a, nation, cid, family) for a in alts)
+        if (fold(text), as_id(cid)) in SHEET_CLUB_ALIASES:
+            return True
+        return self._same(text, nation, cid, family)
+
+    def _same(self, text, nation, cid, family):
         rid = self.resolve(text, nation)
         if rid is not None and (rid == cid or family(rid, cid)):
             return True
@@ -187,9 +245,58 @@ class Clubs:
         e = self.namer.entry("team", cid) or {}
         inits = {t for n in [e.get("n")] + list(e.get("t") or []) if n
                  for t in re.findall(r"(?<![a-z])([a-z])\.", plain(n))}
-        return bool(words) and bool(pool) and all(any(p == w or (len(w) <= 4 and p.startswith(w)) for p in pool)
+        # two different initials are two clubs: the sheet's "A. Madrid" is not
+        # R. Madrid, whose only shared word is "madrid" (club_family has the same
+        # rule for ids; found by the test suite, 2026-12-11)
+        tinits = set(re.findall(r"(?<![a-z])([a-z])\.", plain(text)))
+        if tinits and inits and not (tinits & inits):
+            return False
+        return bool(words) and bool(pool) and all(any(p == w or (len(w) <= 4 and p.startswith(w))
+                                                      or near_word(w, p) for p in pool)
                                                   or (w in CLUB_TYPE_WORDS and w[0] in inits)
                                                   for w in words)
+
+
+# The squad sheets are written in Portuguese and transliterate freely: FC Copenhaga
+# is FC Kobenhavn, Torpedo Moskva is Torpedo Moscow, Krylya is Krylja, Djurgaardens
+# is Djurgardens, Milwall is Millwall (2026-12-11: 19 Copenhagen legends were
+# dropped as "at another club"). A word of 5+ letters matches a club word that
+# reads nearly the same, and a few Portuguese names map to the local one.
+EXONYMS = {"copenhaga": "kobenhavn", "copenhagen": "kobenhavn", "moskva": "moscow", "moscovo": "moscow",
+           "munique": "munchen", "munich": "munchen", "colonia": "koln", "cologne": "koln",
+           "varsovia": "warszawa", "praga": "praha", "belgrado": "beograd", "bucareste": "bucuresti",
+           "atenas": "athens", "kiev": "kyiv", "kiyv": "kyiv"}
+
+
+def near_word(w, p):
+    w, p = EXONYMS.get(w, w), EXONYMS.get(p, p)
+    if w == p:
+        return True
+    if len(w) < 5 or len(p) < 5:
+        return False
+    w2, p2 = w.replace("aa", "a"), p.replace("aa", "a")
+    return w2 == p2 or difflib.SequenceMatcher(None, w2, p2).ratio() >= 0.8
+
+
+def as_id(cid):
+    cid = int(cid)
+    return cid // 4294967297 if cid >= 2 ** 32 else cid
+
+
+def _load_sheet_aliases():
+    """legends/club_aliases.json, entries {"sheet": text, "club": DBID, "why": ...}: a
+    club the sheet names in a way no word test can see (HB Torshavn is Havnar
+    Boltfelag, Varteks is Varazdin's old name)."""
+    import json, os
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "legends", "club_aliases.json")
+    try:
+        data = json.load(open(p, encoding="utf-8"))
+    except OSError:
+        return set()
+    return {(fold(x["sheet"]), int(x["club"])) for x in data if isinstance(x, dict) and "sheet" in x}
+
+
+SHEET_CLUB_ALIASES = _load_sheet_aliases()
 
 
 # The same player at another club has his nationality and plays where he plays
@@ -304,6 +411,8 @@ def decide(legends, comp_rows, sheet_players, clubs, family, sheet_nation, alias
         found = []
         for x in sheet_players:
             t = max(name_tier(n, x["name"]) for n in names)
+            if not t and any(near_name(n, x["name"]) for n in names) and same_kind(L, x.get("nation"), x.get("pos")):
+                t = 0.5             # spelled another way, same club (2026-12-11)
             if t and at_club(L, x["club"], sheet_nation(x)):
                 tb = tie(L, x["pos"], x["nation"], sheet_slots)
                 if t <= 2 and tb < 0:
@@ -313,6 +422,9 @@ def decide(legends, comp_rows, sheet_players, clubs, family, sheet_nation, alias
         senior = [x for x in found if not x["youth"]]
         if senior:
             out[uid] = {"how": "sheet", "sheet": "%s / %s: %s" % (senior[0]["sheet"], senior[0]["tab"], senior[0]["name"])}
+            if fold(senior[0]["name"]) not in {fold(n) for n in names} and not any(
+                    name_tier(n, senior[0]["name"]) for n in names):
+                out[uid]["near"] = senior[0]["name"]
             continue
         if found:
             young = L["dob"] is not None and tuple(L["dob"][::-1]) > YOUTH_BORN_AFTER

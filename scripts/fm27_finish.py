@@ -20,6 +20,10 @@ ten Spain players, 2026-12-10). Per kept player:
 4. Youth players (born 2005 or later, or listed in a squad sheet's youth tab):
    international caps, goals, youth caps and goals 0, debut and first-goal dates
    cleared, a positive PA turned into its negative code (Iban Salvador, Diego Llorente).
+0. Records the user found built a season ahead (`legends/<country>_decisions.json`
+   "shift": {uid: {"years": -1, "why": ...}}): every date of birth, contract and loan
+   date and every playing-history and club-spell year moves by that many years, before
+   anything else reads the record (Jorge and Daniel Bravo, France, 2026-12-11).
 5. Achievements (real records, FM27's own): never shifted; one won in a season at or
    after the legend's shifted prime (2026 - career shift) is removed (Gabi).
 
@@ -122,6 +126,23 @@ def uid_of(r):
     return u.get("value") if u is not None else None
 
 
+def shift_record(rs, off):
+    """Move one record's changes by `off` years, as the converter would have: the top
+    dates (birth, contract, loan) and the grids under the ordered-produced rule, so a
+    snapshot of a real database row stays where it is. Retirements, achievements and
+    old values never move, and an expiry is not pulled back to the season being played
+    (he would load as a free agent)."""
+    for r in rs:
+        p = prop(r)
+        nv = r.find('*[@id="new_value"]')
+        if p in c.TOP_DATE_PROPS and nv is not None and nv.tag == "date":
+            if p == "Pcex" and int(nv.get("year")) + off <= SEASON:
+                continue
+            c.shift_top_date(nv, off)
+    for gp in sorted(c.GRID_PROPS):
+        c.convert_grid([r for r in rs if prop(r) == gp], off)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("country")
@@ -162,6 +183,16 @@ def main(argv=None):
         if u is not None:
             ops[u].append(r)
 
+    remove = set()                 # id() of ops dropped
+    count = Counter()
+    # ---- 0. records built a season ahead, by the user's decision ---------------
+    dp = os.path.join(ROOT, "legends", "%s_decisions.json" % lc)
+    shifts = (json.load(open(dp, encoding="utf-8")) if os.path.exists(dp) else {}).get("shift", {})
+    for u, d in shifts.items():
+        if ops.get(u):
+            shift_record(ops[u], int(d["years"]))
+            count["records moved by your decision"] += 1
+
     namer = fm_names.Names()
     import fm27_fix as F
     fm27 = F.Edition(27)
@@ -182,11 +213,9 @@ def main(argv=None):
     def season_end(y, club):
         return (31, 12, y) if cal(club) else (30, 6, y + 1)
 
-    remove = set()                 # id() of ops dropped
     put = {}                       # id() of an op -> ops written in its place
     tail = []
     log = defaultdict(list)
-    count = Counter()
     name_changes, youth_done, ach_done, odd_names = [], [], [], []
 
     def last(rs, p):

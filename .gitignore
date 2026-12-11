@@ -30,3 +30,7 @@ placements/xlsx/
 __pycache__/
 *.pyc
 .DS_Store
+
+# pytest
+.pytest_cache/
+__pycache__/

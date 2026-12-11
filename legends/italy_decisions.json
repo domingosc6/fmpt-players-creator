@@ -9,5 +9,15 @@
     "288692222642201612": "Fabián (Hispalis): Spain owns him and dropped him - user, 2026-12-11 (Comparativo duplicate cleanup)",
     "53622666703045": "Phil Masinga (recreated): the created record is kept - user, 2026-12-11 (Comparativo duplicate cleanup)",
     "26200515987445051": "Stefano Mauri (recreated): the created record is kept - user, 2026-12-11 (Comparativo duplicate cleanup)"
+  },
+  "shift": {
+    "2709784036777819071": {
+      "years": -2,
+      "why": "Klas Ingesson: Wikipedia's career at +31, played through Bari 1996/97 at 2027 - two seasons ahead of FM27 (built for FM29; moved +10 from FM17 as staff though a player); user, 2026-12-11"
+    },
+    "2162718452965080162": {
+      "years": -2,
+      "why": "Fabio Simplicio: Wikipedia's career at +20, played through Palermo 2007/08 at 2027 - two seasons ahead of FM27 (built for FM29; moved +10 from FM17 as staff though a player); user, 2026-12-11"
+    }
   }
 }

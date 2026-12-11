@@ -1363,6 +1363,17 @@ FILE_NATION = {"Czech": "Czech Republic", "USA": "United States", "China": "Chin
 
 # squad sheet (Drive title) -> the nation its clubs belong to; the Avulsos sheets
 # cover many nations and are matched on the club name alone
+# each file's own squad sheet (user, 2026-12-11: a legend his OWN country's sheet
+# lists at another club goes there - Van der Sar, Juventus in the file, Ajax in the
+# Dutch sheet - instead of being dropped as "moved to a senior team")
+OWN_SHEET = {"Portugal": "Portugal", "Spain": "Espanha", "Italy": "Itália", "England": "Inglaterra",
+             "Germany": "Alemanha", "France": "França", "Netherlands": "Países Baixos", "Russia": "Rússia",
+             "Brazil": "Brasil", "Turkey": "Turquia", "Greece": "Grécia", "Denmark": "Dinamarca",
+             "Austria": "Áustria", "Belgium": "Bélgica", "Ukraine": "Ucrânia", "Norway": "Noruega",
+             "Romania": "Roménia", "Hungary": "Hungria", "Serbia": "Sérvia", "Scotland": "Escócia",
+             "Sweden": "Suécia", "Switzerland": "Suíça", "Croatia": "Croácia", "Czech": "Chéquia",
+             "Argentina": "Argentina", "Poland": "Polónia", "Slovakia": "Eslováquia", "Bulgaria": "Bulgária",
+             "China": "China", "Mexico": "México", "USA": "Estados Unidos da América", "Japan": "Japão"}
 SHEET_NATION = {"Alemanha": "Germany", "Argentina": "Argentina", "Brasil": "Brazil", "Bulgária": "Bulgaria",
                 "Bélgica": "Belgium", "China": "China PR", "Chéquia": "Czech Republic", "Croácia": "Croatia",
                 "Dinamarca": "Denmark", "Escócia": "Scotland", "Eslováquia": "Slovakia", "Espanha": "Spain",
@@ -2401,6 +2412,22 @@ def main(argv=None):
         hit = next((x for x in v["other"] if not x["youth"] and (x.get("club") or "").strip()
                     and "livre" not in M.fold(x.get("tab") or "")
                     and sheet_nation_hits(x.get("nation"), terms)), None)
+        if hit and hit["sheet"] == OWN_SHEET.get(country):
+            cid = resolve(hit["club"], SHEET_NATION.get(hit["sheet"]))
+            if cid:
+                was = players[uid]["club"]
+                where = "%s / %s: %s" % (hit["sheet"], hit["tab"], hit["name"])
+                verdict[uid] = {"how": "sheet", "sheet": where, "club": cid, "own_sheet": True}
+                players[uid]["club"] = cid
+                final_club[uid] = cid
+                tail.extend(club_ops(int(st_of[uid]["uid"]), cid, None, rng))
+                row = st_of[uid]
+                row["status"] = YELLOW if row["status"] in (GREEN, BLUE, ORANGE) else row["status"]
+                row["obs"] = "; ".join(x for x in [row["obs"], "club set to %s, where his own country's squad sheet "
+                                                   "lists him (%s); the file had %s" % (
+                                                       namer.club(cid) or hit["club"], where, namer.club(was) or was or "no club")] if x)
+                count["club set from his own country's squad sheet"] += 1
+                continue
         if hit:
             verdict[uid] = {"how": "removed", "moved_senior": True,
                             "why": "moved to a senior team: %s / %s has him at %s (%s) - changes dropped"
@@ -2443,6 +2470,9 @@ def main(argv=None):
             row["status"] = ORANGE if row["status"] in (GREEN, BLUE) else row["status"]
             row["obs"] += ("; " if row["obs"] else "") + v["why"] + " - kept (FM24+ record), added to the Comparativo"
             count["kept, protected, not found"] += 1
+        if v.get("near"):
+            row["obs"] += ("; " if row["obs"] else "") + "the squad sheet spells him %s" % v["near"]
+            count["matched on a near spelling"] += 1
         if v.get("shared_row"):
             row["status"] = ORANGE if row["status"] in (GREEN, BLUE) else row["status"]
             row["obs"] += ("; " if row["obs"] else "") + "shares Comparativo row %d with %s" % (

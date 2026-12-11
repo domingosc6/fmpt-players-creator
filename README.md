@@ -32,6 +32,7 @@ commands.
 - [Legends Creator](#legends-creator)
 - [Placements](#placements)
 - [Comparativo club fields](#comparativo-club-fields)
+- [Tests](#tests)
 - [Runbook](#runbook)
 - [Repository layout](#repository-layout)
 - [Further documentation](#further-documentation)
@@ -378,6 +379,32 @@ The byte layouts are written down at the top of the script. They were found on
 FM26 by comparing editor exports for a handful of clubs; FM27 needs them
 checked again the same way before the sheet is refreshed.
 
+## Tests
+
+`tests/` holds every scenario a fix or a user decision settled, so a change that
+breaks one of them shows at once. Three layers:
+
+| layer | what it covers | needs |
+|---|---|---|
+| rules (default) | the FM26 to FM27 shift (dates of birth, contracts, playing history, club spells, whole-grid writes, leap day, sentinels, staff by edition), the ordered-produced grid rule, membership (names, near spellings, clubs as text and as ids, CA/PA, youth, holds, protected records), spells from a career, season calendars, the editor's replay | nothing but pytest |
+| `data` | named legends the user checked (Valdes, Rife, Fabian, Delph, Iborra, Pedroto, the file-ownership cases) against `legends/fm27_status.csv` and the FM27 files | the FM27 files next to the repo |
+| `slow` | every FM27 file: a `db_random_id` on every change, no FM24 weight, no career past 2026; Portugal reconverted from FM26 and compared change by change | the FM26 and FM27 files |
+
+```
+py -X utf8 -m pytest -m "not data and not slow"   # rules, about 2 seconds
+py -X utf8 -m pytest -m "data and not slow"       # golden records, about 20 seconds
+py -X utf8 -m pytest                              # everything, a few minutes
+```
+
+The rules layer runs before every commit (`cp scripts/pre-commit .git/hooks/pre-commit`
+once per clone) and on GitHub for every push (`.github/workflows/tests.yml`). Run the
+`slow` layer after a country run, never while a writer is still running.
+
+Fixtures are built in code by `tests/xmlkit.py` (`Changes().row(...)` writes a grid row
+the way the editor does: an insert, then one cell at a time), so no FM data is in the
+repository. A new rule gets a test in the same commit; a new decision on a named
+legend gets a row in `tests/test_golden.py`.
+
 ## Runbook
 
 Every job done so far, with the commands to repeat it by hand. PowerShell on
@@ -638,6 +665,7 @@ scripts/            edition converter, FM27 scripts and database readers
   checks/           build validation
   batch/            batch conversion
 legends/            FM27 statuses, players index, per-country decisions (tracked)
+tests/              the test suite (rules, data, slow layers)
 placements/         squad placement research
 comparativo/        club fields for the Comparativo sheet
 CLAUDE.md           changeset format notes, converter and FM27 rules
