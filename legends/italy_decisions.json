@@ -2,5 +2,12 @@
   "_": "the user's own verdicts for fm27_fix",
   "same_player": {
     "65743401322708229": "Antonio Vojak is Croatian: the free-agent listing is him - user, 2026-12-10"
+  },
+  "remove": {
+    "288328761034692987": "Luis Alberto: Spain's (49 changes vs 23) - user, 2026-12-11 (Comparativo duplicate cleanup)",
+    "2572196258394045759": "Tore André Flo (created): England's real record is kept (299 changes vs 268) - user, 2026-12-11 (Comparativo duplicate cleanup)",
+    "288692222642201612": "Fabián (Hispalis): Spain owns him and dropped him - user, 2026-12-11 (Comparativo duplicate cleanup)",
+    "53622666703045": "Phil Masinga (recreated): the created record is kept - user, 2026-12-11 (Comparativo duplicate cleanup)",
+    "26200515987445051": "Stefano Mauri (recreated): the created record is kept - user, 2026-12-11 (Comparativo duplicate cleanup)"
   }
 }

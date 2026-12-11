@@ -102,6 +102,10 @@ def parse(path):
 def build():
     rows = []
     for f in sorted(glob.glob(os.path.join(ROOT, "work", "squad_sheets", "*.xlsx"))):
+        # the national-teams sheet is mostly old data: never matched against
+        # (user, 2026-12-11)
+        if os.path.basename(f).lower().startswith("sele"):
+            continue
         got = parse(f)
         seen = set()
         for x in got:

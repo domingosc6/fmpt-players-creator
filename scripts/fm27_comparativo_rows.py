@@ -261,7 +261,10 @@ for n, r in enumerate(ex, start=2):
     if not l:
         continue
     if l:
-        st = l["fm27"] if not l["dropped"] else "dropped: not in his club's squad in the squad sheet - changes dropped"
+        # a dropped legend's row says why (moved to a senior team, his changes belong
+        # in another file, removed by you), not a generic line
+        st = l["fm27"] if not l["dropped"] or (l["fm27"] or "").startswith("dropped") \
+            else "dropped: not in his club's squad in the squad sheet - changes dropped"
         if l["ot"] and "ot:" not in obs.lower():
             obs = l["ot"] if not obs else obs + "/" + l["ot"]
     kl.append([n, obs, st])
