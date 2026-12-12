@@ -118,18 +118,24 @@ NO_NATION = {"Grupo Desportivo de Ribeirão": "Portugal", "B-SAD": "Portugal", "
              # Italy Part 2 (2026-12-12)
              "SPAL": "Italy", "Ponte San Pietro Isola": "Italy", "Ilkeston (EXT)": "England",
              "Llaneros de Guanare E.F.": "Venezuela", "Fussballclub Wels": "Austria",
-             "Paracuellos C.F.": "Spain"}
+             "Paracuellos C.F.": "Spain",
+             # England Part 2 (2026-12-12): youth clubs the index gives no country
+             "US Collegiate System": "United States", "Evergrande Football School": "China PR",
+             "Blue Rangers FC": "Zimbabwe", "Mervue United": "Republic of Ireland",
+             "Keumho High School": "Korea Republic", "Olimpik Donetsk": "Ukraine"}
 _AF = ("Cape Verde", "Côte d'Ivoire", "Mozambique", "Cameroon", "The Gambia", "Nigeria", "Guinea-Bissau", "Equatorial Guinea",
        "Angola", "São Tomé & Príncipe", "Cape Verde Islands", "Senegal", "Ghana", "Mali", "Guinea", "Morocco",
        "Algeria", "Tunisia", "Egypt", "South Africa", "DR Congo", "Congo", "Gabon", "Burkina Faso", "Togo",
        "Benin", "Zambia", "Zimbabwe", "Kenya", "Sierra Leone", "Liberia")
 _SA = ("Colombia", "Peru", "Chile", "Uruguay", "Paraguay", "Ecuador", "Bolivia", "Venezuela")
 _EU = ("Bosnia and Herzegovina", "Slovenia", "Montenegro", "North Macedonia", "Albania", "Kosovo", "Belarus",
-       "Lithuania", "Latvia", "Estonia", "Finland", "Iceland", "Republic of Ireland", "Northern Ireland", "Wales",
+       "Lithuania", "Latvia", "Estonia", "Finland", "Iceland", "Republic of Ireland", "The Republic of Ireland", "Northern Ireland", "Wales",
        "Cyprus", "Israel", "Georgia", "Armenia", "Azerbaijan", "Moldova", "Luxembourg", "Malta", "Andorra")
+_AS = ("New Zealand", "Australia", "Korea Republic", "South Korea")
 _NA = ("The Dominican Republic", "Dominican Republic", "Canada", "Costa Rica", "Honduras", "Panama", "Jamaica", "Haiti", "El Salvador", "Guatemala")
 CONTINENT = {**{n: "África" for n in _AF}, **{n: "América do Sul" for n in _SA},
-             **{n: "Europa" for n in _EU}, **{n: "América do Norte" for n in _NA}}
+             **{n: "Europa" for n in _EU}, **{n: "América do Norte" for n in _NA},
+             **{n: "Ásia e Oceânia" for n in _AS}}
 # Portuguese country names as the sheets write them (players-for-script tabs,
 # Avulsos "Pais do Clube", every "Pais" column)
 PT_COUNTRY = {"Guinea": "Guiné", "Estonia": "Estónia", "Luxembourg": "Luxemburgo", "Latvia": "Letónia", "Mali": "Mali", "Georgia": "Geórgia", "The Dominican Republic": "República Dominicana", "Peru": "Perú", "Australia": "Austrália", "Colombia": "Colômbia", "Côte d'Ivoire": "Costa do Marfim",
@@ -153,7 +159,10 @@ PT_COUNTRY = {"Guinea": "Guiné", "Estonia": "Estónia", "Luxembourg": "Luxembur
               "Korea Republic": "Coreia do Sul", "The Republic of Korea": "Coreia do Sul", "Ukraine": "Ucrânia",
               "Russia": "Rússia", "Hungary": "Hungria", "Lebanon": "Líbano", "Belarus": "Bielorrússia",
               "China PR": "China", "Israel": "Israel", "Wales": "País de Gales", "Republic of Ireland": "Irlanda",
-              "The Republic of Ireland": "Irlanda"}
+              "The Republic of Ireland": "Irlanda", "New Zealand": "Nova Zelândia",
+              "South Korea": "Coreia do Sul", "Zimbabwe": "Zimbabué",
+              "Kazakhstan": "Cazaquistão", "Kenya": "Quénia", "Northern Ireland": "Irlanda do Norte",
+              "Honduras": "Honduras"}
 CODE_EN = {"CRO": "Croatia", "GRE": "Greece", "SVK": "Slovakia", "BUL": "Bulgaria", "MEX": "Mexico", "UZB": "Uzbekistan",
            "GER": "Germany", "ZAM": "Zambia", "CZE": "Czechia", "NED": "Netherlands", "CMR": "Cameroon",
            "GAM": "The Gambia", "NGA": "Nigeria", "GNB": "Guinea-Bissau", "EQG": "Equatorial Guinea", "ANG": "Angola",
@@ -168,13 +177,20 @@ PT_NATION = {"EST": "Estónia", "GUI": "Guiné", "KEN": "Quénia", "CUB": "Cuba"
              "HAI": "Haiti", "GUI": "Guiné", "MTQ": "Martinica", "BFA": "Burkina Faso", "CGO": "Congo", "COD": "RD Congo",
              "POR": "Portugal", "BRA": "Brasil", "POL": "Polónia", "AUS": "Austrália", "NOR": "Noruega",
              "ITA": "Itália", "ESP": "Espanha", "ARG": "Argentina", "MAR": "Marrocos", "COL": "Colômbia",
-             "IRL": "Irlanda", "FRA": "França", "SVK": "Eslováquia", "KOR": "Coreia do Sul", "BEL": "Bélgica"}
+             "IRL": "Irlanda", "FRA": "França", "SVK": "Eslováquia", "KOR": "Coreia do Sul", "BEL": "Bélgica",
+             # England Part 2 (2026-12-12): codes that reached the youth tabs raw
+             "WAL": "País de Gales", "NIR": "Irlanda do Norte", "KAZ": "Cazaquistão", "ZIM": "Zimbabué",
+             "NZL": "Nova Zelândia", "BDI": "Burundi", "JOR": "Jordânia", "COM": "Comores", "ALG": "Argélia",
+             "BEN": "Benim", "BRB": "Barbados", "SUR": "Suriname", "SLE": "Serra Leoa", "JAM": "Jamaica",
+             "MRI": "Maurícia", "IRQ": "Iraque", "ARM": "Arménia", "GIB": "Gibraltar", "BAN": "Bangladesh",
+             "TCA": "Ilhas Turcas e Caicos", "LCA": "Santa Lúcia", "FIJ": "Fiji", "NAM": "Namíbia",
+             "CHN": "China"}
 # youth tabs this project created, as the squad-sheet export may predate them
 NEW_TABS = {"Noruega": "Noruega - Camadas Jovens", "Polónia": "Polónia - Camadas Jovens",
             "Croácia": "Croácia - Camadas Jovens", "Grécia": "Grécia - Camadas Jovens",
             "Eslováquia": "Eslováquia - Camadas Jovens", "Bulgária": "Bulgária - Camadas Jovens",
             "México": "México - Camadas Jovens", "Chéquia": "República Checa - Camadas Jovens",
-            "Hungria": "Hungria - Camadas Jovens", "Avulsos - Ásia e Oceânia": "Camadas jovens"}
+            "Hungria": "Hungria - Camadas Jovens", "China": "China - Camadas Jovens", "Avulsos - Ásia e Oceânia": "Camadas jovens"}
 NAMED = {19342677: "Athletic Club (MG)", 5290566: "César Vallejo"}    # clubs outside the structure (user)
 PT = {"Pgoa": "GR", "Pdrs": "DD", "Pwbr": "DD", "Pdce": "DC", "Pdls": "DE", "Pwbl": "DE", "Pdmc": "Mdef",
       "Pmce": "MC", "Pamc": "MAC", "Pmrs": "ED", "Pamr": "ED", "Pmls": "EE", "Paml": "EE", "Pace": "PL"}
@@ -268,6 +284,12 @@ def names_another_club(t, rid, cid, clubs, fam, namer):
     spelling (Ferroviaria-SP is not Ferroviario of Ceara) - 2026-12-12. A hit with
     every word exact stands: the index reads "AC Milan" as Atletico Milan."""
     import fm27_membership as M
+    if rid is None:
+        # looked up in the club's OWN country the text may name nothing: an
+        # Avulsos sheet mixes countries, and "Colo-Colo" (Chile) only matched
+        # Rentistas (Uruguay, "Bichos Colorados") on the abbreviation rule
+        # (2026-12-12). Look it up anywhere.
+        rid = clubs.resolve(t, None)
     if rid is None or rid == cid or fam(rid, cid):
         return False
     namer.fetch([("team", rid)])
@@ -802,8 +824,12 @@ def cmd_xml(a):
     backup = os.path.join(files_dir(), "backup", "FMPT Legends - %s - target2026 - before part2 %s.xml"
                           % (a.country, datetime.date.today().isoformat()))
     os.makedirs(os.path.dirname(backup), exist_ok=True)
-    if not os.path.exists(backup):
-        shutil.copy2(path, backup)
+    if os.path.exists(backup):
+        # a second write the same day (parked players, then the clubs) keeps its
+        # own copy: England's clubs write found the parked backup and made none
+        # (2026-12-12)
+        backup = backup[:-4] + datetime.datetime.now().strftime(" %H%M.xml")
+    shutil.copy2(path, backup)
     drop = {str(x[2] * S) for x in plan["xml"] if x[0] == "drop small changes"}
     retire = [x[2] for x in plan["xml"] if x[0] == "add backdated retirement"]
     retire_uids = {str(d * S) for d in retire}
@@ -850,7 +876,8 @@ def cmd_xml(a):
 
 # ------------------------------------------------------------------ youth ---
 # squad spreadsheet -> youth tab -> sheet id (the gid in the tab's link)
-SID = {("Portugal", "Camadas Jovens"): 305147662, ("Brasil", "Camadas Jovens"): 1903841201,
+SID = {("China", "China - Camadas Jovens"): 1719148142,    # made by England Part 2 (2026-12-12)
+       ("Portugal", "Camadas Jovens"): 305147662, ("Brasil", "Camadas Jovens"): 1903841201,
        ("Bélgica", "Bélgica - Camadas Jovens"): 545690891, ("Espanha", "Espanha - CJ"): 8626514,
        ("Itália", "Itália - Primavera"): 1111778258, ("Argentina", "Argentina - Camadas Jovens"): 1942387323,
        ("Avulsos - América do Sul", "Camadas jovens"): 544959554,
@@ -874,6 +901,25 @@ SID = {("Portugal", "Camadas Jovens"): 305147662, ("Brasil", "Camadas Jovens"): 
 # tabs whose order column is a formula (copied down after every write)
 FORMULA_TABS = {("Portugal", "Camadas Jovens"), ("Espanha", "Espanha - CJ"), ("Itália", "Itália - Primavera")}
 BY_NAME = {"Brasil", "Argentina"}
+EN_EXTRA = {"Irlanda do Norte": "Northern Ireland", "Maurícia": "Mauritius", "Iraque": "Iraq", "Arménia": "Armenia",
+            "Ilhas Turcas e Caicos": "Turks and Caicos Islands", "Santa Lúcia": "Saint Lucia", "Namíbia": "Namibia",
+            "Argélia": "Algeria", "Curaçau": "Curaçao", "Canadá": "Canada", "Estados Unidos": "United States",
+            "Jordânia": "Jordan", "Comores": "Comoros", "Benim": "Benin", "Serra Leoa": "Sierra Leone"}
+
+
+def en_nat(nat):
+    """A youth row's nation in English, for the tabs written in English
+    (England): the hand map, else the Portuguese table read backwards."""
+    if nat in EN_EXTRA:
+        return EN_EXTRA[nat]
+    if nat in EN_NAT:
+        return EN_NAT[nat]
+    for en, pt in PT_COUNTRY.items():
+        if pt == nat:
+            return en[4:] if en.startswith("The ") else en
+    return nat
+
+
 SPELL = {("Espanha", "Mallorca"): "Real Mallorca", ("Espanha", "Alavés"): "Deportivo Alavés"}
 ORDEM = {"GR": 1, "DC": 2, "DD": 3, "DE": 4, "Mdef": 5, "MDef": 5, "MC": 6, "MAC": 7, "MO": 7, "ED": 8, "EE": 9, "PL": 10}
 EN_POS = {"GR": "GK", "DC": "CB", "DD": "RB", "DE": "LB", "Mdef": "DM", "MDef": "DM", "MC": "CM", "MAC": "AM",
@@ -1047,7 +1093,7 @@ def cmd_youth(a):
                     later = [r for r, d in data.items() if d[ct] and d[ct].casefold() > spelled.casefold()]
                     at = later[0] if later else last + 1
                 vals = {cn: name, cp: EN_POS.get(pos, pos) if english else pos,
-                        cx: EN_NAT.get(nat, nat) if english else nat, ct: spelled}
+                        cx: en_nat(nat) if english else nat, ct: spelled}
                 if cpc:
                     vals[cpc] = row[4] if len(row) > 4 else ""
                 if co:

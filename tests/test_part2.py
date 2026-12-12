@@ -78,3 +78,30 @@ def test_a_near_spelling_of_another_club_never_counts():
 def test_a_stub_with_no_nation_is_no_rival_club():
     # the index reads "Deportivo Alaves" as a nationless stub, not Alaves (2026-12-12)
     assert _planner().spelling([("Deportivo Alaves", None)], ALAVES) == "Deportivo Alaves"
+
+
+def test_a_club_from_another_country_of_an_avulsos_sheet_never_counts():
+    # Avulsos - America do Sul mixes countries: "Colo-Colo" (Chile) is nothing in
+    # Uruguay, and matched Rentistas ("Bichos Colorados") on the abbreviation rule.
+    # Looked up anywhere it is Colo-Colo itself (2026-12-12).
+    RENTISTAS, COLO = 11, 12
+    names = {RENTISTAS: ["Club Atletico Rentistas", "Bichos Colorados"], COLO: ["Colo Colo", "Colo-Colo"]}
+
+    class Names:
+        def fetch(self, keys):
+            pass
+
+        def entry(self, kind, cid):
+            return {"n": names[cid][0], "t": names[cid][1:], "na": "X"}
+
+    class Clubs:
+        def resolve(self, t, na):
+            return COLO if (t == "Colo-Colo" and na is None) else None
+
+        def pool(self, c):
+            import fm27_membership as M
+            return {w for n in names[c] for w in M.club_words(n)}
+
+    clubs = Clubs()
+    assert P.names_another_club("Colo-Colo", clubs.resolve("Colo-Colo", "Uruguay"), RENTISTAS,
+                                clubs, lambda a, b: False, Names())

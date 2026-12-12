@@ -26,10 +26,42 @@ uniform +1 year, `convert_edition.py --offset 1 --from-season 2025`) into
 | Portugal | done, validated in the editor | written (Players and Staff) | done, all 46 clubs |
 | Spain | done | written; statuses refreshed and 89 rows added 2026-12-10 | done (2026-12-08) |
 | Italy | done | written 2026-12-10 (803 rows, 2768-3570) | done 2026-12-12 (XML, 368 players-for-script rows, 348 youth rows in 28 squad sheets) |
-| England | done | written 2026-12-10 (48 rows reclaimed, 1037 added, 3571-4607) | not started |
+| England | done | written 2026-12-10 (48 rows reclaimed, 1037 added, 3571-4607) | done 2026-12-12 (XML, 658 players-for-script rows, 617 youth rows in 29 squad sheets) |
 | the other 29 (Germany, Argentina, Brazil, France, Netherlands, ...) | Part 1 run 2026-12-11; probe built, not yet checked by the user | - | plans only (dry) |
 
 The Staff tab was not redone for Spain, Italy or England.
+
+## England Part 2, written 2026-12-12
+
+- Plan rerun on a FRESH props cache: `work/part2/props.json` is incremental and never
+  refreshes a DBID, so after the Part 1 reruns it showed England edits for Merino,
+  McLaughlin, Alderete and Donnarumma that are no longer there. Old cache kept as
+  `work/part2/props_stale_20261212.json`. Italy's plan was built on the stale cache and
+  was not rechecked.
+- XML: removed 279 records (1138 players), added 4160 changes (1040 retirements), 141
+  delete-later entries. NO fresh backup: the write found the parked-players backup of the
+  same day (`backup/... - before part2 2026-12-12.xml`, 02:54) and reused it, so the only
+  backup predates the parked changes too. `cmd_xml` now adds the time to a second backup.
+- Taken out of the plan: Jocelin Ta Bi (FM27 youth club "Unknown Club"; user: leave him as
+  FM27 has him), Frimpong and Manor Solomon (already written by the parked run).
+- Players-for-script: 658 rows in 47 tabs, ten new tabs copied from Irlanda (Paraguai,
+  Equador, Irlanda do Norte, Pais de Gales, Nova Zelandia, China, Burkina Faso, Zimbabue,
+  Cazaquistao, Quenia), DOB formatted d/m/yyyy.
+- Youth: fresh exports of the 29 sheets (old copies in `work/squad_sheets_20261212_preEN/`),
+  617 rows, new tab China - Camadas Jovens (in `SID`/`NEW_TABS`). Marked written:
+  `work/part2/England/written_20261212-2337.json`.
+- Fixes on the way: `names_another_club` resolves a name anywhere when the club's own
+  country does not know it (Araujo's Rentistas had gone into the Colo-Colo block; test
+  added); `NO_NATION`/`CONTINENT` for Irish, NZ, Korean, Zimbabwean and Ukrainian youth
+  clubs (Olimpik Donetsk is not C.D. Olimpia); `PT_NATION` codes that reached the youth
+  tabs raw (WAL, NIR, ZIM, NZL, ...); English youth tabs (England) get English nation
+  names (`en_nat`).
+- By hand, to check: Collins Sichenje's youth club was spelled "AC Leopards" (Congo, from
+  another tab) for AFC Leopards SC (Kenya) - corrected in the plan and the sheet; the name
+  matcher still allows it. Seven FM27 records whose birth block no reader decodes (Amad,
+  Savio, Fer Lopez, Murillo, Jair Cunha, Alysson, Igor): nation filled in the sheets from
+  what is known about them (CIV, BRA, ESP, BRA x3), DATE OF BIRTH LEFT BLANK in their
+  players-for-script rows (Italia 217, Espanha 619 and 625, Brasil 64, 65, 68).
 
 ## Italy Part 2, written 2026-12-12
 
@@ -153,7 +185,7 @@ made before the fix: rerun `plan` before showing each.
 3. **The parked plans**: show them, then `xml/youth/pfs --plan
    work/part2/<Country>/parked_plan.json` per file once the user agrees.
 4. **The user checks Spain, Italy and England in the FM27 editor.**
-5. **Part 2 for England, then the 29** (Italy done 2026-12-12) (`fm27_part2.py clubs/plan`;
+5. **Part 2 for the 29** (Italy and England done 2026-12-12) (`fm27_part2.py clubs/plan`;
    show the user `plan.txt` before `xml/youth/pfs`).
 6. After every country: the delete-later run (`legends/part2_delete_later.json`)
    and the creator on all the Part 2 players-for-script rows.
