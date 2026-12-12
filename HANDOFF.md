@@ -27,9 +27,34 @@ uniform +1 year, `convert_edition.py --offset 1 --from-season 2025`) into
 | Spain | done | written; statuses refreshed and 89 rows added 2026-12-10 | done (2026-12-08) |
 | Italy | done | written 2026-12-10 (803 rows, 2768-3570) | done 2026-12-12 (XML, 368 players-for-script rows, 348 youth rows in 28 squad sheets) |
 | England | done | written 2026-12-10 (48 rows reclaimed, 1037 added, 3571-4607) | done 2026-12-12 (XML, 658 players-for-script rows, 617 youth rows in 29 squad sheets) |
-| the other 29 (Germany, Argentina, Brazil, France, Netherlands, ...) | Part 1 run 2026-12-11; probe built, not yet checked by the user | - | plans only (dry) |
+| France | Part 1 run 2026-12-11 | - | done 2026-12-12 (XML, 249 players-for-script rows, 244 youth rows in 26 squad sheets) |
+| the other 28 (Germany, Argentina, Brazil, Netherlands, ...) | Part 1 run 2026-12-11; probe built, not yet checked by the user | - | plans only (dry) |
 
 The Staff tab was not redone for Spain, Italy or England.
+
+## France Part 2, written 2026-12-12
+
+- Plan rerun on the fresh props cache. XML: removed 47 records (622 players), added 2424
+  changes (606 retirements), 44 delete-later entries. Timestamped backup
+  `backup/FMPT Legends - France - target2026 - before part2 2026-12-12 2347.xml`.
+- Players-for-script: 249 rows in 38 tabs; new tabs Africa do Sul, Jordania, Tunisia and
+  Moldavia (copies of Quenia, moved to the end).
+- Youth: fresh exports of 26 sheets (old copies in `work/squad_sheets_20261212_preFR/`),
+  244 rows. New `scripts/part2_compact_youth.py <Country>` turns each all-text updateCells
+  into one pasteData request (bottom-up, so long files can go in order in chunks); sheets
+  with an order formula keep their updateCells and the PASTE_FORMULA copy. Marked written:
+  `work/part2/France/written_20261212-2357.json`.
+- Fixes on the way: `NO_NATION` for six youth clubs the index gives no country (Right To
+  Dream, Bethlehem Steel, Evian Thonon Gaillard, KMSK Deinze, Altinordu, Dinamo-Auto
+  Tiraspol); `PT_COUNTRY`/`PT_NATION` for Jordan, Moldova, Gabon, Mayotte, Malta,
+  Indonesia; English youth tab names for DR Congo, Indonesia, Gabon, Moldova.
+- By hand, to check: Michel Mboula's youth club was matched to FC Tiraspol for his real
+  club FC Dinamo-Auto Tiraspol (the near-name club match ignores the nation - not fixed)
+  - corrected in the plan before writing. Age-gen players (no birth block decoded) have a
+  blank date of birth in players-for-script: Igor Paixao and Alexsandro Ribeiro (Brasil
+  rows 80, 83), Dro (Espanha row 631); their nations were filled by hand. Ben Old's youth
+  club (Wellington Phoenix) is listed under Nova Zelandia in Avulsos - Asia e Oceania;
+  Musa Al-Tamari's reads "Al-Shabab (IRQ)", country Jordania.
 
 ## England Part 2, written 2026-12-12
 
@@ -185,7 +210,7 @@ made before the fix: rerun `plan` before showing each.
 3. **The parked plans**: show them, then `xml/youth/pfs --plan
    work/part2/<Country>/parked_plan.json` per file once the user agrees.
 4. **The user checks Spain, Italy and England in the FM27 editor.**
-5. **Part 2 for the 29** (Italy and England done 2026-12-12) (`fm27_part2.py clubs/plan`;
+5. **Part 2 for the 29** (Italy, England and France done 2026-12-12) (`fm27_part2.py clubs/plan`;
    show the user `plan.txt` before `xml/youth/pfs`).
 6. After every country: the delete-later run (`legends/part2_delete_later.json`)
    and the creator on all the Part 2 players-for-script rows.

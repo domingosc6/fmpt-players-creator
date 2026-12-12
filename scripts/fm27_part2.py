@@ -122,7 +122,11 @@ NO_NATION = {"Grupo Desportivo de Ribeirão": "Portugal", "B-SAD": "Portugal", "
              # England Part 2 (2026-12-12): youth clubs the index gives no country
              "US Collegiate System": "United States", "Evergrande Football School": "China PR",
              "Blue Rangers FC": "Zimbabwe", "Mervue United": "Republic of Ireland",
-             "Keumho High School": "Korea Republic", "Olimpik Donetsk": "Ukraine"}
+             "Keumho High School": "Korea Republic", "Olimpik Donetsk": "Ukraine",
+             # France Part 2 (2026-12-12): defunct or index-less youth clubs
+             "Right To Dream Academy": "Ghana", "Bethlehem Steel FC": "United States",
+             "Evian Thonon Gaillard Football Club": "France", "KMSK Deinze": "Belgium",
+             "Altınordu": "Turkey", "FC Dinamo-Auto Tiraspol": "Moldova"}
 _AF = ("Cape Verde", "Côte d'Ivoire", "Mozambique", "Cameroon", "The Gambia", "Nigeria", "Guinea-Bissau", "Equatorial Guinea",
        "Angola", "São Tomé & Príncipe", "Cape Verde Islands", "Senegal", "Ghana", "Mali", "Guinea", "Morocco",
        "Algeria", "Tunisia", "Egypt", "South Africa", "DR Congo", "Congo", "Gabon", "Burkina Faso", "Togo",
@@ -162,7 +166,7 @@ PT_COUNTRY = {"Guinea": "Guiné", "Estonia": "Estónia", "Luxembourg": "Luxembur
               "The Republic of Ireland": "Irlanda", "New Zealand": "Nova Zelândia",
               "South Korea": "Coreia do Sul", "Zimbabwe": "Zimbabué",
               "Kazakhstan": "Cazaquistão", "Kenya": "Quénia", "Northern Ireland": "Irlanda do Norte",
-              "Honduras": "Honduras"}
+              "Honduras": "Honduras", "Jordan": "Jordânia", "Moldova": "Moldávia", "Gabon": "Gabão"}
 CODE_EN = {"CRO": "Croatia", "GRE": "Greece", "SVK": "Slovakia", "BUL": "Bulgaria", "MEX": "Mexico", "UZB": "Uzbekistan",
            "GER": "Germany", "ZAM": "Zambia", "CZE": "Czechia", "NED": "Netherlands", "CMR": "Cameroon",
            "GAM": "The Gambia", "NGA": "Nigeria", "GNB": "Guinea-Bissau", "EQG": "Equatorial Guinea", "ANG": "Angola",
@@ -184,7 +188,9 @@ PT_NATION = {"EST": "Estónia", "GUI": "Guiné", "KEN": "Quénia", "CUB": "Cuba"
              "BEN": "Benim", "BRB": "Barbados", "SUR": "Suriname", "SLE": "Serra Leoa", "JAM": "Jamaica",
              "MRI": "Maurícia", "IRQ": "Iraque", "ARM": "Arménia", "GIB": "Gibraltar", "BAN": "Bangladesh",
              "TCA": "Ilhas Turcas e Caicos", "LCA": "Santa Lúcia", "FIJ": "Fiji", "NAM": "Namíbia",
-             "CHN": "China"}
+             "CHN": "China",
+             # France Part 2 (2026-12-12)
+             "MAY": "Maiote", "MLT": "Malta", "GAB": "Gabão", "IDN": "Indonésia"}
 # youth tabs this project created, as the squad-sheet export may predate them
 NEW_TABS = {"Noruega": "Noruega - Camadas Jovens", "Polónia": "Polónia - Camadas Jovens",
             "Croácia": "Croácia - Camadas Jovens", "Grécia": "Grécia - Camadas Jovens",
@@ -904,7 +910,8 @@ BY_NAME = {"Brasil", "Argentina"}
 EN_EXTRA = {"Irlanda do Norte": "Northern Ireland", "Maurícia": "Mauritius", "Iraque": "Iraq", "Arménia": "Armenia",
             "Ilhas Turcas e Caicos": "Turks and Caicos Islands", "Santa Lúcia": "Saint Lucia", "Namíbia": "Namibia",
             "Argélia": "Algeria", "Curaçau": "Curaçao", "Canadá": "Canada", "Estados Unidos": "United States",
-            "Jordânia": "Jordan", "Comores": "Comoros", "Benim": "Benin", "Serra Leoa": "Sierra Leone"}
+            "Jordânia": "Jordan", "Comores": "Comoros", "Benim": "Benin", "Serra Leoa": "Sierra Leone",
+            "RD Congo": "DR Congo", "Indonésia": "Indonesia", "Gabão": "Gabon", "Moldávia": "Moldova"}
 
 
 def en_nat(nat):

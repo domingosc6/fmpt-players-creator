@@ -613,6 +613,7 @@ py -X utf8 scripts/fm27_part2.py plan <Country>
 notepad work/part2/<Country>/plan.txt
 py -X utf8 scripts/fm27_part2.py xml <Country>
 py -X utf8 scripts/fm27_part2.py youth <Country>
+py -X utf8 scripts/part2_compact_youth.py <Country>   # one pasteData per block, for sending
 py -X utf8 scripts/fm27_part2.py pfs <Country>
 py -X utf8 scripts/fm27_part2.py written <Country>
 py -X utf8 scripts/fm27_part2.py parked [<Country>]      # the parked players, dry
