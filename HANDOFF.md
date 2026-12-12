@@ -31,20 +31,18 @@ uniform +1 year, `convert_edition.py --offset 1 --from-season 2025`) into
 
 The Staff tab was not redone for Spain, Italy or England.
 
-## Stopped here (2026-12-12, night)
+## Queue finished (2026-12-13)
 
-The queue was stopped by the user between steps; no file is half-written. To
-finish, one writer at a time:
+The creator ran for Douglas Costa and five Other Nations players (Bushi, Rinaldi,
+Lindpere, Vielma, Muzhikov); Roberto Rojas has no date of birth in the file, so
+the purple step cannot pick him - a hand fix. Index rebuilt, every test passes.
 
-1. `fm27_purple.py Ukraine --only 81796406630848870` (Douglas Costa), then
-   `fm27_finish.py Ukraine`.
-2. `fm27_purple.py "Other Nations" --only 1940556419097837,257722459004050742,2210095681755666,22763507062726474,322206531065525538,253557440237588774`
-   (Bushi, Rinaldi, Lindpere, Vielma, Rojas, Muzhikov), then
-   `fm27_finish.py "Other Nations"`.
-3. `legends_index.py "../FM 27 converted files"`.
-4. `fm27_part2.py parked` (dry): show the user `work/part2/<Country>/parked_plan.txt`
-   before any write.
-5. The whole test suite (`py -X utf8 -m pytest -W ignore`), then commit and push.
+**Parked dry run** (`work/part2/<Country>/parked_plan.txt`, 353 players, nothing
+written yet): 115 already retired by our file, 117 internationals to their youth
+club (107 of them also lose the retirement our file gave them), 39 no longer
+players in FM27, 29 more to their youth club, 9 placed where a sheet lists them,
+20 to retire, 23 skipped for more than 5 changes. 155 players-for-script rows,
+195 XML changes, 37 deletions in other files. Waiting for the user's review.
 
 ## Done 2026-12-12
 
@@ -112,7 +110,7 @@ finish, one writer at a time:
 
 ## Next steps, in order
 
-1. **Finish the stopped queue** (top of this file).
+1. **The user reviews the parked plans** (top of this file).
 2. **The user checks the probe of the 29 countries** and the doubt list in
    `creator/out/fm27_probe/probe_other_countries.md`; ask about each doubt before
    changing anything. Then the Comparativo rows for those countries.
