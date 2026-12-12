@@ -105,3 +105,42 @@ def test_a_club_from_another_country_of_an_avulsos_sheet_never_counts():
     clubs = Clubs()
     assert P.names_another_club("Colo-Colo", clubs.resolve("Colo-Colo", "Uruguay"), RENTISTAS,
                                 clubs, lambda a, b: False, Names())
+
+
+def test_a_defunct_club_named_exactly_beats_a_near_spelling():
+    # FK Kauno Zalgiris' youth player went to FBK Kaunas' block: FBK Kaunas has no
+    # nation in the index (defunct), which read as a stub, and every word of it is
+    # in Kauno Zalgiris' index names (2026-12-13)
+    KAUNO, FBK = 13, 14
+    names = {KAUNO: ["FK Kauno Zalgiris", "Kauno Zalgiris", "Zalgiris Kaunas"], FBK: ["FBK Kaunas", "FBK", "Geltonai Zali"]}
+
+    class Names:
+        def fetch(self, keys):
+            pass
+
+        def entry(self, kind, cid):
+            return {"n": names[cid][0], "t": names[cid][1:], "na": "" if cid == FBK else "X"}
+
+    class Clubs:
+        def resolve(self, t, na):
+            return FBK if t == "FBK Kaunas" else None
+
+        def pool(self, c):
+            import fm27_membership as M
+            return {w for n in names[c] for w in M.club_words(n)}
+
+    clubs = Clubs()
+    assert P.names_another_club("FBK Kaunas", FBK, KAUNO, clubs, lambda a, b: False, Names())
+
+
+def test_an_avulsos_row_under_another_countrys_tab_never_counts():
+    # FK Olimpik Sarajevo's youth player went to Honduras' C.D. Olimpia (2026-12-13)
+    p = P.Planner.__new__(P.Planner)
+    p.struct, p.nation_sheet = {}, {}
+    p.sheet = [{"club": "C.D. Olimpia", "sheet": "Avulsos - Europa", "tab": "Honduras"}]
+    p.team_nation = lambda c: "Bosnia and Herzegovina"
+    p.sheets = type("S", (), {"youth_tab": staticmethod(lambda tab: False)})()
+    seen = []
+    p.spelling = lambda texts, c: seen.extend(texts) or ""
+    p.placement(1)
+    assert seen == []

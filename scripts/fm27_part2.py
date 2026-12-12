@@ -126,7 +126,11 @@ NO_NATION = {"Grupo Desportivo de Ribeirão": "Portugal", "B-SAD": "Portugal", "
              # France Part 2 (2026-12-12): defunct or index-less youth clubs
              "Right To Dream Academy": "Ghana", "Bethlehem Steel FC": "United States",
              "Evian Thonon Gaillard Football Club": "France", "KMSK Deinze": "Belgium",
-             "Altınordu": "Turkey", "FC Dinamo-Auto Tiraspol": "Moldova"}
+             "Altınordu": "Turkey", "FC Dinamo-Auto Tiraspol": "Moldova",
+             # Germany Part 2 (2026-12-13)
+             "RB Akademie Salzburg": "Austria", "Unknown Cameroonian Academy": "Cameroon",
+             "Grêmio Osasco Audax EC": "Brazil", "Hyundai High School": "Korea Republic",
+             "Diamond F.C.": "Nigeria", "FK Olimpik Sarajevo": "Bosnia and Herzegovina"}
 _AF = ("Cape Verde", "Côte d'Ivoire", "Mozambique", "Cameroon", "The Gambia", "Nigeria", "Guinea-Bissau", "Equatorial Guinea",
        "Angola", "São Tomé & Príncipe", "Cape Verde Islands", "Senegal", "Ghana", "Mali", "Guinea", "Morocco",
        "Algeria", "Tunisia", "Egypt", "South Africa", "DR Congo", "Congo", "Gabon", "Burkina Faso", "Togo",
@@ -166,7 +170,8 @@ PT_COUNTRY = {"Guinea": "Guiné", "Estonia": "Estónia", "Luxembourg": "Luxembur
               "The Republic of Ireland": "Irlanda", "New Zealand": "Nova Zelândia",
               "South Korea": "Coreia do Sul", "Zimbabwe": "Zimbabué",
               "Kazakhstan": "Cazaquistão", "Kenya": "Quénia", "Northern Ireland": "Irlanda do Norte",
-              "Honduras": "Honduras", "Jordan": "Jordânia", "Moldova": "Moldávia", "Gabon": "Gabão"}
+              "Honduras": "Honduras", "Jordan": "Jordânia", "Moldova": "Moldávia", "Gabon": "Gabão",
+              "Lithuania": "Lituânia", "Finland": "Finlândia", "Sierra Leone": "Serra Leoa"}
 CODE_EN = {"CRO": "Croatia", "GRE": "Greece", "SVK": "Slovakia", "BUL": "Bulgaria", "MEX": "Mexico", "UZB": "Uzbekistan",
            "GER": "Germany", "ZAM": "Zambia", "CZE": "Czechia", "NED": "Netherlands", "CMR": "Cameroon",
            "GAM": "The Gambia", "NGA": "Nigeria", "GNB": "Guinea-Bissau", "EQG": "Equatorial Guinea", "ANG": "Angola",
@@ -299,14 +304,20 @@ def names_another_club(t, rid, cid, clubs, fam, namer):
     if rid is None or rid == cid or fam(rid, cid):
         return False
     namer.fetch([("team", rid)])
-    if not (namer.entry("team", rid) or {}).get("na"):
-        return False            # a stub with no nation ("Deportivo Alaves", 2000019755) is no rival club
-    if M.fold(t) in club_names(namer, rid):
-        return True
     pool = clubs.pool(cid)
     exo = lambda w: M.EXONYMS.get(w, w).replace("aa", "a")
-    return any(not any(p == w or (len(w) <= 4 and p.startswith(w)) or exo(p) == exo(w) for p in pool)
+    near = any(not any(p == w or (len(w) <= 4 and p.startswith(w)) or exo(p) == exo(w) for p in pool)
                for w in M.club_words(t) if w not in M.CLUB_TYPE_WORDS)   # "Deportivo" Alaves
+    e = namer.entry("team", rid) or {}
+    if not e.get("na") and len(club_names(namer, rid)) <= 1:
+        # a stub - no nation, no name but its own ("Deportivo Alaves", 2000019755) -
+        # is no rival club unless the text only nears cid. A defunct club with a
+        # short name and nicknames is a real club (FBK Kaunas is not Kauno
+        # Zalgiris, whose index names include "Zalgiris Kaunas" - 2026-12-13)
+        return near and M.fold(t) in club_names(namer, rid)
+    if M.fold(t) in club_names(namer, rid):
+        return True
+    return near
 
 
 class Planner:
@@ -577,13 +588,20 @@ class Planner:
             return self.struct[c]
         na = self.team_nation(c)
         sh = self.nation_sheet.get(na)
+        # an Avulsos sheet keeps each country in a tab of its own: a row under
+        # another country's tab is another country's club, whatever its spelling
+        # (FK Olimpik Sarajevo is not Honduras' C.D. Olimpia, Sichenje's AFC
+        # Leopards is not Congo's AC Leopards - 2026-12-13)
+        mine, countries = PT_COUNTRY.get(na), set(PT_COUNTRY.values())
+        other = lambda x: bool(mine) and x["tab"] in countries and x["tab"] != mine
         if not sh and na in CONTINENT:
             where = "Avulsos - " + CONTINENT[na]
-            pool = [x for x in self.sheet if x["sheet"] == where]
+            pool = [x for x in self.sheet if x["sheet"] == where and not other(x)]
             spelled = self.spelling([(x["club"], na) for x in pool if x["club"]], c)
             self.struct[c] = (where, "Camadas jovens", spelled)
             return self.struct[c]
-        pool = [x for x in self.sheet if (sh and x["sheet"] == sh) or (not sh and x["sheet"].startswith("Avulsos"))]
+        pool = [x for x in self.sheet if (sh and x["sheet"] == sh)
+                or (not sh and x["sheet"].startswith("Avulsos") and not other(x))]
         texts = {}
         for x in pool:
             if x["club"] and x["club"] not in texts:

@@ -28,9 +28,31 @@ uniform +1 year, `convert_edition.py --offset 1 --from-season 2025`) into
 | Italy | done | written 2026-12-10 (803 rows, 2768-3570) | done 2026-12-12 (XML, 368 players-for-script rows, 348 youth rows in 28 squad sheets) |
 | England | done | written 2026-12-10 (48 rows reclaimed, 1037 added, 3571-4607) | done 2026-12-12 (XML, 658 players-for-script rows, 617 youth rows in 29 squad sheets) |
 | France | Part 1 run 2026-12-11 | - | done 2026-12-12 (XML, 249 players-for-script rows, 244 youth rows in 26 squad sheets) |
-| the other 28 (Germany, Argentina, Brazil, Netherlands, ...) | Part 1 run 2026-12-11; probe built, not yet checked by the user | - | plans only (dry) |
+| Germany | Part 1 run 2026-12-11 | - | done 2026-12-13 (XML, 416 players-for-script rows, 405 youth rows in 29 squad sheets) |
+| the other 27 (Argentina, Brazil, Netherlands, ...) | Part 1 run 2026-12-11; probe built, not yet checked by the user | - | plans only (dry) |
 
 The Staff tab was not redone for Spain, Italy or England.
+
+## Germany Part 2, written 2026-12-13
+
+- Plan rerun three times after the fixes below (old plan in `work/part2/Germany/before_20261213/`).
+  XML: removed 61 records (346 players), added 1284 changes (321 retirements), 73 delete-later
+  entries; backup `backup/FMPT Legends - Germany - target2026 - before part2 2026-12-13.xml`.
+  Two of the 348 planned players had already been written by the parked run.
+- Players-for-script: 416 rows in 39 tabs; new tabs Finlandia, Lituania and Serra Leoa (copies
+  of Quenia).
+- Youth: fresh exports of 29 sheets (old copies in `work/squad_sheets_20261213_preDE/`), 405
+  rows. Marked written: `work/part2/Germany/written_20261213-0035.json`.
+- Fixes on the way: an Avulsos row under ANOTHER country's tab never counts as the youth club
+  (`placement()`: Rondic's FK Olimpik Sarajevo had matched C.D. Olimpia, Honduras); a club with
+  no nation is a stub only when the index gives it one name or none (`names_another_club`:
+  Moffi's FK Kauno Zalgiris had read as FBK Kaunas). With them several earlier placements came
+  out right: Stuttgarter Kickers (not VfB), St. Pauli (not Hamburg), Tokyo Verdy (not FC Tokyo),
+  IMT Novi Beograd (not OFK). `NO_NATION` for six more youth clubs, `PT_COUNTRY` for Lithuania,
+  Finland, Sierra Leone. Two tests added.
+- To know: Michael Olise goes to the Inglaterra players-for-script tab at Crystal Palace,
+  185/190 (the England sheet lists him there). Emil Hojlund's youth row reads "Football Club
+  Kobenhavn", the spelling France had already written into Dinamarca.
 
 ## France Part 2, written 2026-12-12
 
@@ -210,7 +232,7 @@ made before the fix: rerun `plan` before showing each.
 3. **The parked plans**: show them, then `xml/youth/pfs --plan
    work/part2/<Country>/parked_plan.json` per file once the user agrees.
 4. **The user checks Spain, Italy and England in the FM27 editor.**
-5. **Part 2 for the 29** (Italy, England and France done 2026-12-12) (`fm27_part2.py clubs/plan`;
+5. **Part 2 for the 29** (Italy, England and France done 2026-12-12, Germany 2026-12-13) (`fm27_part2.py clubs/plan`;
    show the user `plan.txt` before `xml/youth/pfs`).
 6. After every country: the delete-later run (`legends/part2_delete_later.json`)
    and the creator on all the Part 2 players-for-script rows.
