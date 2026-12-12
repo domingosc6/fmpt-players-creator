@@ -25,11 +25,31 @@ uniform +1 year, `convert_edition.py --offset 1 --from-season 2025`) into
 |---|---|---|---|
 | Portugal | done, validated in the editor | written (Players and Staff) | done, all 46 clubs |
 | Spain | done | written; statuses refreshed and 89 rows added 2026-12-10 | done (2026-12-08) |
-| Italy | done | written 2026-12-10 (803 rows, 2768-3570) | not started |
+| Italy | done | written 2026-12-10 (803 rows, 2768-3570) | done 2026-12-12 (XML, 368 players-for-script rows, 348 youth rows in 28 squad sheets) |
 | England | done | written 2026-12-10 (48 rows reclaimed, 1037 added, 3571-4607) | not started |
 | the other 29 (Germany, Argentina, Brazil, France, Netherlands, ...) | Part 1 run 2026-12-11; probe built, not yet checked by the user | - | plans only (dry) |
 
 The Staff tab was not redone for Spain, Italy or England.
+
+## Italy Part 2, written 2026-12-12
+
+- XML written into the Italy file (backup `backup/... - before part2 clubs 2026-12-12.xml`).
+- Players-for-script: 368 rows in 38 tabs, new tab Irlanda (copied from Montenegro, DOB
+  column formatted d/m/yyyy). Three players the parked run had already written (Unai Gómez,
+  Vakoun Issouf Bayo, Nikola Krstović) were taken out of the plan first.
+- Youth tabs: the 28 squad sheets were exported fresh to `work/squad_sheets/` first (old
+  copies in `work/squad_sheets_20261209/`), `youth` rerun on them, 348 rows in 28 sheets,
+  read back on Itália - Primavera (formula column E filled) and Portugal. Marked written:
+  `work/part2/Italy/written_20261212-2038.json`.
+- Map fixes on the way (`fm27_part2.py`): `NO_NATION` (SPAL, Ponte San Pietro Isola,
+  Ilkeston, Llaneros de Guanare, Fussballclub Wels, Paracuellos), `EN_NAT` (ten more
+  nations), `PT_COUNTRY` Republic of Ireland = Irlanda. A plan built before a map fix keeps
+  the old value: rerun `plan`.
+- How to send: each `updateCells` of a youth request file becomes a `pasteData` (tab
+  separated, PASTE_VALUES) - a fraction of the size; a big file goes in chunks in its own
+  order (bottom-up), the formula copy last. Exports: one Chrome navigate per spreadsheet to
+  `.../export?format=xlsx` (a batch of navigations stops after the first download; fetch
+  is blocked by CORS).
 
 ## Queue finished (2026-12-13)
 
@@ -133,7 +153,7 @@ made before the fix: rerun `plan` before showing each.
 3. **The parked plans**: show them, then `xml/youth/pfs --plan
    work/part2/<Country>/parked_plan.json` per file once the user agrees.
 4. **The user checks Spain, Italy and England in the FM27 editor.**
-5. **Part 2 for Italy, then England, then the 29** (`fm27_part2.py clubs/plan`;
+5. **Part 2 for England, then the 29** (Italy done 2026-12-12) (`fm27_part2.py clubs/plan`;
    show the user `plan.txt` before `xml/youth/pfs`).
 6. After every country: the delete-later run (`legends/part2_delete_later.json`)
    and the creator on all the Part 2 players-for-script rows.

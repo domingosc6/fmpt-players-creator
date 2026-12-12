@@ -114,7 +114,11 @@ NO_NATION = {"Grupo Desportivo de Ribeirão": "Portugal", "B-SAD": "Portugal", "
              "U.D. Vecindario": "Spain", "Racing C. Zaragoza": "Spain", "Lleida": "Spain",
              "Dalkurd FF": "Sweden", "Saburtalo": "Georgia", "Gee-Lec International Academy": "Nigeria",
              # parked players (2026-12-13)
-             "FC Viitorul Constanţa": "Romania", "CS Gaz Metan Mediaş": "Romania", "Staines Town": "England"}
+             "FC Viitorul Constanţa": "Romania", "CS Gaz Metan Mediaş": "Romania", "Staines Town": "England",
+             # Italy Part 2 (2026-12-12)
+             "SPAL": "Italy", "Ponte San Pietro Isola": "Italy", "Ilkeston (EXT)": "England",
+             "Llaneros de Guanare E.F.": "Venezuela", "Fussballclub Wels": "Austria",
+             "Paracuellos C.F.": "Spain"}
 _AF = ("Cape Verde", "Côte d'Ivoire", "Mozambique", "Cameroon", "The Gambia", "Nigeria", "Guinea-Bissau", "Equatorial Guinea",
        "Angola", "São Tomé & Príncipe", "Cape Verde Islands", "Senegal", "Ghana", "Mali", "Guinea", "Morocco",
        "Algeria", "Tunisia", "Egypt", "South Africa", "DR Congo", "Congo", "Gabon", "Burkina Faso", "Togo",
@@ -148,7 +152,8 @@ PT_COUNTRY = {"Guinea": "Guiné", "Estonia": "Estónia", "Luxembourg": "Luxembur
               "Argentina": "Argentina", "Poland": "Polónia", "Norway": "Noruega", "Japan": "Japão",
               "Korea Republic": "Coreia do Sul", "The Republic of Korea": "Coreia do Sul", "Ukraine": "Ucrânia",
               "Russia": "Rússia", "Hungary": "Hungria", "Lebanon": "Líbano", "Belarus": "Bielorrússia",
-              "China PR": "China", "Israel": "Israel", "Wales": "País de Gales", "Republic of Ireland": "Irlanda"}
+              "China PR": "China", "Israel": "Israel", "Wales": "País de Gales", "Republic of Ireland": "Irlanda",
+              "The Republic of Ireland": "Irlanda"}
 CODE_EN = {"CRO": "Croatia", "GRE": "Greece", "SVK": "Slovakia", "BUL": "Bulgaria", "MEX": "Mexico", "UZB": "Uzbekistan",
            "GER": "Germany", "ZAM": "Zambia", "CZE": "Czechia", "NED": "Netherlands", "CMR": "Cameroon",
            "GAM": "The Gambia", "NGA": "Nigeria", "GNB": "Guinea-Bissau", "EQG": "Equatorial Guinea", "ANG": "Angola",
@@ -879,7 +884,10 @@ EN_NAT = {"Portugal": "Portugal", "Espanha": "Spain", "Inglaterra": "England", "
           "País de Gales": "Wales", "Alemanha": "Germany", "Países Baixos": "Netherlands", "Itália": "Italy",
           "Camarões": "Cameroon", "Costa do Marfim": "Ivory Coast", "Senegal": "Senegal", "Guiné-Bissau": "Guinea-Bissau",
           "Cabo Verde": "Cape Verde", "Angola": "Angola", "Estados Unidos": "USA", "Jamaica": "Jamaica",
-          "Roménia": "Romania", "Sérvia": "Serbia", "Nigéria": "Nigeria"}
+          "Roménia": "Romania", "Sérvia": "Serbia", "Nigéria": "Nigeria",
+          "Finlândia": "Finland", "Ilhas Faroé": "Faroe Islands", "Irlanda do Norte": "Northern Ireland",
+          "Suécia": "Sweden", "Noruega": "Norway", "Dinamarca": "Denmark", "Islândia": "Iceland",
+          "Polónia": "Poland", "Suíça": "Switzerland", "Croácia": "Croatia", "Grécia": "Greece"}
 
 
 def new_tab(sid, title, header, rows):
