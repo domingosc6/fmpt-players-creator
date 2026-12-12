@@ -249,3 +249,26 @@ def test_player_attributes_beat_a_stray_n_change():
     ch.set_int(4, "Npaf", 2)
     staff = {"1", "2", "4"}
     assert F.players_typed_as_staff(ch.recs, staff) == {"1"}
+
+
+# ---------------------------------------------------------------- date of birth
+
+def _ff_record(name, doy, year, nation, lead=b"\x01\x02\x03"):
+    import struct
+    return (lead + b"\xff\xff\xff\xff\x00" + struct.pack("<I", len(name)) + name
+            + struct.pack("<HH", doy, year) + b"\x00" * 14 + struct.pack("<I", nation) + b"\x00" * 8)
+
+
+@pytest.mark.parametrize("name", [b"", b"Jordan Lewis Jones"])
+def test_dob_pos_ff(name):
+    # FM27 records whose full-name string follows ff ff ff ff 00, often empty
+    # (Glen Kamara, Jordan Jones; 2026-12-12): the date right after it
+    rec = _ff_record(name, 301, 1995, 768)
+    at = F.dob_pos_ff(rec)
+    assert at == 3 + 9 + len(name)
+    assert F.dob_pos_any(rec)[0] == at
+
+
+def test_dob_pos_ff_needs_a_nation():
+    # no plausible nation id 18 bytes on: not a birth block
+    assert F.dob_pos_ff(_ff_record(b"", 301, 1995, 0)) == -1

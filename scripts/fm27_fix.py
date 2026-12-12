@@ -242,16 +242,46 @@ def dob_pos_sig(rec):
     return hits[0] if len(hits) == 1 else -1
 
 
+def dob_pos_ff(rec):
+    """FM27 people whose full-name string follows ff ff ff ff 00 instead of the
+    name ids (often an EMPTY string): the date right after the string, taken when
+    a plausible nation id sits at +18 and exactly one place fits. Found on the
+    nine parked players no other reader could date (Glen Kamara, Mammana, Sutormin;
+    2026-12-12): all eight Wikipedia dates exact, every nation right. On 13,735
+    players dob_pos reads it agreed 12,604 times, disagreed 19, found nothing
+    1,112; it dates 944 of the 1,175 dob_pos misses."""
+    hits, k = set(), rec.find(b"\xff\xff\xff\xff\x00")
+    while k >= 0:
+        if k + 9 <= len(rec):
+            n = struct.unpack_from("<I", rec, k + 5)[0]
+            at = k + 9 + n
+            if n <= 120 and at + 22 <= len(rec):
+                name = rec[k + 9:at]
+                try:
+                    ok = (not n or min(name) >= 32) and name.decode("utf-8") is not None
+                except UnicodeDecodeError:
+                    ok = False
+                if ok:
+                    doy, y = struct.unpack_from("<HH", rec, at)
+                    if 1850 <= y <= 2013 and y != 1900 and 1 <= doy <= 366 \
+                            and 0 < struct.unpack_from("<I", rec, at + 18)[0] < 200000:
+                        hits.add(at)
+        k = rec.find(b"\xff\xff\xff\xff\x00", k + 1)
+    return hits.pop() if len(hits) == 1 else -1
+
+
 def dob_pos_any(rec):
     """dob_pos, else FM17's string-and-date scan: FM27 writes some people with
     name ids whose bytes defeat dob_pos's zero test (Abraham Marcus, Samuel Lino,
     Schjelderup), though the date still follows the full-name string; else
-    dob_pos_sig. Returns (offset, found by a fallback)."""
+    dob_pos_sig; else dob_pos_ff. Returns (offset, found by a fallback)."""
     i = dob_pos(rec)
     if i >= 0:
         return i, False
     i = dob_pos17(rec)
-    return (i if i >= 0 else dob_pos_sig(rec)), True
+    if i < 0:
+        i = dob_pos_sig(rec)
+    return (i if i >= 0 else dob_pos_ff(rec)), True
 
 
 _NAME_TABLES = {}

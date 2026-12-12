@@ -42,7 +42,7 @@ written yet): 115 already retired by our file, 117 internationals to their youth
 club (107 of them also lose the retirement our file gave them), 39 no longer
 players in FM27, 29 more to their youth club, 9 placed where a sheet lists them,
 20 to retire, 23 skipped for more than 5 changes. 155 players-for-script rows,
-195 XML changes, 37 deletions in other files. Reviewed by the user 2026-12-13: Part 2 as is, the already-retired stay retired, club 2000005223 is "Unknown Club (Portugal)" (not FC Infesta, which nobody is parked at). XML WRITTEN 2026-12-13 in all 15 files (backups in `backup/`, "before part2 2026-12-12"; 37 delete-later entries added). SHEETS WRITTEN 2026-12-12 from the merged plan `work/part2/Parked/parked_plan.json` (marked written: `Parked/parked_written_20261212-1751.json`): youth rows in 22 squad sheets (137 rows) and 127 players-for-script rows in 31 tabs (new tabs Guiné, Israel, Montenegro, Estónia, copied from Letónia). 19 players the Spain/France/Uruguay Part 2 runs had already written were left out of players-for-script, and their youth rows, inserted a second time, were deleted again (Spain 15, France 1, Avulsos - América do Sul 1; for Aitor Paredes, Sannadi and Mestanza the row inside the club block was kept). `written_plans()` now also reads `parked_written_*`. HELD, not in the sheets (XML written; nation and birth date unreadable, need a hand): Glen Kamara, Jordan Jones, Milan Gajić, Nemanja Milunović, Emanuel Mammana, Eirik Hestad, Nabil Bahoui, Alexey Sutormin, Mbaye Diagne. Seen on the way, not ours: the Avulsos - América do Sul youth tab has the Nacional Montevideo block (Faotto to Fonseca) twice.
+195 XML changes, 37 deletions in other files. Reviewed by the user 2026-12-13: Part 2 as is, the already-retired stay retired, club 2000005223 is "Unknown Club (Portugal)" (not FC Infesta, which nobody is parked at). XML WRITTEN 2026-12-13 in all 15 files (backups in `backup/`, "before part2 2026-12-12"; 37 delete-later entries added). SHEETS WRITTEN 2026-12-12 from the merged plan `work/part2/Parked/parked_plan.json` (marked written: `Parked/parked_written_20261212-1751.json`): youth rows in 22 squad sheets (137 rows) and 127 players-for-script rows in 31 tabs (new tabs Guiné, Israel, Montenegro, Estónia, copied from Letónia). 19 players the Spain/France/Uruguay Part 2 runs had already written were left out of players-for-script, and their youth rows, inserted a second time, were deleted again (Spain 15, France 1, Avulsos - América do Sul 1; for Aitor Paredes, Sannadi and Mestanza the row inside the club block was kept). `written_plans()` now also reads `parked_written_*`. The nine HELD players (no readable date of birth) were written 2026-12-12 too, after a fourth date reader `fm27_fix.dob_pos_ff` (date after ff ff ff ff 00 + the full-name string, nation at +18) dated them - all eight Wikipedia dates exact; their parked check was rerun so seasons follow the age rule (Hestad 2013, Mammana 2014, Jones 2012, Gajic 2014, Milunovic 2007, Bahoui 2009; Diagne had no season at 15-18, so his first club, Brandizzo 2011 - a new block in Italia - Primavera). Marked written as `Parked/parked_written_20261212-1759.json`. Seen on the way, not ours: the Avulsos - América do Sul youth tab has the Nacional Montevideo block (Faotto to Fonseca) twice.
 
 ## Done 2026-12-12
 
@@ -108,7 +108,23 @@ players in FM27, 29 more to their youth club, 9 placed where a sheet lists them,
 - Code committed (93b9a1a); the pipeline scripts that lived in `work/` moved to
   `scripts/`; README rewritten as a runbook; CLAUDE.md §2 and §5j added.
 
+
+**Youth-tab blocks, a bug found 2026-12-12 while reading Italy's plan.** The club test took
+a sheet name that is ANOTHER club's own name, or only a near spelling of this one
+(OFK Beograd for Partizan, Barcelona for Espanyol, Ferroviaria-SP for Ferroviario CE,
+Bursaspor for Buca). `fm27_part2.names_another_club` now refuses those in the planner and
+the youth writer (tests in `tests/test_part2.py`). The five rows already written in a wrong block were moved by hand 2026-12-12 and
+read back: Zajc to Interblock and Gueye to Partizani Tirana (Avulsos Europa), Pablo to
+Ferroviario (CE) (Brasil), Taylan Antalyali to Bucaspor (Turquia), Amos Wanjala to Athletic
+Club Torrellano (Espanha - CJ). Portugal's
+Part 2 used the older work/ scripts and was not rechecked. The 29 other dry plans were
+made before the fix: rerun `plan` before showing each.
+
 ## Next steps, in order
+
+0. **Dry plans rerun 2026-12-12 for the 31 countries** (Italy, England and the 29; old plans in
+   `work/part2/<Country>/before_20261212/`, log `work/part2/run_plans_20261212.log`). Show the user
+   `plan.txt` per country before any `xml/youth/pfs`.
 
 1. **The user reviews the parked plans** (top of this file).
 2. **The user checks the probe of the 29 countries** and the doubt list in

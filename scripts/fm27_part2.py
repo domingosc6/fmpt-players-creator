@@ -248,6 +248,34 @@ def ours():
     return names
 
 
+def club_names(namer, cid):
+    """Every name FM gives club cid, folded."""
+    import fm27_membership as M
+    namer.fetch([("team", cid)])
+    e = namer.entry("team", cid) or {}
+    return {M.fold(n) for n in [e.get("n")] + list(e.get("t") or []) if n}
+
+
+def names_another_club(t, rid, cid, clubs, fam, namer):
+    """Text t matched club cid on the word test, but the name index reads it as rid.
+    It names rid instead when it is exactly one of rid's names (OFK Beograd is not
+    Partizan, Barcelona is not Espanyol) or when it matched cid only by a NEAR
+    spelling (Ferroviaria-SP is not Ferroviario of Ceara) - 2026-12-12. A hit with
+    every word exact stands: the index reads "AC Milan" as Atletico Milan."""
+    import fm27_membership as M
+    if rid is None or rid == cid or fam(rid, cid):
+        return False
+    namer.fetch([("team", rid)])
+    if not (namer.entry("team", rid) or {}).get("na"):
+        return False            # a stub with no nation ("Deportivo Alaves", 2000019755) is no rival club
+    if M.fold(t) in club_names(namer, rid):
+        return True
+    pool = clubs.pool(cid)
+    exo = lambda w: M.EXONYMS.get(w, w).replace("aa", "a")
+    return any(not any(p == w or (len(w) <= 4 and p.startswith(w)) or exo(p) == exo(w) for p in pool)
+               for w in M.club_words(t) if w not in M.CLUB_TYPE_WORDS)   # "Deportivo" Alaves
+
+
 class Planner:
     def __init__(self, country):
         import fm27_fix as F
@@ -485,6 +513,31 @@ class Planner:
                 out.append((t, x))
         return out
 
+    def spelling(self, texts, c):
+        """The squad sheet's spelling of club c, from (text, nation) pairs. The word
+        test alone took a text that is ANOTHER club's own name: Partizan's youth
+        player went to OFK Beograd's block, Espanyol's to Barcelona's, USV Hercules'
+        to FC Utrecht's (2026-12-12). So a text that is exactly one of c's names wins,
+        and one that is exactly a name of the club the index resolves it to - not c,
+        not its family - never counts. The index itself is too loose to decide alone:
+        it reads "AC Milan" as Atletico Milan and "Brescia" as Union Brescia."""
+        import fm27_membership as M
+
+        own, loose = club_names(self.namer, c), ""
+        for t, na in texts:
+            alts = [x.strip() for x in re.split(r"[\[\]]", t) if x.strip()] or [t]
+            if any(M.fold(x) in own for x in alts):
+                return t
+            if loose or not self.clubs.same(t, na, c, self.fam):
+                continue
+            if (M.fold(t), M.as_id(c)) in M.SHEET_CLUB_ALIASES:
+                loose = t
+                continue
+            if not any(names_another_club(x, self.clubs.resolve(x, na), c, self.clubs, self.fam, self.namer)
+                       for x in alts):
+                loose = t
+        return loose
+
     def placement(self, c):
         """(squad sheet, youth tab, the club as that sheet writes it)."""
         if c in self.struct:
@@ -494,7 +547,7 @@ class Planner:
         if not sh and na in CONTINENT:
             where = "Avulsos - " + CONTINENT[na]
             pool = [x for x in self.sheet if x["sheet"] == where]
-            spelled = next((x["club"] for x in pool if x["club"] and self.clubs.same(x["club"], na, c, self.fam)), "")
+            spelled = self.spelling([(x["club"], na) for x in pool if x["club"]], c)
             self.struct[c] = (where, "Camadas jovens", spelled)
             return self.struct[c]
         pool = [x for x in self.sheet if (sh and x["sheet"] == sh) or (not sh and x["sheet"].startswith("Avulsos"))]
@@ -502,7 +555,7 @@ class Planner:
         for x in pool:
             if x["club"] and x["club"] not in texts:
                 texts[x["club"]] = x
-        spelled = next((t for t, x in texts.items() if self.clubs.same(t, self.F.SHEET_NATION.get(x["sheet"]), c, self.fam)), "")
+        spelled = self.spelling([(t, self.F.SHEET_NATION.get(x["sheet"])) for t, x in texts.items()], c)
         where = texts[spelled]["sheet"] if spelled else (sh or "Avulsos (%s)" % na)
         cj = sorted({x["tab"] for x in self.sheet if x["sheet"] == where and self.sheets.youth_tab(x["tab"])})
         self.struct[c] = (where, cj[0] if cj else "no youth tab", spelled)
@@ -952,10 +1005,15 @@ def cmd_youth(a):
                         exact.insert(0, t)          # the club itself before a relative (Vitoria SC, not FC)
                     elif rid and fam(rid, team):
                         exact.append(t)
-                    elif clubs.same(t, nation, team, fam):
-                        loose.append(t)             # "Real Mallorca", "Deportivo Alaves"
+                    elif clubs.same(t, nation, team, fam) and not names_another_club(t, rid, team, clubs, fam, namer):
+                        loose.append(t)             # "Real Mallorca", "Deportivo Alaves" - never another
+                                                    # club's own name (OFK Beograd for Partizan, 2026-12-12)
                 mine = exact or loose
                 spelled = mine[0] if mine else SPELL.get((sheet, row[3]), row[3])
+                if not mine and names_another_club(spelled, resolve(spelled, nation), team, clubs, fam, namer):
+                    # a plan made before 2026-12-12 may carry another club's name here
+                    namer.fetch([("team", team)])
+                    spelled = (namer.entry("team", team) or {}).get("n") or spelled
                 # the club's block: its longest run of consecutive rows
                 runs, cur = [], []
                 for r in sorted(data):
