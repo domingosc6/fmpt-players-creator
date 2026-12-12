@@ -12,6 +12,7 @@ retired, or sent to his youth club as a youth player.
     py scripts/fm27_part2.py youth  Spain            # squad-sheet batchUpdate requests
     py scripts/fm27_part2.py pfs    Spain            # players-for-script rows per tab
     py scripts/fm27_part2.py written Spain           # mark the plan as written
+    py scripts/fm27_part2.py parked [Spain]          # players our files parked at Arcozelo / Infesta
 
 `plan` writes work/part2/<Country>/dry.json (every player and his case),
 plan.json (what the write steps do) and plan.txt (the same, to read). It needs
@@ -23,6 +24,14 @@ FM27_FILES_DIR, else "FM 27 converted files" next to the repository.
 (spreadsheet ids from work/squad_sheet_ids.json). Send each with the Sheets
 connector's batchUpdate. Tabs with an order formula (Portugal, Spain, Italy) get
 the formula copied down the whole column at the end of the same batch.
+
+`parked` finds the current players our files once parked at a dummy club -
+Sporting Clube de Arcozelo (8877820) and the club FM's name index calls "Unknown
+Club (Portugal)" (2000005223, Infesta) - because their club became a legend club
+and its current squad was not handled then (user, 2026-12-12). Each goes through
+the same check as a squad player, judged at the club FM27 has him at, and gets a
+plan per file: work/part2/<Country>/parked_{dry,plan}.json and parked_plan.txt,
+which `xml`, `youth` and `pfs` take with --plan.
 
 `written` copies plan.json to written_<date>.json. A later plan of ANY country
 reads the youth-tab rows of every written plan as our own output, not as a
@@ -1035,13 +1044,67 @@ def cmd_written(a):
     print("->", dst)
 
 
+# ----------------------------------------------------------------- parked ---
+PARKING = {8877820: "Sporting Clube de Arcozelo", 2000005223: "Infesta (Unknown Club (Portugal))"}
+
+
+def cmd_parked(a):
+    """Every non-legend player record whose club is a parking club, per file."""
+    by_file = defaultdict(list)
+    with open(os.path.join(ROOT, "legends", "players_index.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if (r["club"].isdigit() and int(r["club"]) in PARKING and r["legend"] != "yes"
+                    and r["role"] == "player" and r["dbid"]):
+                by_file[r["file"]].append(r)
+    for country, recs in sorted(by_file.items()):
+        if a.country and country != a.country:
+            continue
+        p = Planner(country)
+        import name_rebuilt_records as nrr
+        docs = {}
+        for r in recs:
+            hit = nrr.search("type_id:=person && fm_id:=%s" % r["dbid"], n=1)
+            if hit:
+                docs[int(r["dbid"])] = hit[0]
+        p.props = p.file_props(set(docs))
+        res = []
+        for k, r in enumerate(recs, 1):
+            d = int(r["dbid"])
+            label = "parked at %s" % PARKING[int(r["club"])]
+            doc = docs.get(d)
+            progress.say("(%d/%d) %s: %s", k, len(recs), country, r["name"])
+            if not doc:
+                res.append(dict(club=label, name=r["name"], dbid=d, case="not in the name index"))
+                continue
+            team = doc.get("team") or {}
+            if not team:
+                doc["team"] = team = {"name": "(free agent)"}
+            cid = int(team["id"]) if str(team.get("id") or "").isdigit() else 0   # 0: no club, matches none
+            e = p.check(cid, label, doc)
+            e["fm27_club"] = team.get("name") or ""
+            res.append(e)
+        p.build._club_cache_save(p.cache)
+        plan = p.outputs(res)
+        od = out_dir(country)
+        save_json(res, os.path.join(od, "parked_dry.json"))
+        save_json(plan, os.path.join(od, "parked_plan.json"))
+        labels = sorted({e["club"] for e in res})
+        with open(os.path.join(od, "parked_plan.txt"), "w", encoding="utf-8") as fh:
+            fh.write(report(res, plan, labels))
+        c = Counter(e["case"] for e in res)
+        print("%s: %d parked players -> %s" % (country, len(res), od))
+        for k_, v in c.most_common():
+            print("  %4d  %s" % (v, k_))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name, fn in (("clubs", cmd_clubs), ("plan", cmd_plan), ("xml", cmd_xml), ("youth", cmd_youth),
-                     ("pfs", cmd_pfs), ("written", cmd_written)):
+                     ("pfs", cmd_pfs), ("written", cmd_written), ("parked", cmd_parked)):
         p = sub.add_parser(name)
-        p.add_argument("country", help="the file's country, as in 'FMPT Legends - <Country> - target2026.xml'")
+        p.add_argument("country", nargs="?" if name == "parked" else None,
+                       help="the file's country, as in 'FMPT Legends - <Country> - target2026.xml'")
         p.set_defaults(fn=fn)
         if name == "plan":
             p.add_argument("--only", help="club DBIDs, comma-separated")

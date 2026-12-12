@@ -255,7 +255,16 @@ py -X utf8 scripts/fm27_part2.py xml     Spain             # writes the XML (bac
 py -X utf8 scripts/fm27_part2.py youth   Spain             # squad-sheet youth-tab requests
 py -X utf8 scripts/fm27_part2.py pfs     Spain             # players-for-script rows per tab
 py -X utf8 scripts/fm27_part2.py written Spain             # mark the plan as written
+py -X utf8 scripts/fm27_part2.py parked                    # every file, or: parked Spain
 ```
+
+`parked` finds the current players our files once parked at a dummy club because
+their club became a legend club (Sporting Clube de Arcozelo, 8877820, and Infesta,
+2000005223 - "Unknown Club (Portugal)" in FM's name index) and runs each through
+the same check, judged at the club FM27 has him at. It writes
+`work/part2/<Country>/parked_dry.json`, `parked_plan.json` and `parked_plan.txt`;
+read the `.txt`, then give the write steps the plan with
+`--plan work/part2/<Country>/parked_plan.json`.
 
 `youth` and `pfs` write request files under `work/part2/<Country>/`; they are
 applied to the Google sheets with the Sheets API (`spreadsheets.batchUpdate` /
@@ -606,6 +615,7 @@ py -X utf8 scripts/fm27_part2.py xml <Country>
 py -X utf8 scripts/fm27_part2.py youth <Country>
 py -X utf8 scripts/fm27_part2.py pfs <Country>
 py -X utf8 scripts/fm27_part2.py written <Country>
+py -X utf8 scripts/fm27_part2.py parked [<Country>]      # the parked players, dry
 ```
 
 Part 2 needs Part 1 first (`work/<country>_membership.json`) and the squad

@@ -2511,6 +2511,7 @@ England,966022916034553043,,session,player,,,,,4,,
 England,141985829222903644,33058652,real,player,,Aapo Halme,,,3,2,2
 England,125103266261136578,29127874,real,player,,Aaron Collins,,,3,2,2
 England,125363567049138560,29188480,real,player,,Aaron Crabtree,,,3,1,1
+England,120284635076449853,28005949,real,player,yes,Aaron Cresswell,729,Tranmere Rovers,55,2,2
 England,125374725374176166,29191078,real,player,,Aaron Dillon,,,3,2,
 England,125569128478940277,29236341,real,player,,Aaron Donnelly,,,3,2,2
 England,125401942581937255,29197415,real,player,,Aaron Drinan,,,3,2,2
@@ -2577,6 +2578,7 @@ England,125377852110368382,29191806,real,player,,Adrián Balboa,,,3,2,2
 England,288926852410669425,67271025,real,player,,Adrián Bernabé,,,3,2,2
 England,210625896324549411,49040163,real,player,,Ahmed Abdelkader,,,3,2,2
 England,3865473153972412793,,created,player,yes,Ahmed Eissa El-Mohamadi Abdel Fattah,665,Hull City,209,,
+England,51693762530223924,12035892,real,player,yes,Ahmed Hegazy,106757,Ismaily Sporting Club,92,2,1
 England,120731053977300033,28109889,real,player,,Aidan Barlow,,,3,2,2
 England,1255762564066663782,292380006,real,player,,Aidan Dowling,,,3,2,2
 England,8590149333774915406,2000049998,real,player,,Aidan MacNamara,,,3,2,2
@@ -2658,7 +2660,7 @@ England,120740743423522065,28112145,real,player,,Alexander Ryazantsev,,,1,1,1
 England,2786548408166022471,,created,player,yes,Alexander Young,650,Everton,197,,
 England,146079083380800039,34011687,real,player,yes,Alexandre Lacazette,865,Olympique Lyonnais,272,2,2
 England,60804642297611648,14157184,real,player,yes,Alexis Mac Allister,618,Brighton & Hove Albion,198,2,2
-England,322123668261464517,75000261,real,staff,yes,Alexis Sánchez,1178,Udinese Calcio,153,2,2
+England,322123668261464517,75000261,real,staff,yes,Alexis Sánchez,1178,Udinese Calcio,298,2,2
 England,589573023172181898,,created,player,yes,Alf Charles,718,Stalybridge Celtic,31,,
 England,1168819405277789587,,created,player,yes,Alf Sherwood,625,Cardiff City,116,,
 England,8590128013557253098,2000045034,real,player,,Alfie Brooks,,,3,2,2
@@ -2836,8 +2838,10 @@ England,125163447342902142,29141886,real,player,,Bailey Peacock-Farrell,,,3,2,2
 England,146031765726088990,34000670,real,player,yes,Bakary Sako,855,La Berrichonne de Châteauroux,112,2,2
 England,120541895027605559,28065847,real,player,,Balaji Rao,,,1,1,1
 England,954075445420986,222138,real,player,,Bali Mumba,,,3,2,2
+England,3152626255082316,734028,real,player,yes,Baltemar José de Oliveira Brito,2383,Rio Ave Futebol Clube,203,1,1
 England,120758966969763236,28116388,real,player,,Barney McKeown,,,3,2,2
 England,262180862691603483,61043739,real,player,,Barrie McKay,,,3,2,2
+England,124599178834389579,29010507,real,player,yes,Barry Bannan,709,Sheffield Wednesday,58,2,2
 England,223723527945769821,52089693,real,player,,Barry Cotter,,,3,2,2
 England,262051472506814061,61013613,real,player,,Barry Douglas,,,3,2,1
 England,8639593005887914,2011562,real,player,,Barry Hunter,,,1,1,1
@@ -2911,6 +2915,7 @@ England,120732840683695585,28110305,real,player,,Benjamín Garré,,,6,2,2
 England,2584333362212464,601712,real,player,yes,Benni McCarthy,612,Blackburn Rovers,286,1,1
 England,120712967870012366,28105678,real,player,,Benny Ashley-Seal,,,3,2,
 England,120759594034988598,28116534,real,player,,Bernardo Rosa,,,3,2,2
+England,236402009413508704,55041632,real,player,yes,Bernardo Silva,679,Manchester City,171,2,2
 England,947499052799386817,,created,player,yes,Bernhard Carl Trautmann,679,Manchester City,307,,
 England,228007577435900847,53087151,real,player,yes,Bersant Celina,679,Manchester City,67,2,2
 England,1915928021524184263,,created,player,yes,Bert Frederick Williams,740,Wolverhampton Wanderers,292,,
@@ -2973,7 +2978,6 @@ England,120716128965942958,28106414,real,player,,Brandon Taylor,,,3,,
 England,120806052696240247,28127351,real,player,,Brandon Thomas,,,3,,
 England,120756587557880698,28115834,real,player,,Brandon Williams,,,3,2,2
 England,3865473106727772526,,created,player,yes,Branislav Ivanović,630,Chelsea,244,,
-England,3238061744554240,753920,real,player,yes,Brede Hangeland,654,Fulham,275,1,1
 England,124999435426731603,29103699,real,player,yes,Brendan Galloway,151027,Milton Keynes Dons,66,2,2
 England,120651468233286623,28091359,real,player,,Brendan Pearson,,,3,,
 England,125367518419051800,29189400,real,player,,Brennan Johnson,,,3,2,2
@@ -3177,7 +3181,7 @@ England,22003589908933670,5123110,real,player,,Christopher Pennock,,,1,1,1
 England,3823392772691291,890203,real,player,,Christopher Rohrbeck,,,1,1,1
 England,1642164160377289865,,created,player,yes,Christopher Roland Waddle,688,Newcastle United,178,,
 England,3043877525415164961,,created,player,yes,Christopher Roy Sutton,612,Blackburn Rovers,211,,
-England,3865473158267380090,,created,player,yes,Christopher Veijeany Samba,612,Blackburn Rovers,243,,
+England,3865473158267380090,,created,player,yes,Christopher Veijeany Samba,612,Blackburn Rovers,245,,
 England,120623843003632319,28084927,real,player,,Chuba Akpom,,,3,2,2
 England,120340022974711965,28018845,real,player,,Chuks Aneke,,,1,1,1
 England,8590372195332989439,2000101887,real,player,,Cian Ashford,,,3,2,2
@@ -3447,6 +3451,7 @@ England,156809273193339188,36510004,real,player,yes,Dayle Coleing,5103857,Livers
 England,125486957164614073,29217209,real,player,,De'marlio Brown-Sterling,,,3,,
 England,4052406060641320500,,created,player,yes,Dean Constantine Sturridge,645,Derby County,180,,
 England,125092357044202198,29125334,real,player,yes,Dean Henderson,680,Manchester United,56,2,2
+England,21957689593430631,5112423,real,player,yes,Dean Marney,665,Hull City,313,1,1
 England,120806142890553484,28127372,real,player,,Dean Pinnington,,,3,2,2
 England,575826265508790,134070,real,player,,Dean White,,,1,1,1
 England,21912085630671085,5101805,real,player,yes,Dean Whitehead,722,Sunderland,192,1,1
@@ -3729,6 +3734,7 @@ England,3288676148592671961,,created,staff,yes,Fred Everiss,734,West Bromwich Al
 England,3903974628001480020,,created,player,yes,Fred Tunstall,708,Sheffield United,195,,
 England,8590450934968445340,2000120220,real,player,,Freddie Cook,,,3,2,2
 England,120651416693679059,28091347,real,player,,Freddie Woodman,,,3,2,2
+England,2387558002427477877,,created,player,yes,Frederick Charles Keenor,625,Cardiff City,190,,
 England,1462585371503787193,,created,player,yes,Frederick Spiksley,709,Sheffield Wednesday,242,,
 England,236389227590832832,55038656,real,player,,Frederico Venâncio,,,1,2,2
 England,116438440322378789,27110437,real,player,,Frederik Fisker,,,3,,
@@ -3756,6 +3762,7 @@ England,8611181797218259,2004947,real,player,,Garry Monk,,,1,1,1
 England,4107337893493242878,,created,player,yes,Gary Andrew Pallister,685,Middlesbrough,169,,
 England,2036341978037910534,,created,player,yes,Gary Andrew Speed,688,Newcastle United,248,,
 England,8605237562479211,2003563,real,player,,Gary Brazil,,,1,1,1
+England,21958376788198151,5112583,real,player,yes,Gary Cahill,614,Bolton Wanderers,274,1,1
 England,120339791046477927,28018791,real,player,,Gary Gardner,,,4,3,1
 England,36961702578966649,8605817,real,player,,Gary Hooper,,,3,2,2
 England,1067750410961976886,,created,player,yes,Gary Kelly,671,Leeds United,161,,
@@ -3832,6 +3839,7 @@ England,1075546274907078535,,created,player,yes,Gilbert Saint Elmo Heron,669,Kid
 England,3301464349292002619,,created,player,yes,Gilberto Aparecido da Silva,602,Arsenal,194,,
 England,14176673435114908,3300764,real,player,yes,Gilberto Silva,602,Arsenal,144,,
 England,120742465705408162,28112546,real,player,,Giovanni Cerra,,,1,1,1
+England,21956225009582354,5112082,real,player,yes,Glen Johnson,699,Portsmouth,172,1,1
 England,120623864478468804,28084932,real,player,,Glen Kamara,,,3,2,2
 England,120730225048611712,28109696,real,player,,Glen McAuley,,,6,2,2
 England,569344474445675902,,created,player,yes,Glenn Hoddle,728,Tottenham Hotspur,144,,
@@ -4022,6 +4030,7 @@ England,31989676637267569,7448177,real,player,,Iván Torres,,,1,1,1
 England,8590400099735518048,2000108384,real,player,,Iwan Roberts,,,3,2,2
 England,120806056991207544,28127352,real,player,,Iyiola Adebayo,,,3,2,2
 England,125091725684009539,29125187,real,player,,Izzy Brown,,,8,1,1
+England,390858667025275875,91003875,real,player,yes,İlkay Gündoğan,905,VfL Bochum 1848,94,2,2
 England,120786643739025104,28122832,real,player,,J'Neil Bennett,,,3,,
 England,8590149338069882703,2000049999,real,player,,Jac Clay,,,3,2,2
 England,124651921032796739,29022787,real,player,,Jack Ade,,,1,1,1
@@ -4318,6 +4327,7 @@ England,120722124740289570,28107810,real,player,,Joe Hilton,,,3,2,2
 England,120801272397638686,28126238,real,player,,Joe Hodge,,,4,2,2
 England,8590044412018816993,2000025569,real,player,,Joe Hugill,,,1,2,2
 England,8590525113348631827,2000137491,real,player,,Joe Keeping,,,3,2,2
+England,21501963498447852,5006316,real,player,yes,Joe Ledley,625,Cardiff City,225,1,1
 England,120747301838584584,28113672,real,player,,Joe Lewis,,,1,1,1
 England,125380016773886070,29192310,real,player,,Joe Lilley,,,3,,
 England,120419857826828601,28037433,real,player,,Joe Lolley,,,3,2,2
@@ -4480,6 +4490,7 @@ England,120758636257281367,28116311,real,player,,Jordan McEneff,,,3,2,2
 England,125326312502804382,29179806,real,player,,Jordan Mills,,,3,,
 England,23622431802649722,5500026,real,player,,Jordan Milsom,,,1,1,1
 England,125462359886904154,29211482,real,player,,Jordan O'Brien,,,3,2,2
+England,120493439206560805,28054565,real,player,yes,Jordan Pickford,650,Everton,62,2,2
 England,125046817505952107,29114731,real,player,,Jordan Reece,,,1,1,1
 England,36313123862413976,8454808,real,player,yes,Jordan Rhodes,667,Ipswich Town,152,1,1
 England,124952379765025671,29092743,real,player,,Jordan Roberts,,,3,2,2
@@ -4654,6 +4665,7 @@ England,125274991938572529,29167857,real,player,,Ken Anderson,,,1,,
 England,444511935370312,103496,real,player,,Ken Friar,,,1,,
 England,403782159197439420,94012860,real,player,,Ken Gillard,,,1,1,1
 England,1096750085979143484,,created,player,yes,Ken McNaught,603,Aston Villa,170,,
+England,82430399638460931,19192323,real,player,yes,Kenedy,323,Fluminense Football Club,134,2,2
 England,2430255483411135563,,created,player,yes,Kenneth Burns,692,Nottingham Forest,210,,
 England,2154235823836003637,,created,player,yes,Kenneth Dagnall,,,21,,
 England,3865473347245941158,,created,player,yes,Kenneth Francis Jackett,732,Watford,152,,
@@ -4719,6 +4731,7 @@ England,8591123273444085017,2000276761,real,player,,Kieran Morrison,,,4,2,2
 England,120551971020884321,28068193,real,player,,Kieran O'Hara,,,3,2,2
 England,120737496428245533,28111389,real,player,,Kieran Phillips,,,3,2,2
 England,125252696763333802,29162666,real,player,,Kieran Storey,,,3,,
+England,120339026542299061,28018613,real,player,yes,Kieran Trippier,622,Burnley,68,2,2
 England,8590128056506926068,2000045044,real,player,,Kieran Wakefield,,,3,2,2
 England,125299838324385674,29173642,real,player,,Kieren Aplin,,,3,2,2
 England,737171137580661768,,created,player,yes,Kieron Courtney Dyer,667,Ipswich Town,216,,
@@ -4819,6 +4832,7 @@ England,458393269674216,106728,real,player,yes,Leon Osman,650,Everton,247,1,1
 England,1816296449683127662,,created,player,yes,Leonard Francis Shackleton,722,Sunderland,224,,
 England,3468122712603000358,,created,player,yes,Leonard Millard,734,West Bromwich Albion,196,,
 England,391435932104829160,91138280,real,player,yes,Leroy Sané,920,FC Schalke 04,114,2,2
+England,8607492420310136,2004088,real,player,yes,Les Ferdinand,106578,Hayes,307,1,1
 England,120735585167798368,28110944,real,player,,Les Moore,,,1,,
 England,120794121277089181,28124573,real,player,,Levi Colwill,,,3,2,2
 England,120800864375745471,28126143,real,player,,Levi Laing,,,3,2,2
@@ -5234,6 +5248,7 @@ England,120417203537039055,28036815,real,player,yes,Michail Antonio,5100227,Toot
 England,3865473334361039267,,created,player,yes,Michał Żyro,1456,Legia Warszawa,170,,
 England,125326303912869788,29179804,real,player,,Michee Mbuti,,,3,,
 England,3865473201217053060,,created,player,yes,Michel Armand Vorm,724,Swansea City,165,,
+England,77540094039521870,18053710,real,player,yes,Michy Batshuayi,250,R Standard de Liège,60,2,2
 England,120737131356025288,28111304,real,player,,Mick Court,,,1,1,1
 England,8677259869082604,2020332,real,player,,Mick Wadsworth,,,1,,
 England,339406492110540904,79024232,real,player,yes,Miguel Almirón,72047296,Atlanta United FC,157,2,2
@@ -5424,6 +5439,7 @@ England,120732819208859100,28110300,real,player,,Ole Nielsen,,,1,1,1
 England,305292249770270127,71081391,real,player,yes,Oleksandr Zinchenko,58064627,FC Ufa,90,2,2
 England,120805090623565719,28127127,real,player,,Oli Ewing,,,3,2,2
 England,125387245203846921,29193993,real,player,,Oli Greaves,,,3,2,2
+England,125018191548917602,29108066,real,player,yes,Oli McBurnie,616,Bradford City,91,2,2
 England,125570812106120701,29236733,real,player,,Oliver Basey,,,3,2,2
 England,125079132839894735,29122255,real,player,yes,Oliver Burke,692,Nottingham Forest,216,2,2
 England,120689727801968299,28100267,real,player,,Oliver Byrne,,,1,2,2
@@ -5484,6 +5500,7 @@ England,125570799221218810,29236730,real,player,,Paddy Almond,,,3,2,2
 England,17186629466525478,4001574,real,player,yes,Paddy Kenny,708,Sheffield United,205,1,1
 England,120551958135982430,28068190,real,player,yes,Paddy McNair,680,Manchester United,59,2,2
 England,125154556760597352,29139816,real,player,,Paddy Waters,,,1,1,1
+England,154700246682016526,36018958,real,player,yes,Panagiotis Tachtsidis,967,AEK Athens,63,2,2
 England,3865473128202609011,,created,player,yes,Paolo Di Canio,735,West Ham United,285,,
 England,120689616132818577,28100241,real,player,,Paolo Fernandes,,,6,2,2
 England,120759392171525639,28116487,real,player,,Paris Maghoma,,,3,2,2
@@ -5613,6 +5630,7 @@ England,185071334828638566,43090278,real,player,,Pierluigi Gollini,,,4,2,2
 England,120780368791804187,28121371,real,player,,Pierre Ekwah,,,3,2,2
 England,390905207290906167,91014711,real,player,,Pierre-Michel Lasogga,2247,Hertha BSC,2,1,1
 England,412750579194552951,96100983,real,player,,Piotr Sadowski,,,1,1,1
+England,292094820288936625,68008625,real,player,yes,Pontus Jansson,617,Brentford,114,2,2
 England,125381713285968385,29192705,real,player,,Pote,,,3,2,2
 England,94779766352165298,22067634,real,player,,Preslav Borukov,,,3,2,2
 England,120737861500465778,28111474,real,player,,Rabbi Matondo,,,3,2,2
@@ -5687,6 +5705,7 @@ England,1955674778457767009,,created,player,yes,Ricardo Julio Villa,102474,Club 
 England,1958676784588693033,,created,player,yes,Ricardo Rocha,699,Portsmouth,290,,
 England,124949618101053700,29092100,real,player,,Ricardo Santos,,,3,2,2
 England,3865473115317707120,,created,player,yes,Ricardo Wayne Gardner,614,Bolton Wanderers,164,,
+England,3865473020828426586,,created,player,yes,Richard 'Asa' Hartford,734,West Bromwich Albion,273,,
 England,120341904170388051,28019283,real,player,,Richard Arnold,,,1,,
 England,8608115190568201,2004233,real,player,,Richard Goddard-Crawley,,,1,,
 England,21958282298917617,5112561,real,player,,Richard Keogh,,,1,1,1
@@ -6254,6 +6273,7 @@ England,120516606260160823,28059959,real,player,,Toninho Cruz,,,1,1,1
 England,3865472982173720913,,created,player,yes,Tony Alexander Adams,602,Arsenal,256,,
 England,120328718620786261,28016213,real,player,,Tony Banfield,,,1,,
 England,17182587902299001,4000633,real,player,,Tony Carss,,,1,1,1
+England,866112017221189021,,created,player,yes,Tony Cascarino,686,Millwall,149,,
 England,8606349959009134,2003822,real,player,yes,Tony Coton,732,Watford,181,1,1
 England,120563004791870314,28070762,real,player,,Tony Coulter,,,1,1,1
 England,262310042422995352,61073816,real,player,,Tony Gallacher,,,3,2,2
@@ -6436,6 +6456,7 @@ England,56514910565746691,13158403,real,player,,Yaw Yeboah,,,6,2,2
 England,365149714339939771,85018043,real,player,yes,Yaya Sanogo,824,AJ Auxerre,44,2,2
 England,2290695038051168,533344,real,player,yes,Yaya Touré,679,Manchester City,435,1,1
 England,120748014803155886,28113838,real,player,,Yeboah Amankwah,,,3,2,2
+England,326577076902050847,76037151,real,player,yes,Yerry Mina,423,Independiente Santa Fe S.A.,137,2,2
 England,214989694767451133,50056189,real,player,,Yoan Zouma,,,3,2,2
 England,125554559949868853,29232949,real,player,,Yoane Zohore,,,3,2,2
 England,3865473385900646831,,created,player,yes,Yohan Ben Alouane,828,AS Saint-Étienne,95,,
@@ -6912,7 +6933,7 @@ France,146053721598911254,34005782,real,player,yes,Damien Da Silva,877,Stade Mal
 France,146048730846912140,34004620,real,player,yes,Damien Le Tallec,884,Stade Rennais FC,76,1,1
 France,8590114033438701363,2000041779,real,player,,Damien Ponsot,,,3,2,
 France,3229050903165134,751822,real,player,yes,Daniel Braaten,886,Toulouse FC,152,,
-France,2955651952279862657,,created,staff,yes,Daniel Bravo,862,OGC Nice,230,,
+France,2955651952279862657,,created,staff,yes,Daniel Bravo,862,OGC Nice,238,,
 France,36211285892834809,8431097,real,player,yes,Daniel Congré,886,Toulouse FC,143,1,1
 France,3425013537529183817,,created,player,yes,Daniel Omoya Braaten,886,Toulouse FC,224,,
 France,2824091321632895,657535,real,player,yes,Danijel Subašić,826,AS Monaco,329,1,1
@@ -7431,7 +7452,7 @@ France,210723211693564837,49062821,real,player,,Jordan Semedo Varela,,,3,2,2
 France,365647887596718801,85134033,real,player,,Jordan Tell,,,3,2,2
 France,288756144640482863,67231279,real,player,,Jordi Mboula,,,3,2,2
 France,206315815037631268,48036644,real,player,,Jordy Gaspar,,,3,2,2
-France,82578210937987186,19226738,real,player,yes,Jorge,322,Clube de Regatas do Flamengo,274,2,2
+France,82578210937987186,19226738,real,player,yes,Jorge,322,Clube de Regatas do Flamengo,255,2,2
 France,3865474708750574307,,created,player,yes,Jorge Luis Burruchaga,846,FC Nantes,197,,
 France,22724581774113763,5290979,real,player,,Jorge Sampaoli,,,1,1,1
 France,120676327504001659,28097147,real,player,yes,Jorginho,679,Manchester City,31,2,2
@@ -8664,7 +8685,7 @@ Germany,3865474167584694885,,created,player,yes,Arne Friedrich,2247,Hertha BSC,2
 Germany,391490877621459681,91151073,real,player,yes,Arne Maier,2247,Hertha BSC,56,2,2
 Germany,625878205544954995,,created,player,yes,Arnold Schütz,948,SV Werder Bremen,212,,
 Germany,3865474395217961626,,created,player,yes,Aron Johannsson,991,AZ Alkmaar,210,,
-Germany,322123719801072081,75000273,real,staff,yes,Arturo Vidal,901,Bayer 04 Leverkusen,177,2,2
+Germany,322123719801072081,75000273,real,staff,yes,Arturo Vidal,901,Bayer 04 Leverkusen,316,2,2
 Germany,2694986474283760735,,created,player,yes,Asbjørn Halvorsen,947,Hamburger Sport-Verein,145,,
 Germany,3840271994168501,894133,real,player,yes,Ashkan Dejagah,961,VfL Wolfsburg,245,1,1
 Germany,391490907686230760,91151080,real,player,,Atakan Akkaynak,,,1,2,2
@@ -8831,7 +8852,7 @@ Germany,571518413309899,133067,real,player,yes,Drobný,2247,Hertha BSC,250,1,1
 Germany,395432158656519028,92068724,real,player,,Dženis Burnić,,,3,2,2
 Germany,3865474429577700002,,created,player,yes,Ebbe Sand,920,FC Schalke 04,206,,
 Germany,56329252014399272,13115176,real,player,yes,Ebenezer Ofori,13107126,New Edubiase United,47,2,2
-Germany,36517701744704680,8502440,real,staff,yes,Edin Džeko,961,VfL Wolfsburg,221,2,2
+Germany,36517701744704680,8502440,real,staff,yes,Edin Džeko,961,VfL Wolfsburg,315,2,2
 Germany,4237592315866807385,,created,player,yes,Edinaldo Batista Libânio,961,VfL Wolfsburg,293,,
 Germany,125315235782145419,29177227,real,player,,Eduard Graf,,,1,1,1
 Germany,391577687500466645,91171285,real,player,yes,Eduard Löwen,945,1. FC Kaiserslautern,56,2,2
@@ -10725,6 +10746,7 @@ Italy,185777526236513197,43254701,real,player,,Alex Scaccioni,,,3,2,2
 Italy,186513284199260376,43426008,real,player,,Alex Tirelli,,,3,2,2
 Italy,6050801467621164,1408812,real,player,,Alex Valentini,,,1,1,1
 Italy,8591429242619356,2000348,real,player,yes,Alexander Manninger,1170,Siena FC,299,,
+Italy,150398759624659680,35017440,real,player,yes,Alexander Merkel,1099,Associazione Calcio Milan,58,2,2
 Italy,365132388441863673,85014009,real,player,,Alexandre Coeff,,,3,2,2
 Italy,9068363886114721,2111393,real,player,yes,Alexandre Pato,1099,Associazione Calcio Milan,157,1,1
 Italy,77753373525556296,18103368,real,player,,Alexandro Cavagnera,,,1,2,2
@@ -10997,9 +11019,11 @@ Italy,3564230151023014,829862,real,player,yes,Antonio Cabrini,1139,Juventus,182,
 Italy,185844982992879879,43270407,real,player,,Antonio Calabrese,,,2,,
 Italy,186066105089198627,43321891,real,player,,Antonio Canale,,,3,2,2
 Italy,185973161996891547,43300251,real,player,,Antonio Candela,,,3,2,2
+Italy,3865472720180715796,,created,player,yes,Antonio Candreva,1166,U.S. Salernitana 1919,390,,
 Italy,184770751542358021,43020293,real,player,,Antonio Caracciolo,,,3,2,2
 Italy,3865472604216598777,,created,player,yes,Antonio Cassano,1167,Unione Calcio Sampdoria,270,,
 Italy,186508413706345578,43424874,real,player,,Antonio Cioffi,,,3,2,2
+Italy,34737695498136,8088,real,player,yes,Antonio Conte,1312,Fredrikstad FK,239,1,1
 Italy,185970984448471968,43299744,real,player,,Antonio Cucchiararo,,,3,,2
 Italy,186508679994317992,43424936,real,player,,Antonio Cucchiaro,,,3,2,2
 Italy,185503747841133229,43190957,real,player,,Antonio D'Alena,,,3,2,2
@@ -11056,6 +11080,7 @@ Italy,2611266291169780981,,created,player,yes,Ardico Magnini,1129,ACF Fiorentina
 Italy,185846627965354630,43270790,real,player,,Ardit Gashi,,,3,2,2
 Italy,186041413322208174,43316142,real,player,,Ardit Oxhallari,,,3,2,2
 Italy,186335502617935655,43384615,real,player,,Aris Aksel Sörensen,,,3,2,2
+Italy,1224338737595442394,,created,player,yes,Aristide Guarneri,1135,FC Internazionale Milano,157,,
 Italy,412430853239029677,96026541,real,player,yes,Arkadiusz Milik,1452,Górnik Zabrze,132,2,2
 Italy,412525965289821742,96048686,real,player,,Arkadiusz Reca,,,3,2,2
 Italy,420945862128533512,98009096,real,player,yes,Arlind Ajeti,2199,Frosinone Calcio,273,2,2
@@ -11095,6 +11120,7 @@ Italy,186360915939432004,43390532,real,player,,Beli Lukaj,,,3,,
 Italy,186360748435707421,43390493,real,player,,Ben Lhassine Kone,,,3,2,2
 Italy,186071074366361256,43323048,real,player,,Beniamino Mecja,,,3,,
 Italy,142053307454106811,33074363,real,player,,Benjamin Hiekkanen,,,3,2,2
+Italy,420973075041327304,98015432,real,player,yes,Berat Djimsiti,2188,Benevento,175,2,2
 Italy,186507821000858592,43424736,real,player,,Bernardo Calabrese,,,3,2,2
 Italy,185613849327791824,43216592,real,player,,Bernardo Valori,,,3,,
 Italy,185958181150959611,43296763,real,player,,Biagio Morrone,,,3,2,2
@@ -11138,6 +11164,7 @@ Italy,82197870109001351,19138183,real,player,yes,Bruno Peres,,,26,2,2
 Italy,185242510750260501,43130133,real,player,,Bruno Petković,,,3,2,2
 Italy,8590084995164806346,2000035018,real,player,,Bryan Bonucci,,,3,2,2
 Italy,369571254323182361,86047513,real,player,,Bryan Cabezas,,,4,2,2
+Italy,185074921126331561,43091113,real,player,yes,Bryan Cristante,1100,Associazione Sportiva Roma,72,2,2
 Italy,365328891785636017,85059761,real,player,yes,Bryan Dabo,859,Montpellier Hérault SC,42,2,2
 Italy,187289200106234505,43606665,real,player,,Bubacarr Marong,,,3,2,2
 Italy,163283837609318857,38017481,real,player,,Bálint Vécsei,,,3,2,2
@@ -11150,6 +11177,7 @@ Italy,37920695761942700,8829100,real,player,yes,Camilo Zúñiga,427,Atlético Na
 Italy,8590558661338188694,2000145302,real,player,,Candas Fiogbé,,,3,2,2
 Italy,36463954523950022,8489926,real,player,yes,Caner Erkin,456059,Manisaspor,81,2,2
 Italy,186742347690111277,43479341,real,player,,Carl Davordzie,,,3,2,2
+Italy,86663850118866,20178,real,player,yes,Carlo Ancelotti,1099,Associazione Calcio Milan,300,1,1
 Italy,1100443289702267828,,created,player,yes,Carlo Annovazzi,1106,Atalanta,174,,
 Italy,186508229022751807,43424831,real,player,,Carlo Cavallo,,,3,2,2
 Italy,185575748672900137,43207721,real,player,,Carlo Clemente,,,3,2,2
@@ -11264,6 +11292,7 @@ Italy,77567259707675395,18060035,real,player,,Corentin Fiore,,,3,1,1
 Italy,186360233039631781,43390373,real,player,,Corneliu Fantaziu,,,1,2,2
 Italy,8590522781181389556,2000136948,real,player,,Corrado Marrulli,,,3,2,2
 Italy,186512940601876616,43425928,real,player,,Corrado Sguotti,,,3,2,2
+Italy,1434127820143623448,,created,player,yes,Corrado Zorzin,2229,Triestina Calcio 1918,174,,
 Italy,185773415952809968,43253744,real,player,,Cosimo D'Amicis,,,3,2,2
 Italy,185402369433054841,43167353,real,player,,Cosimo La Ferrara,,,3,,
 Italy,185845391014773094,43270502,real,player,,Cosimo Nannini,,,3,,
@@ -11286,6 +11315,7 @@ Italy,186551990444540940,43435020,real,player,,Cristian Declich,,,1,,
 Italy,186366593886198638,43391854,real,player,,Cristian Fossati,,,3,2,2
 Italy,184873066253307155,43044115,real,player,,Cristian Galano,,,1,2,2
 Italy,185550472790357292,43201836,real,player,,Cristian Hadžiosmanović,,,3,2,2
+Italy,3587251175734934,835222,real,player,yes,Cristian Ledesma,1140,S.S. Lazio,247,1,1
 Italy,186287506358391680,43373440,real,player,,Cristian Lo Re,,,3,,
 Italy,8590355500795106000,2000098000,real,player,,Cristian Meroni,,,3,2,2
 Italy,186511067996135124,43425492,real,player,,Cristian Mignemi,,,3,,
@@ -11296,6 +11326,7 @@ Italy,184711962029996685,43006605,real,player,,Cristian Pasquato,,,3,2,2
 Italy,185860792767500136,43274088,real,player,,Cristian Rivelli,,,2,,
 Italy,60688012460661613,14130029,real,player,,Cristian Romero,,,3,2,2
 Italy,3865472930634113349,,created,player,yes,Cristian Zaccardo,2194,Palermo F.C.,174,,
+Italy,3029678521238394,705402,real,player,yes,Cristian Zenoni,1106,Atalanta,162,1,1
 Italy,184812034768016785,43029905,real,player,yes,Cristiano Biraghi,1158,Delfino Pescara,210,2,2
 Italy,3565029014940256,830048,real,player,yes,Cristiano Del Grosso,1170,Siena FC,259,1,1
 Italy,186286664544801468,43373244,real,player,,Cristiano Del Mastro,,,3,,
@@ -11318,6 +11349,7 @@ Italy,186509577642483065,43425145,real,player,,Damiano Franco,,,3,2,2
 Italy,3865472737360584984,,created,player,yes,Damiano Tommasi,1100,Associazione Sportiva Roma,234,,
 Italy,186513524717429008,43426064,real,player,,Damiano Varano,,,3,2,
 Italy,3029682816205691,705403,real,player,yes,Damiano Zenoni,1106,Atalanta,163,1,1
+Italy,2120578488801214163,,created,player,yes,Damien Chrysostome,2195,A.S. Cittadella S.R.L.,46,,
 Italy,326593161554578112,76040896,real,player,,Damir Céter,,,3,2,2
 Italy,187290175063810924,43606892,real,player,,Dani Jódar,,,3,2,2
 Italy,4728333792234597,1100901,real,player,,Daniel Andersson,,,2,1,1
@@ -11577,7 +11609,9 @@ Italy,24715062893071928,5754424,real,player,yes,Dušan Basta,136470,FK Jedinstvo
 Italy,267069892685255335,62182055,real,player,,Dušan Vlahović,,,3,2,2
 Italy,270709009886068841,63029353,real,player,,Dávid Hancko,,,3,2,2
 Italy,185075019910579392,43091136,real,player,,Dávid Ivan,,,1,2,2
+Italy,3865472861914636597,,created,player,yes,Ebenezer Afriyie Acquah,2194,Palermo F.C.,159,,
 Italy,185971018808210344,43299752,real,player,,Eddie Battistelli,,,3,2,2
+Italy,186285157011280221,43372893,real,player,yes,Eddie Salcedo,1132,Genoa,30,2,2
 Italy,120480330966370361,28051513,real,player,,Eddy Gnahoré,,,2,2,2
 Italy,81992446118153138,19090354,real,player,,Edenílson,,,3,2,2
 Italy,186282528491294457,43372281,real,player,,Edgar Albani,,,3,2,2
@@ -11670,6 +11704,7 @@ Italy,3865472879094505785,,created,player,yes,Emil Hallfredsson,1070,FH Hafnarfj
 Italy,399567086882098214,93031462,real,player,,Emil Krafth,,,3,2,2
 Italy,400043892676574669,93142477,real,player,,Emil Roback,,,3,2,2
 Italy,51011326586469,11877,real,player,,Emiliano Biliotti,,,1,1,1
+Italy,3023442228723150,703950,real,player,yes,Emiliano Bonazzoli,1165,Reggina 1914,221,1,1
 Italy,16331239484687661,3802413,real,player,yes,Emiliano Moretti,2000386705,Atletico Roma Nord Lodigiani,68,1,1
 Italy,185848358837175321,43271193,real,player,,Emiliano Pattarello,,,3,2,2
 Italy,185576311313616044,43207852,real,player,,Emiliano Pedrazzini,,,1,,
@@ -11759,6 +11794,7 @@ Italy,185189158666497167,43117711,real,player,,Fabio Bertoli,,,3,2,2
 Italy,3865473433145287098,,created,player,yes,Fabio Borini,630,Chelsea,148,,
 Italy,185348158355832107,43154731,real,player,,Fabio Brambilla,,,3,2,2
 Italy,185848028124693452,43271116,real,player,,Fabio Brasile,,,3,,
+Italy,47772921244531,11123,real,player,yes,Fabio Cannavaro,1139,Juventus,254,1,1
 Italy,2781567122275990796,,created,staff,yes,Fabio Capello,1100,Associazione Sportiva Roma,241,,
 Italy,3040574853270883,707939,real,staff,yes,Fabio Capello,1100,Associazione Sportiva Roma,52,,
 Italy,187289290300547742,43606686,real,player,,Fabio Capotosti,,,3,2,2
@@ -11868,6 +11904,7 @@ Italy,186512442385670164,43425812,real,player,,Federico Romeo,,,3,2,2
 Italy,186373813726224895,43393535,real,player,,Federico Rotella,,,3,2,2
 Italy,185848431851619370,43271210,real,player,,Federico Sala,,,3,2,2
 Italy,186834229925495998,43500734,real,player,,Federico Sangiorgio,,,3,,
+Italy,339322319341454298,79004634,real,staff,yes,Federico Santander,505,Football Club København,42,2,2
 Italy,186374170208510546,43393618,real,player,,Federico Scaffidi,,,3,2,2
 Italy,185848466211357746,43271218,real,player,,Federico Sestini,,,3,,
 Italy,186070958402244237,43323021,real,player,,Federico Simonti,,,3,2,2
@@ -12090,7 +12127,7 @@ Italy,185769254129499175,43252775,real,player,,Frenci Qeros,,,3,2,2
 Italy,3091086946418582756,,created,player,yes,Fulvio Bernardini,1100,Associazione Sportiva Roma,184,,
 Italy,3865472509727318243,,created,player,yes,Fulvio Collovati,1099,Associazione Calcio Milan,131,,
 Italy,186552029099246613,43435029,real,player,,Furio Zuani,,,1,,
-Italy,2162718452965080162,,created,staff,yes,Fábio Henrique Simplício,2194,Palermo F.C.,202,,
+Italy,2162718452965080162,,created,staff,yes,Fábio Henrique Simplício,2194,Palermo F.C.,247,,
 Italy,186043852863632870,43316710,real,player,,Gabriel Anarfi,,,3,2,2
 Italy,186507468813540238,43424654,real,player,,Gabriel Bianco,,,3,2,2
 Italy,83057056841929716,19338228,real,player,,Gabriel Brazão,,,4,2,2
@@ -12261,9 +12298,11 @@ Italy,34309384179409972,7988276,real,player,yes,Giancarlo Corradini,1150,Napoli,
 Italy,343601429619193774,80000942,real,player,yes,Giancarlo González,1200885,Liga Deportiva Alajuelense,59,2,2
 Italy,498161095231044628,,created,player,yes,Giancarlo Marocchi,1111,Bologna FC 1909,129,,
 Italy,186830836901331368,43499944,real,player,,Giandomenico Basso Palmiero,,,3,,
+Italy,26201641268876865,6100545,real,player,yes,Gianfranco Matteoli,1114,Cagliari Calcio,248,1,1
 Italy,185851764746241842,43271986,real,player,,Gianfranco Viani,,,3,2,2
 Italy,4165302351213264177,,created,player,yes,Gianfranco Zigoni,2201,Hellas Verona FC,250,,
 Italy,51818780438305,12065,real,player,,Gianluca Atzori,,,1,1,1
+Italy,184972778214074307,43067331,real,player,yes,Gianluca Caprari,2193,Catania Football Club,249,2,2
 Italy,185857210764774438,43273254,real,player,,Gianluca Catavere,,,3,,
 Italy,186366009770646246,43391718,real,player,,Gianluca Contini,,,3,2,2
 Italy,186508718649023665,43424945,real,player,,Gianluca Cum,,,3,2,2
@@ -12312,6 +12351,7 @@ Italy,3020710629522258,703314,real,player,,Gianpiero Ventrone,,,11,,
 Italy,82340583282346067,19171411,real,player,,Gilberto,,,3,2,2
 Italy,23128403189312297,5385001,real,player,yes,Gilberto Martínez,1113,Brescia,97,1,1
 Italy,185595896364490364,43212412,real,player,,Gilles Duguet,,,3,2,2
+Italy,819886718733417589,,created,player,yes,Gino Cappello,1154,Calcio Padova,214,,
 Italy,417785880412585254,,created,player,yes,Gino Colaussi,2229,Triestina Calcio 1918,194,,
 Italy,2696872222624742706,,created,player,yes,Gino Pivatelli,2201,Hellas Verona FC,146,,
 Italy,3023141581012360,703880,real,player,,Gino Pozzo,1178,Udinese Calcio,2,1,1
@@ -12385,6 +12425,7 @@ Italy,60263278849693986,14031138,real,player,yes,Giovanni Simeone,94,Club Atlét
 Italy,186362389113214875,43390875,real,player,,Giovanni Tchetchoua,,,3,2,
 Italy,186556057778571199,43435967,real,player,,Giovanni Tecchio,,,3,2,2
 Italy,20160576492118,4694,real,player,yes,Giovanni Tedesco,1157,Perugia,220,1,1
+Italy,3570501525394449610,,created,player,yes,Giovanni Trapattoni,1139,Juventus,190,,
 Italy,2127784267016207283,,created,player,yes,Giovanni Vavassori,1106,Atalanta,180,,
 Italy,16342973335343065,3805145,real,player,,Giovanni Vecchini,,,1,1,1
 Italy,186372886013288743,43393319,real,player,,Giovanni Zonno,,,3,2,2
@@ -12742,7 +12783,7 @@ Italy,365520717910021928,85104424,real,player,yes,Kingsley Coman,868,Paris Saint
 Italy,125321699707927404,29178732,real,player,,Kingsley Michael,,,3,2,2
 Italy,186832954320208789,43500437,real,player,,Klajdi Lusha,,,3,2,2
 Italy,186367560253840463,43392079,real,player,,Klajdi Pici,,,3,2,2
-Italy,2709784036777819071,,created,staff,yes,Klas Inge Ingesson,1110,Società Sportiva Calcio Bari,221,,
+Italy,2709784036777819071,,created,staff,yes,Klas Inge Ingesson,1110,Società Sportiva Calcio Bari,258,,
 Italy,945119461049531713,,created,player,yes,Knut Erik Alexander Nordahl,1806,IFK Norrköping FK,195,,
 Italy,186365923871300306,43391698,real,player,,Kobe Jae Chong,,,3,2,2
 Italy,3865472582741762292,,created,player,yes,Kojo Kwadwo Asamoah,1101431,AC Bellinzona,106,,
@@ -12769,6 +12810,7 @@ Italy,186143178277343292,43339836,real,player,,Lapo Torricelli,,,4,2,2
 Italy,3865472883389473082,,created,player,yes,Lars Martin Jørgensen,1178,Udinese Calcio,228,,
 Italy,186335438193426200,43384600,real,player,,Laurens Serpe,,,3,2,2
 Italy,245066397265602199,57058967,real,player,,Laurenţiu Brănescu,,,3,2,2
+Italy,60604823239086020,14110660,real,player,yes,Lautaro Martínez,1135,FC Internazionale Milano,78,2,2
 Italy,82682338125135654,19250982,real,player,yes,Leandrinho,332,Associação Atlética Ponte Preta,43,2,2
 Italy,186507172460796745,43424585,real,player,,Leandro Balza,,,3,2,2
 Italy,9070494189894033,2111889,real,player,yes,Leandro Castán,314,Clube Atlético Mineiro SAF,173,1,1
@@ -13054,6 +13096,7 @@ Italy,185505736410991740,43191420,real,player,,Luca Tomas,,,4,,
 Italy,17192754089891,4003,real,player,yes,Luca Toni,2194,Palermo F.C.,226,,
 Italy,2201533738866343175,,created,player,yes,Luca Toni,2194,Palermo F.C.,239,,
 Italy,186295778465405702,43375366,real,player,,Luca Trombini,,,3,2,2
+Italy,185039139753780254,43082782,real,player,yes,Luca Valzania,1120,Cesena Football Club,56,2,2
 Italy,185280310757441398,43138934,real,player,,Luca Vido,,,6,2,2
 Italy,186834908530328924,43500892,real,player,,Luca Zaghini,,,3,2,2
 Italy,185083747284126896,43093168,real,player,,Luca Zamparo,,,3,2,2
@@ -13160,6 +13203,7 @@ Italy,186509517512940907,43425131,real,player,,Manuel Fontana,,,3,2,2
 Italy,186509792390847915,43425195,real,player,,Manuel Gasparini,,,1,2,2
 Italy,60719722204215364,14137412,real,player,,Manuel Hidalgo,,,1,2,2
 Italy,186438165221235846,43408518,real,player,,Manuel Julian Zicchinolfi,,,1,,
+Italy,185098221323917786,43096538,real,player,yes,Manuel Lazzari,2220,SPAL,202,2,2
 Italy,185402373728022138,43167354,real,player,yes,Manuel Locatelli,65026408,AC Milan Football Club,37,2,2
 Italy,185845068892225819,43270427,real,player,,Manuel Lombardoni,,,3,2,2
 Italy,186552003329442831,43435023,real,player,,Manuel Madrusan,,,1,,
@@ -13225,6 +13269,7 @@ Italy,186051218732547225,43318425,real,player,,Marco De Serio,,,3,,
 Italy,186051240207383710,43318430,real,player,,Marco Della Vedova,,,3,,
 Italy,1741816008238195943,,created,player,yes,Marco Delvecchio,1100,Associazione Sportiva Roma,222,,
 Italy,3030584759338061,705613,real,player,yes,Marco Di Loreto,1157,Perugia,195,1,1
+Italy,4917737555065,1145,real,player,yes,Marco Di Vaio,1132,Genoa,363,1,1
 Italy,3028664908956302,705166,real,player,,Marco Domenichini,,,1,1,1
 Italy,185971057462916017,43299761,real,player,,Marco Duranti,,,3,,
 Italy,2484971219278527505,,created,player,yes,Marco Evangelista de Moraes,1100,Associazione Sportiva Roma,266,,
@@ -13356,6 +13401,8 @@ Italy,283467841602,66,real,player,yes,Massimo Ambrosini,1099,Associazione Calcio
 Italy,64579128277692,15036,real,player,yes,Massimo Beghetto,1181,Lanerossi Vicenza,228,1,1
 Italy,3865473519044633038,,created,player,yes,Massimo Bonini,1120,Cesena Football Club,173,,
 Italy,364686353623579962,,created,player,yes,Massimo Briaschi,1181,Lanerossi Vicenza,157,,
+Italy,3478923510570,810,real,player,yes,Massimo Carrera,1106,Atalanta,253,1,1
+Italy,3865473454620123583,,created,player,yes,Massimo Gobbi,1176,Treviso FBC 1993,285,,
 Italy,185769619201719420,43252860,real,player,,Massimo Goh,,,3,2,2
 Italy,3021024162134939,703387,real,player,yes,Massimo Maccarone,1170,Siena FC,298,1,1
 Italy,3020482996255517,703261,real,player,,Massimo Moratti,,,5,,
@@ -13375,6 +13422,7 @@ Italy,186041550761161678,43316174,real,player,,Matevž Vidovšek,,,3,2,2
 Italy,82626353226419259,19237947,real,player,,Matheus Pereira,,,1,2,2
 Italy,185509047830777727,43192191,real,player,,Matias Antonini,,,3,2,2
 Italy,186667250186923232,43461856,real,player,,Matias Martinez,,,3,2,2
+Italy,186512403730964491,43425803,real,player,yes,Matias Rocchi,1111,Bologna FC 1909,45,2,2
 Italy,1616734556752494286,,created,player,yes,Matjaž Florijančič,1125,U.S. Cremonese,85,,
 Italy,103096742889539057,24004081,real,player,yes,Mato Jajalo,106749,NK Slaven Belupo,118,1,1
 Italy,185087672884236354,43094082,real,player,,Matteo Adamo,,,3,2,2
@@ -13907,6 +13955,7 @@ Italy,361440121020749792,84154336,real,player,,Nikita Vlasenko,,,3,2,2
 Italy,186667155697642698,43461834,real,player,,Niko Lucaj,,,3,,
 Italy,2847030741966172,662876,real,player,yes,Nikola Kalinić,1886,FC Dnipro,230,1,1
 Italy,266524212795204188,62055004,real,player,yes,Nikola Maksimović,5753873,FK Sevojno,50,2,2
+Italy,267109148686349915,62191195,real,player,yes,Nikola Milenković,1129,ACF Fiorentina,50,2,2
 Italy,186512884767301755,43425915,real,player,,Nikola Sekulov,,,3,2,2
 Italy,116517824202929240,27128920,real,player,,Nikolai Baden Frederiksen,,,3,2,2
 Italy,399960213828727218,93122994,real,player,,Nikolaj Möller,,,3,2,2
@@ -14018,11 +14067,12 @@ Italy,3865472479662547164,,created,player,yes,Paul Constantin Codrea,1170,Siena 
 Italy,60319164964162550,14044150,real,player,yes,Paulo Dybala,2194,Palermo F.C.,128,2,2
 Italy,236297650298126198,55017334,real,player,,Paulo Sousa,,,1,1,1
 Italy,2825503151655386206,,created,player,yes,Paulo Vítor Barreto,1110,Società Sportiva Calcio Bari,211,,
+Italy,36249523986680,8440,real,player,yes,Pavel Nedved,1139,Juventus,322,1,1
 Italy,185211767374348575,43122975,real,player,,Paweł Bochniewicz,,,1,2,2
 Italy,185958103841548265,43296745,real,player,,Pedro Justiniano,,,3,2,2
-Italy,184841008617402347,43036651,real,player,yes,Pedro Obiang,1167,Unione Calcio Sampdoria,134,2,1
 Italy,599075157191589114,,created,player,yes,Pedro Waldemar Manfredini,1100,Associazione Sportiva Roma,182,,
 Italy,288684577600412952,67214616,real,player,,Pepín Machín,1149,Associazione Calcio Monza,8,2,2
+Italy,2441268651436440894,,created,player,yes,Per Bredesen,2199,Frosinone Calcio,260,,
 Italy,103171904817236557,24021581,real,player,,Petar Brlek,,,3,2,2
 Italy,266611649739436514,62075362,real,player,,Petar Golubović,,,3,2,2
 Italy,266988975501379855,62163215,real,player,,Petar Mićin,,,3,2,2
@@ -14078,6 +14128,7 @@ Italy,186556010533930932,43435956,real,player,,Pietro Todaro,,,3,2,2
 Italy,3865472668641108232,,created,player,yes,Pietro Vierchowod,1167,Unione Calcio Sampdoria,240,,
 Italy,185595630076517950,43212350,real,player,,Pio Schiavi,,,2,2,2
 Italy,8590466293771499412,2000123796,real,player,,Piotr Pardel,,,3,2,2
+Italy,185083760169028787,43093171,real,player,yes,Piotr Zieliński,1150,Napoli,36,2,2
 Italy,185852134113429384,43272072,real,player,,Placido Indelicato,,,4,,
 Italy,185052084785213412,43085796,real,player,,Pol García,,,3,2,2
 Italy,288669455020560215,67211095,real,player,yes,Pol Lirola,1725,Espanyol,236,2,2
@@ -14092,13 +14143,16 @@ Italy,186511029341429451,43425483,real,player,,Rachad H'Maidat,,,3,2,
 Italy,6038706839712812,1405996,real,player,,Rachid Arma,,,3,2,2
 Italy,2256415037133061051,,created,player,yes,Rachid Neqrouz,1110,Società Sportiva Calcio Bari,191,,
 Italy,266399143347515548,62025884,real,player,yes,Rade Krunić,62014877,FK Sutjeska Foča,68,2,2
+Italy,35087013778335604,8169332,real,player,yes,Radja Nainggolan,1100,Associazione Sportiva Roma,329,2,2
 Italy,412513071797996148,96045684,real,player,,Radosław Murawski,,,3,2,2
 Italy,245579856310991252,57178516,real,player,,Radu Drăguşin,,,3,2,2
 Italy,14179667027320917,3301461,real,player,yes,Rafael,2201,Hellas Verona FC,173,,
 Italy,186359099168265373,43390109,real,player,,Rafael Bandeira,,,4,2,2
 Italy,81674880531180255,19016415,real,player,yes,Rafael Cabral,335,Santos Futebol Clube,37,2,2
+Italy,81831676902291834,19052922,real,player,yes,Rafael Toloi,102555,Goiás Esporte Clube,124,2,2
 Italy,186660142016046697,43460201,real,player,,Rafail Mamas,,,3,2,2
 Italy,184872821440171226,43044058,real,player,,Raffaele Alcibiade,,,1,2,2
+Italy,1182375954151537805,,created,player,yes,Raffaele Constantino,1110,Società Sportiva Calcio Bari,194,,
 Italy,184920173454620651,43055083,real,player,,Raffaele Di Gennaro,,,3,2,2
 Italy,34292341749175476,7984308,real,player,,Raffaele Imparato,,,3,1,1
 Italy,184872297454160992,43043936,real,player,yes,Raffaele Maiello,707654,Crotone,74,2,2
@@ -14214,6 +14268,7 @@ Italy,8590132420193699820,2000046060,real,player,,Riccardo Nava,,,3,,
 Italy,8590378444510406574,2000103342,real,player,,Riccardo Nicotra,,,3,,
 Italy,186511510377766715,43425595,real,player,,Riccardo Oddi,,,1,2,
 Italy,186361500054984396,43390668,real,player,,Riccardo Olivato,,,4,,
+Italy,185380757157616337,43162321,real,player,yes,Riccardo Orsolini,1111,Bologna FC 1909,36,2,2
 Italy,185957103114168064,43296512,real,player,,Riccardo Perazzolo,,,3,2,
 Italy,186068235392977939,43322387,real,player,,Riccardo Pettinà,,,3,2,2
 Italy,186511965644300197,43425701,real,player,,Riccardo Picariello,,,5,,
@@ -14275,6 +14330,8 @@ Italy,3028295541768760,705080,real,player,,Roberto Stellone,,,1,1,1
 Italy,185767952754408184,43252472,real,player,,Roberto Taliento,,,4,2,2
 Italy,2731283792658070824,,created,player,yes,Roberto Tricella,2201,Hellas Verona FC,149,,
 Italy,186052863705021976,43318808,real,player,,Roberts Veips,,,3,2,2
+Italy,159093203657897581,37041773,real,player,yes,Robin Gosens,1037,Heracles Almelo,137,2,2
+Italy,292088764385047855,68007215,real,player,yes,Robin Olsen,505,Football Club København,186,2,2
 Italy,186371052062252924,43392892,real,player,,Rocco Amatulli,,,3,,
 Italy,186293588032084232,43374856,real,player,,Rocco De Zotti,,,3,2,2
 Italy,185829456686101224,43266792,real,player,,Rocco Patrignani,,,3,2,2
@@ -14319,6 +14376,7 @@ Italy,186386015728315672,43396376,real,player,,Rúben Costa,,,3,2,2
 Italy,245618184599149680,57187440,real,player,,Răzvan Sava,,,3,2,2
 Italy,186512962076713101,43425933,real,player,,Sabino Signorile,,,1,2,2
 Italy,335101337151112420,78021860,real,player,,Salvador Ichazo,,,3,2,2
+Italy,3945262462150540314,,created,player,yes,Salvatore Bagni,1157,Perugia,205,,
 Italy,185954113816929352,43295816,real,player,,Salvatore Bencivenga,,,3,,
 Italy,186365537324243576,43391608,real,player,,Salvatore Boccia,,,3,2,2
 Italy,34309779316401296,7988368,real,player,,Salvatore Burrai,,,3,2,2
@@ -14406,6 +14464,7 @@ Italy,186510668564176503,43425399,real,player,,Selomon Mangiarotti,,,3,,
 Italy,186367607498480730,43392090,real,player,,Semuel Pizzignacco,,,3,2,2
 Italy,296361445096743722,69002026,real,player,yes,Senad Lulić,1101431,AC Bellinzona,104,1,1
 Italy,77668260158631647,18083551,real,player,,Senna Miangué,,,3,2,2
+Italy,266833592174508989,62127037,real,player,yes,Sergej Milinković-Savić,1140,S.S. Lazio,42,2,2
 Italy,185954088047125570,43295810,real,player,,Sergej Piccirillo,,,3,2,2
 Italy,3865472836144832815,,created,player,yes,Sergio Bernardo Almiron,2193,Catania Football Club,233,,
 Italy,3865472608511566074,,created,player,yes,Sergio Brio,1099,Associazione Calcio Milan,145,,
@@ -14415,6 +14474,7 @@ Italy,3819669423617899534,,created,staff,yes,Sergio Cragnotti,1140,S.S. Lazio,5,
 Italy,185790466972979058,43257714,real,player,,Sergio Guerrini,,,3,2,2
 Italy,186048495723280927,43317791,real,player,,Sergio Kalaj,,,3,2,2
 Italy,186372194523553926,43393158,real,player,,Sergio Maselli,,,3,2,2
+Italy,3026457295765644,704652,real,player,yes,Sergio Pellissier,1122,Chievo Verona,176,1,1
 Italy,184897448782652224,43049792,real,player,,Sergio Sabatino,,,1,2,2
 Italy,186362122825242461,43390813,real,player,,Sergio Sánchez,,,1,2,
 Italy,3019215980902902,702966,real,player,yes,Sergio Volpi,1167,Unione Calcio Sampdoria,247,1,1
@@ -14685,6 +14745,7 @@ Italy,185767982819179263,43252479,real,player,,Tommaso Ogliari,,,4,2,2
 Italy,185839979355978874,43269242,real,player,,Tommaso Pobega,,,3,2,2
 Italy,185852877142771765,43272245,real,player,,Tommaso Putzolu,,,3,2,2
 Italy,8590355539449811673,2000098009,real,player,,Tommaso Ricordi,,,3,2,
+Italy,3032294156322267,706011,real,player,yes,Tommaso Rocchi,1140,S.S. Lazio,297,1,1
 Italy,186512502515212322,43425826,real,player,,Tommaso Rossi,,,1,2,2
 Italy,187228568052902756,43592548,real,player,,Tommaso Rozzini,,,3,2,2
 Italy,186071104431132335,43323055,real,player,,Tommaso Satalino,,,3,2,2
@@ -14704,6 +14765,7 @@ Italy,26201697103451726,6100558,real,player,,Tord Grip,1140,S.S. Lazio,36,,
 Italy,159218165731403796,37070868,real,player,,Tyro Nimmermeer,,,3,2,2
 Italy,186656001667572389,43459237,real,player,,Tòfol Montiel,,,3,2,2
 Italy,51261703087743982,,created,player,yes,Ubaldo Passalacqua,1170,Siena FC,156,,
+Italy,3023638973275727095,,created,player,yes,Ugo Ferrante,1181,Lanerossi Vicenza,172,,
 Italy,2259064198210282482,,created,player,yes,Umberto Caligaris,1113,Brescia,216,,
 Italy,186507842475695077,43424741,real,player,,Umberto Calistore,,,1,2,2
 Italy,185595647256387138,43212354,real,player,,Umberto Otranto,,,2,2,2
@@ -14815,6 +14877,7 @@ Italy,186216978700407643,43357019,real,player,,Wilfried Gnoukouri,,,3,,
 Italy,400083715613352453,93151749,real,player,,Wilgot Marshage,,,3,2,2
 Italy,210615347884867979,49037707,real,player,,William Bianda,,,3,2,2
 Italy,241601146495073443,,created,staff,yes,William Garbutt,1132,Genoa,140,,
+Italy,3865472526907187431,,created,player,yes,William Jacques Vainqueur,846,FC Nantes,87,,
 Italy,1847758085853707365,,created,player,yes,William Negri,1111,Bologna FC 1909,175,,
 Italy,185777500466709415,43254695,real,player,,William Qoku,,,3,,
 Italy,186512523990048807,43425831,real,player,,William Rovida,,,3,2,2
@@ -16989,6 +17052,7 @@ Other Nations,60275051355055063,14033879,real,player,,Alan Vester,,,1,2,2
 Other Nations,940739571963801,219033,real,player,,Alasana Manneh,,,1,2,2
 Other Nations,262378671705434115,61089795,real,player,,Alassan Jones,,,1,2,2
 Other Nations,120476289402143884,28050572,real,player,,Alassane N'Diaye,,,1,2,2
+Other Nations,1940556419097837,451821,real,player,yes,Alban Bushi,61,Klubi i Futbollit Tirana,130,1,1
 Other Nations,47246628836858511,11000463,real,player,yes,Alban Hoxha,69,Futboll Klub Partizani Tirana,255,2,1
 Other Nations,206317301096316030,48036990,real,player,,Alban Lafont,,,1,2,2
 Other Nations,249649303465160376,58126008,real,player,,Albert Arzumanyan,,,1,2,2
@@ -21623,6 +21687,7 @@ Other Nations,185993747775146068,43305044,real,player,,Danilo Pezzella,,,1,2,2
 Other Nations,81990749606070823,19089959,real,player,,Danilo Pires,,,1,2,2
 Other Nations,185380722797877961,43162313,real,player,,Danilo Quaranta,,,1,2,2
 Other Nations,82610758200163852,19234316,real,player,,Danilo Quipapá,,,1,2,2
+Other Nations,257722459004050742,60005686,real,player,yes,Danilo Rinaldi,1301129,La Fiorita,165,2,2
 Other Nations,357139024805416973,83152909,real,player,,Danilo Rodrigues,,,1,,
 Other Nations,83055871430955744,19337952,real,player,,Danilo Santana,,,1,,
 Other Nations,83201685570688894,19371902,real,player,,Danilo Santos,,,1,2,2
@@ -22186,6 +22251,7 @@ Other Nations,69513083629270472,16184776,real,player,,Denis Omic,,,1,1,1
 Other Nations,279176885804455398,65000934,real,player,,Denis Onyango,,,3,2,2
 Other Nations,186052270999534990,43318670,real,player,,Denis Perpepaj,,,1,2,2
 Other Nations,249376074825594424,58062392,real,player,,Denis Poliakov,,,1,2,2
+Other Nations,73030837939172649,17003817,real,player,yes,Denis Polyakov,130875,FC BATE Borisov,89,2,2
 Other Nations,245553893233680887,57172471,real,player,,Denis Pop,,,1,2,2
 Other Nations,186370704169901867,43392811,real,player,,Denis Portanova,,,1,2,2
 Other Nations,60595142382798582,14108406,real,player,,Denis Rodríguez,,,1,2,2
@@ -23383,6 +23449,7 @@ Other Nations,60270395610505115,14032795,real,player,,Emmanuel Carreira,,,1,,
 Other Nations,4130762107301096,961768,real,player,,Emmanuel Culio,,,1,,
 Other Nations,186508727238958259,43424947,real,player,,Emmanuel Cuomo,,,1,2,2
 Other Nations,640568602543768,149144,real,player,,Emmanuel Cutajar,,,1,2,2
+Other Nations,2315174785357348199,,created,player,yes,Emmanuel Debattista,1250,Valletta FC,94,,
 Other Nations,408275807386631343,95059119,real,player,,Emmanuel Evaristus,,,1,2,2
 Other Nations,4105928606389842,955986,real,player,,Emmanuel Francés,,,1,1,1
 Other Nations,202147583635631144,47066152,real,player,,Emmanuel Galea,,,1,2,2
@@ -28200,6 +28267,7 @@ Other Nations,21989760114237330,5119890,real,player,,Joel Grant,,,1,2,
 Other Nations,2352635735010876750,,created,player,yes,Joel Isaac Solanilla Valdespino,1200249,CD FAS Santa Ana,34,,
 Other Nations,339440194718920463,79032079,real,player,,Joel Jiménez,,,1,2,2
 Other Nations,120725058202953421,28108493,real,player,,Joel Latibeaudiere,,,1,2,2
+Other Nations,2210095681755666,514578,real,player,yes,Joel Lindpere,746,FC Flora Tallinn,122,1,1
 Other Nations,288894369573002214,67263462,real,player,,Joel López,,,1,2,2
 Other Nations,60928431845045782,14186006,real,player,,Joel López Pissano,,,1,2,2
 Other Nations,262360933490497505,61085665,real,player,,Joel Macbeath,,,1,,
@@ -29254,6 +29322,8 @@ Other Nations,9895265349871537,2303921,real,player,,Justin Spiteri,,,1,3,1
 Other Nations,202076020890528530,47049490,real,player,,Justin Tonna,,,1,2,2
 Other Nations,202067194732733195,47047435,real,player,,Justin Vella,,,1,,
 Other Nations,262378396827527107,61089731,real,player,,Justin Watson,,,1,,
+Other Nations,3004832518893108277,,created,player,yes,Jusuf Hatunić,1104133,FK Borac Banja Luka,119,,
+Other Nations,6445180163619951,,created,player,yes,Jusuf Hatunić,1104133,FK Borac Banja Luka,213,,
 Other Nations,141939950382237090,33047970,real,player,,Juuso Kemppainen,,,1,3,1
 Other Nations,326603984872166552,76043416,real,player,,Jáder Obrian,,,1,2,2
 Other Nations,326668211813125890,76058370,real,player,,Jáder Quiñónes,,,1,2,2
@@ -30527,6 +30597,7 @@ Other Nations,60400455810192869,14063077,real,player,,Leonel Müller,,,1,2,2
 Other Nations,60928397485307406,14185998,real,player,,Leonel Rivas,,,1,2,2
 Other Nations,4085055065326422,951126,real,player,,Leonel Ríos,,,1,,
 Other Nations,2463606432832208819,,created,player,yes,Leonel Sánchez,404,Universidad de Chile,93,,
+Other Nations,22763507062726474,5300042,real,player,yes,Leonel Vielma,109188,Caracas Fútbol Club,160,1,1
 Other Nations,18898517531763738,4400154,real,player,yes,Leonel Álvarez,427,Atlético Nacional S.A.,246,1,1
 Other Nations,99121492958127737,23078521,real,player,,Leong Ka Hang,,,1,2,2
 Other Nations,245707876401212931,57208323,real,player,,Leonid Gherase,,,1,2,2
@@ -36350,7 +36421,6 @@ Other Nations,107523222085173197,25034701,real,player,,Petr Zavadil,,,1,2,2
 Other Nations,73189236333086009,17040697,real,player,,Petr Zgurskiy,,,1,2,
 Other Nations,107611466483257359,25055247,real,player,,Petr Řehor,,,1,,
 Other Nations,8616133894511700,2006100,real,player,yes,Petri Helin,816,Helsingin Jalkapalloklubi,136,1,1
-Other Nations,2192958762240636,510588,real,player,yes,Petri Pasanen,811,FC Lahti,180,1,1
 Other Nations,2586726442078739817,,created,staff,yes,Petri Pasanen,811,FC Lahti,125,,
 Other Nations,82205880223010256,19140048,real,player,,Petros,,,1,2,2
 Other Nations,154769889576737381,36035173,real,player,,Petros Mantalos,,,1,2,2
@@ -37272,6 +37342,7 @@ Other Nations,82243860618817627,19148891,real,player,,Rivaldinho,,,1,2,2
 Other Nations,279295568635773399,65028567,real,player,,Rivaldo Coetzee,,,2,2,2
 Other Nations,326639315273151674,76051642,real,player,,Rivaldo Correa,,,1,2,2
 Other Nations,176205147938095526,41025958,real,player,,Riyono,,,1,,
+Other Nations,1242016853571304498,,created,player,yes,Rizah Meskovic,1104133,FK Borac Banja Luka,136,,
 Other Nations,24186996663905778,5631474,real,player,,Rji Awada,,,1,,
 Other Nations,120340044449548450,28018850,real,player,,Roarie Deacon,,,1,3,3
 Other Nations,21906957439718467,5100611,real,player,,Rob Bartley,,,1,,
@@ -37400,6 +37471,7 @@ Other Nations,185282020154425604,43139332,real,player,,Roberto Ranieri,,,1,2,2
 Other Nations,186142688651071434,43339722,real,player,,Roberto Rea,,,1,,
 Other Nations,186406738945523697,43401201,real,player,,Roberto Regina,,,1,,
 Other Nations,1954462347931467688,,created,player,yes,Roberto Rojas,399,Colo Colo,38,,
+Other Nations,322206531065525538,75019554,real,player,yes,Roberto Rojas,399,Colo Colo,4,1,1
 Other Nations,77359817082197592,18011736,real,player,,Roberto Rosales,,,2,2,2
 Other Nations,219102113069426742,51013686,real,player,,Roberto Salcedo,,,1,,
 Other Nations,322255661196435921,75030993,real,player,,Roberto Saldías,,,1,,
@@ -37771,6 +37843,7 @@ Other Nations,77686526654545788,18087804,real,player,,Rubin Seigers,,,1,2,2
 Other Nations,309418708320339629,72042157,real,player,,Rubio Rubin,,,1,2,2
 Other Nations,219283536783019319,51055927,real,player,,Rubén Arzate,,,1,,
 Other Nations,219278043519846456,51054648,real,player,,Rubén Domínguez,,,1,2,2
+Other Nations,467364234185195438,,created,player,yes,Rubén Marcos,404,Universidad de Chile,51,,
 Other Nations,288547559553704058,67182714,real,player,,Rubén Palomeque,,,1,,
 Other Nations,288954464755421838,67277454,real,player,,Rubén Pulido,,,1,2,2
 Other Nations,287923114258393228,67037324,real,player,,Rubén Pérez,,,1,2,
@@ -38062,6 +38135,7 @@ Other Nations,185075157349532896,43091168,real,player,,Salvatore Roghi,,,1,2,2
 Other Nations,186512627069263935,43425855,real,player,,Salvatore Romano,,,1,2,2
 Other Nations,185217187623077389,43124237,real,player,,Salvatore Santeramo,,,1,2,2
 Other Nations,185581873296265659,43209147,real,player,,Salvatore Tazza,,,1,2,2
+Other Nations,2861786580105461101,,created,player,yes,Salvinu Schembri,1241,Floriana FC,154,,
 Other Nations,22038035546655610,5131130,real,player,,Sam Ashton,,,1,1,1
 Other Nations,386887548852404269,90079277,real,player,,Sam Baird,,,1,2,2
 Other Nations,382461224275592821,89048693,real,player,,Sam Barratt,,,1,2,2
@@ -38667,6 +38741,7 @@ Other Nations,22845296124963245,5319085,real,player,,Serhii Shevchuk,,,1,2,2
 Other Nations,305391811407181884,71104572,real,player,,Serhiy Buletsa,,,1,2,2
 Other Nations,305383565069971644,71102652,real,player,,Serhiy Melashenko,,,1,2,2
 Other Nations,365552376113968115,85111795,real,player,,Serhou Guirassy,,,1,2,2
+Other Nations,253557440237588774,59035942,real,player,yes,Serikzhan Muzhikov,59041139,FK Astana,226,2,2
 Other Nations,94662556694630168,22040344,real,player,,Serkan,,,1,2,2
 Other Nations,68807162804335552,16020416,real,player,,Serkan Aktas,,,1,2,2
 Other Nations,301150986467927866,70117178,real,player,,Serkan Asan,,,1,2,2
@@ -39540,6 +39615,7 @@ Other Nations,125152413571916149,29139317,real,player,,Tariq Issa,,,1,,
 Other Nations,120628936834846561,28086113,real,player,,Tariqe Fosu,,,1,2,2
 Other Nations,227892897514103650,53060450,real,player,,Tarjei Opsahl,,,1,,
 Other Nations,69008377727232705,16067265,real,player,,Tarkan Serbest,,,1,2,2
+Other Nations,32991069737399604,7681332,real,player,yes,Tarmo Kink,746,FC Flora Tallinn,139,1,1
 Other Nations,100389788210997243,23373819,real,player,,Taro Prasarnkarn,,,1,2,
 Other Nations,253581114097329838,59041454,real,player,yes,Taron Voskanyan,102,Pyunik Yerevan,53,2,2
 Other Nations,236573254054607391,55081503,real,player,,Tarzan,,,1,2,2
@@ -51657,7 +51733,7 @@ Ukraine,305327515746745794,71089602,real,player,,Dmytro Topalov,,,3,2,2
 Ukraine,305430921379388366,71113678,real,player,,Dmytro Yefimenko,,,3,2,2
 Ukraine,82778094421022269,19273277,real,player,,Dodo,8877820,Sporting Clube de Arcozelo,3,2,2
 Ukraine,103094354887721925,24003525,real,player,yes,Domagoj Vida,440,NK Osijek,131,2,2
-Ukraine,81796406630848870,19044710,real,staff,yes,Douglas Costa,1895,Shakhtar Donetsk,101,2,2
+Ukraine,81796406630848870,19044710,real,staff,yes,Douglas Costa,1895,Shakhtar Donetsk,298,2,2
 Ukraine,305157748574397275,71050075,real,player,,Eduard Sobol,,,3,2,2
 Ukraine,1521042084015537290,,created,player,yes,Eduard Son,1886,FC Dnipro,183,,
 Ukraine,3865475864096777200,,created,player,yes,EduardoAlves da Silva,432,GNK Dinamo Zagreb,124,,

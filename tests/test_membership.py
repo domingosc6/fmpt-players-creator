@@ -228,3 +228,24 @@ def test_same_kind_nationality_and_position():
     assert not M.same_kind(L, "BRA", "DC")
     assert M.same_kind(L, "POR", "PL")
     assert M.same_kind(L, "", "")            # unknown never blocks
+
+
+def test_player_attributes_beat_a_stray_n_change():
+    """The converter's staff test fires on any N change; NEUI or Npaf on a record
+    with a player's attributes and no staff ability is still a player (user,
+    2026-12-12: Alexis Sanchez, Dzeko, Vidal, Douglas Costa, Bravo, Ingesson,
+    Simplicio). A real coach with staff attributes stays staff."""
+    from xmlkit import Changes
+    ch = Changes()
+    for p in F.ATTRIBUTES[:25]:
+        ch.set_int(1, p, 12)
+        ch.set_int(2, p, 12)
+        ch.set_int(3, p, 12)
+    ch.set_int(1, "NEUI", 1)
+    ch.set_int(2, "NEUI", 1)
+    ch.set_int(2, "NDmo", 15)             # a coach who also has player attributes
+    for p in F.ATTRIBUTES[:5]:
+        ch.set_int(4, p, 12)              # too few attributes to call him a player
+    ch.set_int(4, "Npaf", 2)
+    staff = {"1", "2", "4"}
+    assert F.players_typed_as_staff(ch.recs, staff) == {"1"}

@@ -1,4 +1,4 @@
-# Handoff - FM27 conversion of FMPT Legends (2026-12-11)
+# Handoff - FM27 conversion of FMPT Legends (2026-12-12)
 
 Read this first, then `CLAUDE.md` (§2 for how the user wants the work done, §5g
 to §5j for the FM27 rules) and `README.md` (every command). The older handoff
@@ -27,9 +27,58 @@ uniform +1 year, `convert_edition.py --offset 1 --from-season 2025`) into
 | Spain | done | written; statuses refreshed and 89 rows added 2026-12-10 | done (2026-12-08) |
 | Italy | done | written 2026-12-10 (803 rows, 2768-3570) | not started |
 | England | done | written 2026-12-10 (48 rows reclaimed, 1037 added, 3571-4607) | not started |
-| Germany, Argentina, Brazil, France, Netherlands, then the rest | converted only | - | - |
+| the other 29 (Germany, Argentina, Brazil, France, Netherlands, ...) | Part 1 run 2026-12-11; probe built, not yet checked by the user | - | plans only (dry) |
 
 The Staff tab was not redone for Spain, Italy or England.
+
+## Stopped here (2026-12-12, night)
+
+The queue was stopped by the user between steps; no file is half-written. To
+finish, one writer at a time:
+
+1. `fm27_purple.py Ukraine --only 81796406630848870` (Douglas Costa), then
+   `fm27_finish.py Ukraine`.
+2. `fm27_purple.py "Other Nations" --only 1940556419097837,257722459004050742,2210095681755666,22763507062726474,322206531065525538,253557440237588774`
+   (Bushi, Rinaldi, Lindpere, Vielma, Rojas, Muzhikov), then
+   `fm27_finish.py "Other Nations"`.
+3. `legends_index.py "../FM 27 converted files"`.
+4. `fm27_part2.py parked` (dry): show the user `work/part2/<Country>/parked_plan.txt`
+   before any write.
+5. The whole test suite (`py -X utf8 -m pytest -W ignore`), then commit and push.
+
+## Done 2026-12-12
+
+- **Probe for the 29 other countries**: `creator/out/fm27_probe/probe_other_countries.xml`
+  (25 players, one per kind of fix) and `.md` (what to check per player, and the
+  doubts). Not yet checked by the user.
+- **Players the converter's staff test caught**: any N change (NEUI, Npaf/Npdf/Npsf)
+  made a record staff. `fm27_fix.players_typed_as_staff` makes a record with 20+
+  player attributes and no staff ability, reputation or attribute a player:
+  Alexis Sánchez (England), Daniel Bravo (France), Džeko and Vidal (Germany),
+  Ingesson and Simplício (Italy), Douglas Costa (Ukraine). All purple now. The same
+  test in the converter also left created careers unrebuilt (Toulalan, Burgnich,
+  Van de Korput and others, "created career never rebuilt") - not changed there,
+  because it also drives the staff shift by edition.
+- **Other Nations, Avulsos country tab = his own sheet**: a listing at another
+  club in his own country's Avulsos tab moves him there (yellow) instead of the
+  senior-team drop. 14 moved (Debattista to Valletta, Schembri to Floriana,
+  Hatunić and Meskovic to Borac, Kink and Lindpere to Flora Tallinn, ...).
+- **Jorge (France)**: date of birth set to 28/3/1996 by a "dob" decision.
+- **Parked players**: `fm27_part2.py parked` finds the current players our files
+  parked at a dummy club when their club became a legend club - Sporting Clube de
+  Arcozelo (8877820, 193 players in 12 files) and 2000005223, "Unknown Club
+  (Portugal)" in the name index, taken to be Infesta (160: Spain 152, Portugal 8) -
+  and runs each through the Part 2 check, judged at his FM27 club.
+- Reruns: England, France, Germany, Italy, Ukraine, Other Nations (fix, purple
+  without the creator, finish); creator for Sánchez, Vidal and Džeko.
+
+## Done 2026-12-11
+
+- Test suite (`tests/`, README "Tests"), pre-commit hook and GitHub workflow; it
+  found the A. Madrid / R. Madrid initials bug.
+- The 29 other countries rerun after the club, spelling and own-sheet fixes.
+- Built a season or two ahead: Jorge and Daniel Bravo -1, Ingesson and Simplício
+  -2 ("shift" decisions, `fm27_finish.shift_record`).
 
 ## Done 2026-12-10/11
 
@@ -63,18 +112,30 @@ The Staff tab was not redone for Spain, Italy or England.
 
 ## Next steps, in order
 
-1. **The user checks Spain, Italy and England in the FM27 editor.** Wait for
-   their findings, then ask about the doubtful cases before changing anything.
-2. **Part 2 for Italy, then England** (`fm27_part2.py clubs/plan`; show the user
-   `plan.txt` before `xml/youth/pfs`).
-3. **Next country: Germany**, then Argentina, Brazil, France, Netherlands and
-   the rest, biggest first. Full Part 1 then Part 2 each. Re-export that
-   country's squad sheet first.
-4. After every country: the delete-later run (`legends/part2_delete_later.json`)
+1. **Finish the stopped queue** (top of this file).
+2. **The user checks the probe of the 29 countries** and the doubt list in
+   `creator/out/fm27_probe/probe_other_countries.md`; ask about each doubt before
+   changing anything. Then the Comparativo rows for those countries.
+3. **The parked plans**: show them, then `xml/youth/pfs --plan
+   work/part2/<Country>/parked_plan.json` per file once the user agrees.
+4. **The user checks Spain, Italy and England in the FM27 editor.**
+5. **Part 2 for Italy, then England, then the 29** (`fm27_part2.py clubs/plan`;
+   show the user `plan.txt` before `xml/youth/pfs`).
+6. After every country: the delete-later run (`legends/part2_delete_later.json`)
    and the creator on all the Part 2 players-for-script rows.
-5. The Staff tab of the Comparativo for Spain, Italy and England.
+7. The Staff tab of the Comparativo for Spain, Italy and England.
 
 ## Open questions and doubts to raise with the user
+
+- **Parked players**: confirm 2000005223 is Infesta (open one in the editor);
+  Part 2 skips players with more than 5 changes (six in Belgium have 8); Younousse
+  Sankharé (France) is a legend parked at Arcozelo.
+- Jusuf Hatunić has two records in Other Nations, both now at Borac Banja Luka.
+- Armando Sá (Other Nations) is still dropped: his listing is the Portugal sheet's
+  "Folha4" tab, which looks like a scratch tab.
+- The rest of the probe's doubt list: 9 same-name rows on his own club's sheet,
+  44 held at another club, the remaining senior-team drops, Daniel Chima Chukwu
+  (Norway) at the Arcozelo id.
 
 - Settled 2026-12-10: Valdés back at Barcelona (row 28 purple), Samu Aghehowa
   and Gaizka Larrazabal belong to the Portugal file (row 1147 green again, Spain

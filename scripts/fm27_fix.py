@@ -850,6 +850,27 @@ def negative_pa(pa):
     return min(NEG_PA, key=lambda cm: (abs(cm[1] - (pa - 5)), cm[0]))[0]
 
 
+STAFF_ONLY = ("ND", "Ncra", "Npta", "Ncrr", "Nwrr", "Nhmr")
+
+
+def players_typed_as_staff(changes, staff):
+    """Ids the converter's staff test caught for an N change a player can carry too
+    (NEUI, Npaf/Npdf/Npsf), while the record holds a player's attributes (20 or more)
+    and no staff ability, reputation or attribute: they are players (user,
+    2026-12-12: Alexis Sanchez, Dzeko, Vidal, Douglas Costa, Daniel Bravo, Ingesson,
+    Simplicio)."""
+    pd, staffish = defaultdict(set), set()
+    for rec in changes:
+        u, p = c.rec_uid(rec), c.rec_prop(rec)
+        if u not in staff:
+            continue
+        if p in ATTRIBUTES:
+            pd[u].add(p)
+        if p.startswith(STAFF_ONLY):
+            staffish.add(u)
+    return {u for u, ps in pd.items() if len(ps) >= 20 and u not in staffish}
+
+
 def last_int(rs, prop):
     v = None
     for r in rs:
@@ -1699,6 +1720,7 @@ def main(argv=None):
                                        "FMPT Legends - %s - Squads.xml" % country)
 
     tree, changes, created, recs, staff, names = scan(src, decisions(country).get("move"))
+    staff -= players_typed_as_staff(changes, staff)
     fm26, fm27, fm24, fm17 = Edition(26), Edition(27), Edition(24), Edition(17)
     namer = fm_names.Names()
     by_sheet = sheet_clubs(country)
@@ -2412,8 +2434,17 @@ def main(argv=None):
         hit = next((x for x in v["other"] if not x["youth"] and (x.get("club") or "").strip()
                     and "livre" not in M.fold(x.get("tab") or "")
                     and sheet_nation_hits(x.get("nation"), terms)), None)
-        if hit and hit["sheet"] == OWN_SHEET.get(country):
-            cid = resolve(hit["club"], SHEET_NATION.get(hit["sheet"]))
+        # the Other Nations file has no sheet of its own: a player's own country's
+        # tab in the Avulsos sheets is his home sheet (user, 2026-12-12: Debattista,
+        # Schembri, Kink, Lindpere, Hatunic, Meskovic were dropped instead of moved)
+        home_tab = None
+        if hit and country == "Other Nations" and (hit.get("sheet") or "").startswith("Avulsos"):
+            for nid in players[uid].get("nation_ids_loose") or ():
+                if nid and sheet_nation_hits(hit.get("tab"), nation_terms({nid})):
+                    home_tab = (namer.entry("nation", nid) or {}).get("n")
+                    break
+        if hit and (hit["sheet"] == OWN_SHEET.get(country) or home_tab):
+            cid = resolve(hit["club"], home_tab or SHEET_NATION.get(hit["sheet"]))
             if cid:
                 was = players[uid]["club"]
                 where = "%s / %s: %s" % (hit["sheet"], hit["tab"], hit["name"])

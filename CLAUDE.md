@@ -1326,8 +1326,9 @@ Facts learned on the way (2026-11-16/17):
 ## 5j. FM27 per country - the full run, and the rules settled on the way (2026-12-10)
 
 Done: Portugal (Part 1 + Part 2), Spain (Part 1 + Part 2), Italy and England
-(Part 1, Comparativo written 2026-12-10; Part 2 not yet). Every other country:
-nothing yet. Commands for each step are in `README.md` (Runbook §7-§9).
+(Part 1, Comparativo written 2026-12-10; Part 2 not yet). The other 29: Part 1
+run 2026-12-11/12, probe built, no Comparativo yet. Where the work stopped is in
+`HANDOFF.md`. Commands for each step are in `README.md` (Runbook §7-§9).
 
 **Order for one country.** (1) squad sheets exported to `work/squad_sheets/`
 (`.xlsx`, Drive), `fm27_sheets.py`, `xlsx_to_dump.py` + `fm27_sheet_clubs.py`;
@@ -1451,6 +1452,27 @@ has seen the probe.
   `"dob": {uid: {"date": "28/3/1996"}}` sets a date of birth that does not fit the
   career on every `Pdob` change of the record (Jorge, France: 2007 against youth
   seasons from 2009 - created records are not covered by the converter's age guard).
+
+**Rules settled 2026-12-12 (user):**
+- *A player the staff test caught.* The converter's `detect_staff` calls any id
+  with an N change staff, and NEUI or Npaf/Npdf/Npsf sit on players too.
+  `fm27_fix.players_typed_as_staff` takes back a record with 20 or more player
+  attributes and no staff ability, reputation or attribute (`ND**`, `Ncra`, `Npta`,
+  `Ncrr`, `Nwrr`, `Nhmr`): Alexis Sanchez, Daniel Bravo, Dzeko, Vidal, Ingesson,
+  Simplicio, Douglas Costa. The converter is NOT changed: the same test drives its
+  staff shift by edition, which the "shift" decisions already make up for. It is
+  also why some created careers were never rebuilt (Toulalan, Burgnich).
+- *Other Nations has no sheet of its own*, so a player's own country's tab in an
+  Avulsos sheet (Malta, Estónia, Bósnia) counts as his own sheet: a listing at
+  another club there moves him (yellow) instead of the senior-team drop. 14 moved
+  (Debattista to Valletta, Hatunic to Borac). A listing in another country's sheet
+  still drops (Armando Sa, Portugal / Folha4).
+- *Parked players* (`fm27_part2.py parked`): our files once moved the current
+  players of a club that became a legend club to a dummy club - Sporting Clube de
+  Arcozelo (8877820) and 2000005223, "Unknown Club (Portugal)" in the name index,
+  taken to be Infesta. They go through the Part 2 check judged at the club FM27
+  has them at (a free agent: club 0, matching none), one dry plan per file in
+  `work/part2/<Country>/parked_*`.
 
 **`fm27_finish.py`, the last step** (user's check of ten Spain players,
 2026-12-10). Runs after `fm27_purple.py` on every kept player:

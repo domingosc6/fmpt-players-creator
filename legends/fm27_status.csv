@@ -849,7 +849,7 @@ Denmark,3865475675118216132,5640732,Zdeněk Pospěch,recreated,player,purple,"re
 England,1549016520274377872,,,created,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 England,2047158891827592794,,,created,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 England,2140529681251335153,,,created,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
-England,120284635076449853,28005949,Aaron Cresswell,real,player,dropped,moved to a senior team: Inglaterra /  Premier League Histórica has him at West Ham United (ENG) - changes dropped - every change dropped
+England,120284635076449853,28005949,Aaron Cresswell,real,player,purple,"profile from FM18 - redo by hand; PA 137 -> -75; club set to West Ham United, where his own country's squad sheet lists him (Inglaterra /  Premier League Histórica: Aaron Cresswell); the file had Tranmere Rovers"
 England,8639584415953320,2011560,Aaron Hughes,real,player,purple,profile from FM21 - redo by hand
 England,21945839778658208,5109664,Aaron Lennon,real,player,blue,"staff in FM27: made a player first, retirements cleared, 30 attribute(s) and positions from FM17; from FM26: height 165 (FM17); body type not copied yet; profile from FM19, its empty attributes filled from FM24 - check it"
 England,497116694823968,115744,Aaron Mokoena,real,player,purple,profile from FM21 - redo by hand; the squad sheets list him at another club (Países Baixos / Países Baixos - CJ: Aaron Mokoena at AFC Ajax) - kept until you decide
@@ -863,7 +863,7 @@ England,3865473390195614128,90019005,Adam Priestley,recreated,player,blue,"recre
 England,125163198234798916,29141828,Ademola Lookman,real,player,dropped,moved to a senior team: Itália / Serie A - Atual has him at Atalanta (NGA/ENG) - changes dropped - every change dropped
 England,77541734717029324,18054092,Adnan Januzaj,real,player,green,
 England,3865473153972412793,12009828,Ahmed Elmohamady,recreated,player,purple,"recreated as new player 3865473153972412793 (already missing in FM26); from FM17: height 182, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; reputations from CA 135; profile from FM17 - redo by hand"
-England,51693762530223924,12035892,Ahmed Hegazy,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+England,51693762530223924,12035892,Ahmed Hegazy,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM26; from FM26: height 193, home-grown 1 club(s), 1 nation(s); body type not copied yet; PA 127 -> -7; the squad sheet spells him Ahmed Hegazi"
 England,22354136549780216,5204728,Aiden McGeady,real,player,blue,"staff in FM27: made a player first, retirements cleared, 29 attribute(s) and positions from FM24; from FM26: height 180 (FM24); body type not copied yet; profile from FM18, its empty attributes filled from FM24 - check it"
 England,1965904733426842829,,Alan Anthony Hudson,created,player,green,
 England,1470849940848278647,,Alan David Hansen,created,player,green,
@@ -900,7 +900,7 @@ England,2890458725211602269,,Alexander Russell Elder,created,player,green,
 England,2786548408166022471,,Alexander Young,created,player,green,
 England,146079083380800039,34011687,Alexandre Lacazette,real,player,purple,profile from FM17 - redo by hand
 England,60804642297611648,14157184,Alexis Mac Allister,real,player,green,
-England,322123668261464517,75000261,Alexis Sánchez,real,staff,green,
+England,322123668261464517,75000261,Alexis Sánchez,real,player,purple,"history: FM26's rows with the file's FM26 edits, +1 (15 seasons); contract joined date set to 10/8/2025, the career's open spell; profile from FM18 - redo by hand; PA 170 -> -9"
 England,589573023172181898,,Alf Charles,created,player,green,
 England,1168819405277789587,,Alf Sherwood,created,player,green,
 England,925486847191180489,,Alfred John Kelsey,created,player,green,
@@ -950,7 +950,7 @@ England,167508165579185098,39001034,Aron Einar Gunnarsson,real,player,purple,pro
 England,8676637098824539,2020187,Arsène Wenger,real,staff,red,gone from FM27 and FM26; staff are not recreated
 England,3186231261503585469,,Arthur Dickinson,created,staff,green,
 England,423475801546718622,,Arthur Riley,created,player,green,
-England,3865473020828426586,2020072,Asa Hartford,recreated,player,dropped,moved to a senior team: Inglaterra /  Premier League Histórica has him at West Bromwich Albion (SCO) - changes dropped - every change dropped
+England,3865473020828426586,2020072,Asa Hartford,recreated,player,purple,"recreated as new player 3865473020828426586; from FM26: nationality, birth city, personality, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM16 - redo by hand; club set to West Bromwich Albion, where his own country's squad sheet lists him (Inglaterra /  Premier League Histórica: Asa Hartford); the file had Manchester City"
 England,3265503150847991341,,Ashley Cole,created,player,green,
 England,21952428258491806,5111198,Ashley Williams,real,player,purple,profile from FM21 - redo by hand
 England,21960807739688253,5113149,Ashley Young,real,player,purple,profile from FM16 - redo by hand; PA 149 -> -8
@@ -960,8 +960,8 @@ England,1864446202841833003,,Augustine Azuka Muhammed Yavuz Okocha,created,playe
 England,288501715072775880,67172040,Ayoze Pérez,real,player,green,PA 144 -> -75
 England,56338984410294274,13117442,Baba Rahman,real,player,purple,profile from FM15 - redo by hand; PA 148 -> -8
 England,146031765726088990,34000670,Bakary Sako,real,player,purple,profile from FM18 - redo by hand; PA 127 -> -7
-England,3152626255082316,734028,Baltemar José de Oliveira Brito,real,player,dropped,moved to a senior team: Inglaterra / Premier League Atual has him at Chelsea (BRA) - changes dropped - every change dropped
-England,124599178834389579,29010507,Barry Bannan,real,player,dropped,moved to a senior team: Inglaterra /  Premier League Histórica has him at Sheffield Wednesday (SCO) - changes dropped - every change dropped
+England,3152626255082316,734028,Baltemar José de Oliveira Brito,real,player,purple,"history: FM26's rows with the file's FM26 edits, +1 (40 seasons); contract joined date set to 1/7/2025, the career's open spell; profile from FM16 - redo by hand; club set to Chelsea, where his own country's squad sheet lists him (Inglaterra / Premier League Atual: Baltemar Brito); the file had Rio Ave Futebol Clube"
+England,124599178834389579,29010507,Barry Bannan,real,player,yellow,"club set to Aston Villa (his open club spell); PA 126 -> -7; club set to Sheffield Wednesday, where his own country's squad sheet lists him (Inglaterra /  Premier League Histórica: Barry Bannan); the file had Aston Villa"
 England,3865473093842870635,890618,Bastian Schweinsteiger,recreated,player,purple,"recreated as new player 3865473093842870635 (already missing in FM26); from FM17: height 183, nationality, birth city, personality, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM17 - redo by hand"
 England,120472776118894938,28049754,Ben Davies,real,player,green,PA 145 -> -75
 England,21923286905381661,5104413,Ben Foster,real,player,blue,"staff in FM27: made a player first, retirements cleared, 23 attribute(s) and positions from FM24; from FM26: height 193 (FM24); body type not copied yet; reputations from CA 147; profile from FM18, its empty attributes filled from FM24 - check it"
@@ -973,7 +973,7 @@ England,77499115756541193,18044169,Benito Raman,real,player,green,"empty career,
 England,365396941247489685,85075605,Benjamin Mendy,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 England,3077143404417031722,,Benjamin Mwaruwari,created,player,green,
 England,2584333362212464,601712,Benni McCarthy,real,player,purple,profile from FM19 - redo by hand
-England,236402009413508704,55041632,Bernardo Silva,real,player,dropped,moved to a senior team: Inglaterra / Premier League Atual has him at Manchester City (POR) - changes dropped - every change dropped
+England,236402009413508704,55041632,Bernardo Silva,real,player,yellow,"club set to Manchester City, where his own country's squad sheet lists him (Inglaterra / Premier League Atual: Bernardo Silva); the file had AS Monaco"
 England,947499052799386817,,Bernhard Carl Trautmann,created,player,green,
 England,228007577435900847,53087151,Bersant Celina,real,player,green,
 England,1915928021524184263,,Bert Frederick Williams,created,player,green,
@@ -987,7 +987,6 @@ England,47287589939970,11010,Boudewijn Zenden,real,player,purple,profile from FM
 England,5155902081618244,1200452,Brad Friedel,real,player,purple,profile from FM17 - redo by hand
 England,120718641521811703,28106999,Brahim Díaz,real,player,green,club set to Manchester City (his open club spell)
 England,3865473106727772526,5743241,Branislav Ivanović,recreated,player,purple,"recreated as new player 3865473106727772526 (already missing in FM26); from FM17: height 185, nationality, birth city, personality, skin tone; hair colour, hair length and preferred moves not copied yet; reputations from CA 153; profile from FM19 - redo by hand"
-England,3238061744554240,753920,Brede Hangeland,real,player,purple,profile from FM20 - redo by hand
 England,476093853998563197,,Brede Hangeland,created,player,dropped,"removed by you: Brede Hangeland (created, Fulham): the real record is kept - user, 2026-12-11 (Comparativo duplicate cleanup) - every change dropped"
 England,124999435426731603,29103699,Brendan Galloway,real,player,green,
 England,3472224440730418165,,Brett Michael Emerton,created,player,green,
@@ -1034,7 +1033,7 @@ England,445542727521592,103736,Chris Hughton,real,player,purple,profile from FM1
 England,1386397127028669839,,Chris Nicholl,created,player,green,
 England,128944118075890174,30022142,Chris Smalling,real,player,green,
 England,21939951378494021,5108293,Chris Wood,real,player,purple,profile from FM18 - redo by hand
-England,116009987269731960,27010680,Christian Eriksen,real,player,purple,profile from FM19 - redo by hand; his surname is on his club's squad sheet (Inglaterra / Premier League Atual: Cristian Eriksen) - the same player under another name? - kept until you decide
+England,116009987269731960,27010680,Christian Eriksen,real,player,purple,profile from FM19 - redo by hand; the squad sheet spells him Cristian Eriksen
 England,24068644545069646,5603918,Christian Fuchs,real,player,blue,"staff in FM27: made a player first, retirements cleared, 36 attribute(s) and positions from FM17; from FM26: height 186 (FM17); body type not copied yet; reputations from CA 143; profile from FM18, its empty attributes filled from FM24 - check it; club set to Leicester City (his open club spell)"
 England,41781441865216,9728,Christian Ziege,real,player,purple,profile from FM17 - redo by hand
 England,22351155842476098,5204034,Christophe Berra,real,player,blue,"staff in FM27: made a player first, retirements cleared, 26 attribute(s) and positions from FM17; from FM26: height 191 (FM17); body type not copied yet; profile from FM19, its empty attributes filled from FM24 - check it"
@@ -1074,7 +1073,7 @@ England,21960064710345872,5112976,Curtis Davies,real,player,blue,"staff in FM27:
 England,8651764943207612,2014396,Curtis Fleming,real,player,purple,profile from FM18 - redo by hand
 England,2867578261899738204,,Cyril Barry Knowles,created,player,green,
 England,120464830429395488,28047904,Cyrus Christie,real,player,green,PA 135 -> -75
-England,158937979244816704,37005632,Daley Blind,real,player,green,
+England,158937979244816704,37005632,Daley Blind,real,player,green,the squad sheet spells him Danny Blind
 England,8651726288501939,2014387,Damien Duff,real,player,purple,profile from FM17 - redo by hand
 England,3934812935655047027,,Damien Francis,created,player,green,
 England,8639601595822508,2011564,Damien Johnson,real,player,purple,profile from FM17 - redo by hand
@@ -1120,7 +1119,7 @@ England,3249251152908280817,,David James Webb,created,player,green,
 England,3166219935129697334,,David John Nish,created,player,green,
 England,9079852923634196,2114068,David Luiz,real,player,purple,profile from FM18 - redo by hand
 England,1021643662161509699,,David Michael Bentley,created,player,green,
-England,21912845839882654,5101982,David Mulligan,real,player,purple,profile from FM20 - redo by hand; his surname is on his club's squad sheet (Inglaterra / League One Atual: Dave Mulligan) - the same player under another name? - kept until you decide
+England,21912845839882654,5101982,David Mulligan,real,player,purple,profile from FM20 - redo by hand; the squad sheet spells him Dave Mulligan
 England,21925322719880439,5104887,David Nugent,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 England,3865473050893197665,8835677,David Ospina,recreated,player,purple,"recreated as new player 3865473050893197665; from FM26: height 183, home-grown 1 club(s), 1 nation(s), body type, nationality, birth city, personality, ethnicity, skin tone, 4 language(s); hair colour, hair length and preferred moves not copied yet; reputations from CA 143; profile from FM16 - redo by hand"
 England,3865472986468688210,2005209,David Platt,recreated,player,purple,"recreated as new player 3865472986468688210 (already missing in FM26); from FM24: nationality, birth city, personality, 1 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM15 - redo by hand"
@@ -1136,7 +1135,7 @@ England,158992787322493721,37018393,Davy Klaassen,real,player,green,
 England,156809273193339188,36510004,Dayle Coleing,real,player,green,born 23/10/2006: FM26's date moved by the career's +10; PA 75 -> -45
 England,4052406060641320500,,Dean Constantine Sturridge,created,player,green,
 England,125092357044202198,29125334,Dean Henderson,real,player,green,
-England,21957689593430631,5112423,Dean Marney,real,player,dropped,moved to a senior team: Inglaterra / Premier League Atual has him at Hull City (ENG) - changes dropped - every change dropped
+England,21957689593430631,5112423,Dean Marney,real,player,yellow,"staff in FM27: made a player first, retirements cleared, 10 attribute(s) and positions from FM17; from FM26: height 183 (FM17); body type not copied yet; profile from FM19, its empty attributes filled from FM24 - check it; club set to Hull City, where his own country's squad sheet lists him (Inglaterra / Premier League Atual: Dean Marney); the file had Burnley"
 England,21912085630671085,5101805,Dean Whitehead,real,player,purple,profile from FM18 - redo by hand
 England,309404187035908472,72038776,DeAndre Yedlin,real,player,green,PA 142 -> -75
 England,120716459678424827,28106491,Declan Rice,real,player,green,club set to West Ham United (his open club spell)
@@ -1208,7 +1207,7 @@ England,4162865696093814661,,Fitzroy Simpson,created,player,green,
 England,1228023871595773252,,Florent Johan Malouda,created,player,green,
 England,365346011525281859,85063747,Florian Lejeune,real,player,green,"his move opened on 1/7/2027: career read a year late, moved into 2026/2027"
 England,1392574642915015821,,Francis Brennan,created,player,green,
-England,3321162190297922685,,Francis Henry Lee,created,player,orange,his surname is on his club's squad sheet (Inglaterra / Premier League Atual: Francis Lee) - the same player under another name? - kept until you decide
+England,3321162190297922685,,Francis Henry Lee,created,player,green,the squad sheet spells him Francis Lee
 England,1285755297275214987,,Francis Hudspeth,created,player,green,
 England,458388974706919,106727,Francis Jeffers,real,player,purple,profile from FM17 - redo by hand; club set to Everton (his open club spell)
 England,986072201850158467,,Francis Michael Munro,created,player,green,
@@ -1222,9 +1221,9 @@ England,17181067483875863,4000279,Frank Sinclair,real,player,purple,profile from
 England,82288833221384514,19159362,Fred,real,player,orange,PA 160 -> -85; the squad sheets list him at another club (Brasil / Brasileirão Série A - Atual: Fred at Fluminense) - kept until you decide
 England,3288676148592671961,,Fred Everiss,created,staff,green,
 England,3903974628001480020,,Fred Tunstall,created,player,green,
-England,2387558002427477877,,Frederick Charles Keenor,created,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+England,2387558002427477877,,Frederick Charles Keenor,created,player,green,the squad sheet spells him Fred Kennor
 England,1462585371503787193,,Frederick Spiksley,created,player,green,
-England,3865473059483132259,7120,Fredrik Ljungberg,recreated,player,purple,"recreated as new player 3865473059483132259; from FM26: nationality, birth city, personality, skin tone, 5 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM16 - redo by hand; his surname is on his club's squad sheet (Inglaterra / Premier League Atual: Freddie Ljungberg) - the same player under another name? - kept until you decide"
+England,3865473059483132259,7120,Fredrik Ljungberg,recreated,player,purple,"recreated as new player 3865473059483132259; from FM26: nationality, birth city, personality, skin tone, 5 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM16 - redo by hand; the squad sheet spells him Freddie Ljungberg"
 England,365487513517848821,85096693,Frédéric Guilbert,real,player,purple,profile from FM19 - redo by hand
 England,3865473141087510902,2107501,Fábio,recreated,player,blue,"recreated as new player 3865473141087510902 (already missing in FM26); from FM24: height 172, home-grown 2 club(s), 2 nation(s), nationality, birth city, personality, ethnicity, skin tone, 2 language(s); hair colour, hair length and preferred moves not copied yet; history from FM24's database, +20 (as his date of birth): 1 season(s); contract joined date set to 1/1/2025, the career's open spell; PA 135 -> -75"
 England,120783907844856915,28122195,Fábio Carvalho,real,player,green,
@@ -1238,7 +1237,7 @@ England,2850317978043055671,,Gareth Sprake,created,player,green,
 England,3963126021408586836,,Garry Birtles,created,player,green,
 England,4107337893493242878,,Gary Andrew Pallister,created,player,green,
 England,2036341978037910534,,Gary Andrew Speed,created,player,green,
-England,21958376788198151,5112583,Gary Cahill,real,player,dropped,moved to a senior team: Inglaterra /  Premier League Histórica has him at Bolton Wanderers (ENG) - changes dropped - every change dropped
+England,21958376788198151,5112583,Gary Cahill,real,player,yellow,"staff in FM27: made a player first, retirements cleared, 33 attribute(s) and positions from FM17; from FM26: height 193 (FM17); body type not copied yet; reputations from CA 149; profile from FM19, its empty attributes filled from FM24 - check it; club set to Bolton Wanderers, where his own country's squad sheet lists him (Inglaterra /  Premier League Histórica: Gary Cahill); the file had Chelsea"
 England,1067750410961976886,,Gary Kelly,created,player,green,
 England,2916407989985779246,,Gary Lineker,created,player,green,
 England,2915100408582667376,,Gary McAllister,created,player,green,
@@ -1266,7 +1265,7 @@ England,8629276494440520,2009160,Gianluca Festa,real,player,purple,profile from 
 England,3865473377310712237,85059100,Giannelli Imbula,recreated,player,purple,"recreated as new player 3865473377310712237; from FM26: height 186, home-grown 1 club(s), 1 nation(s), body type, birth city, personality, ethnicity, skin tone, 3 language(s); hair colour, hair length and preferred moves not copied yet; reputations from CA 120; profile from FM19 - redo by hand"
 England,1075546274907078535,,Gilbert Saint Elmo Heron,created,player,orange,club spells open after 2026 and do not match his playing history - fix by hand
 England,3301464349292002619,,Gilberto Aparecido da Silva,created,player,green,
-England,21956225009582354,5112082,Glen Johnson,real,player,dropped,moved to a senior team: Inglaterra / Championship Atual has him at Portsmouth (ENG) - changes dropped - every change dropped
+England,21956225009582354,5112082,Glen Johnson,real,player,yellow,"staff in FM27: made a player first, retirements cleared, 8 attribute(s) and positions from FM17; from FM26: height 182 (FM17); body type not copied yet; profile from FM15, its empty attributes filled from FM24 - check it; PA 145 -> -75; club set to Portsmouth, where his own country's squad sheet lists him (Inglaterra / Championship Atual: Glen Johnson); the file had West Ham United"
 England,569344474445675902,,Glenn Hoddle,created,player,green,
 England,3650795216894049,850017,Glenn Loovens,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM17; from FM26: height 190 (FM17); body type not copied yet"
 England,21939100974969215,5108095,Glenn Whelan,real,player,blue,"staff in FM27: made a player first, retirements cleared, 38 attribute(s) and positions from FM17; from FM26: height 181 (FM17); body type not copied yet; profile from FM16, its empty attributes filled from FM24 - check it"
@@ -1324,7 +1323,7 @@ England,120550240149063630,28067790,Isaac Hayden,real,player,green,
 England,365675298078008255,85140415,Issa Diop,real,player,green,"empty career, birth date still in FM18's frame: moved +8 (born 9/1/2010)"
 England,3381732250057604244,,Ivor John Allchurch,created,player,green,
 England,2326698629289114615,,Iván Campo Ramos,created,player,green,
-England,390858667025275875,91003875,İlkay Gündoğan,real,player,dropped,moved to a senior team: Inglaterra / Premier League Atual has him at Manchester City (GER) - changes dropped - every change dropped
+England,390858667025275875,91003875,İlkay Gündoğan,real,player,purple,"profile from FM16 - redo by hand; club set to Manchester City, where his own country's squad sheet lists him (Inglaterra / Premier League Atual: Ilkay Gundogan); the file had VfL Bochum 1848"
 England,120550283098736600,28067800,Jack Grealish,real,player,green,club set to Aston Villa (his open club spell)
 England,309434827332605270,72045910,Jack Harrison,real,player,green,"his move opened on 14/1/2027: career read a year late, moved into 2026/2027; PA 138 -> -75"
 England,4084791342413807181,,Jack Hayward,created,staff,green,
@@ -1383,7 +1382,7 @@ England,124588218077847635,29007955,Joe Allen,real,player,blue,"staff in FM27: m
 England,3865472969288819022,104062,Joe Cole,recreated,player,purple,"recreated as new player 3865472969288819022; from FM26: nationality, birth city, personality, skin tone, 1 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM19 - redo by hand"
 England,125051408825992600,29115800,Joe Gomez,real,player,green,
 England,21986547478699174,5119142,Joe Hart,real,player,blue,"staff in FM27: made a player first, retirements cleared, 29 attribute(s) and positions from FM24; from FM26: height 196 (FM24); body type not copied yet; reputations from CA 158; profile from FM19, its empty attributes filled from FM24 - check it"
-England,21501963498447852,5006316,Joe Ledley,real,player,dropped,moved to a senior team: Inglaterra / Championship Atual has him at Cardiff City (WAL) - changes dropped - every change dropped
+England,21501963498447852,5006316,Joe Ledley,real,player,yellow,"staff in FM27: made a player first, retirements cleared, 40 attribute(s) and positions from FM17; from FM26: height 183 (FM17); body type not copied yet; profile from FM17, its empty attributes filled from FM24 - check it; club set to Cardiff City, where his own country's squad sheet lists him (Inglaterra / Championship Atual: Joe Ledley); the file had Crystal Palace"
 England,1339790955222712205,,Joe Marston,created,player,green,
 England,120332820314554896,28017168,Joe Mason,real,player,green,
 England,8676452415230768,2020144,Joe Royle,real,player,purple,profile from FM19 - redo by hand
@@ -1449,7 +1448,7 @@ England,21951418941177011,5110963,Jonathan Walters,real,player,orange,"staff in 
 England,458307370328276,106708,Jonathan Woodgate,real,player,purple,profile from FM19 - redo by hand
 England,120309661850889472,28011776,Jonjo Shelvey,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM26; from FM26: height 184, home-grown 2 club(s), 1 nation(s); body type not copied yet; PA 138 -> -75"
 England,120282998693909696,28005568,Jordan Henderson,real,player,green,
-England,120493439206560805,28054565,Jordan Pickford,real,player,dropped,moved to a senior team: Inglaterra / Premier League Atual has him at Everton (ENG) - changes dropped - every change dropped
+England,120493439206560805,28054565,Jordan Pickford,real,player,yellow,"club set to Everton, where his own country's squad sheet lists him (Inglaterra / Premier League Atual: Jordan Pickford); the file had Sunderland"
 England,36313123862413976,8454808,Jordan Rhodes,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM24; from FM26: height 186 (FM24); body type not copied yet; club set to Ipswich Town (his open club spell); PA 134 -> -7"
 England,259266368458357912,,Jorge Robledo Oliver,created,player,green,
 England,2703433708587351214,,Joseph Beckett Wostinholm,created,staff,dropped,not in the Staff tab nor in any squad sheet at his club - every change dropped
@@ -1485,12 +1484,12 @@ England,2833443124551515678,,Keith Robert Gillespie,created,player,dropped,not i
 England,3065034800603233309,,Keith Robert Newton,created,player,green,
 England,56421357588083437,13136621,Kelechi Iheanacho,real,player,green,"his move opened on 1/7/2027: career read a year late, moved into 2026/2027; club set to Manchester City (his open club spell)"
 England,1096750085979143484,,Ken McNaught,created,player,green,
-England,82430399638460931,19192323,Kenedy,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+England,82430399638460931,19192323,Kenedy,real,player,purple,profile from FM15 - redo by hand; PA 165 -> -85
 England,2430255483411135563,,Kenneth Burns,created,player,green,
 England,2154235823836003637,,Kenneth Dagnall,created,official,green,"match official, left as is"
 England,2599724932361381074,,Kenneth Graham Sansom,created,player,purple,created career never rebuilt by the converter - edit by hand; check age: seasons typed in FM19 after the birth date (FM18)
 England,2293039039309839375,,Kenneth Swain,created,player,green,
-England,116130177634571208,27038664,Kenneth Zohore,real,player,purple,profile from FM19 - redo by hand; the squad sheets list him at another club (Dinamarca / Dinamarca - CJ: Kenneth Zohore at FC Copenhagen) - kept until you decide
+England,116130177634571208,27038664,Kenneth Zohore,real,player,purple,profile from FM19 - redo by hand
 England,8677113840194506,2020298,Kenny Dalglish,real,player,green,not in the squad sheet - club left as FM27 has it
 England,3865473347245941158,2020082,Kenny Jackett,recreated,player,purple,"recreated as new player 3865473347245941158; from FM26: nationality, birth city, personality, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM18 - redo by hand; PA 146 -> -8"
 England,635560670675466,147978,Kenwyne Jones,real,player,purple,profile from FM21 - redo by hand
@@ -1511,7 +1510,7 @@ England,3865473235576791436,2005325,Kevin Richardson,recreated,player,purple,"re
 England,283470736409958178,66000674,Ki Sung-Yueng,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 England,2437477131616943464,,Kieran Edward Richardson,created,player,green,
 England,3865473055188164962,29003721,Kieran Gibbs,recreated,player,blue,"recreated as new player 3865473055188164962 (already missing in FM26); from FM17: height 178, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet"
-England,120339026542299061,28018613,Kieran Trippier,real,player,dropped,moved to a senior team: Inglaterra /  Premier League Histórica has him at Burnley (ENG) - changes dropped - every change dropped
+England,120339026542299061,28018613,Kieran Trippier,real,player,yellow,"club set to Burnley, where his own country's squad sheet lists him (Inglaterra /  Premier League Histórica: Kieran Trippier); the file had Manchester City"
 England,737171137580661768,,Kieron Courtney Dyer,created,player,green,
 England,23066396746445508,5370564,Kolo Touré,real,player,purple,profile from FM19 - redo by hand
 England,155034678605564728,36096824,Kostas Tsimikas,real,player,green,
@@ -1538,14 +1537,14 @@ England,458393269674216,106728,Leon Osman,real,player,purple,profile from FM17 -
 England,1816296449683127662,,Leonard Francis Shackleton,created,player,green,
 England,3468122712603000358,,Leonard Millard,created,player,green,
 England,391435932104829160,91138280,Leroy Sané,real,player,green,"his move opened on 1/7/2027: career read a year late, moved into 2026/2027"
-England,8607492420310136,2004088,Les Ferdinand,real,player,dropped,moved to a senior team: Inglaterra / Championship Atual has him at Queens Park Rangers (ENG) - changes dropped - every change dropped
+England,8607492420310136,2004088,Les Ferdinand,real,player,purple,"profile from FM15 - redo by hand; club set to Hayes (his open club spell); club set to Queens Park Rangers, where his own country's squad sheet lists him (Inglaterra / Championship Atual: Les Ferdinand); the file had Hayes"
 England,120533223488632916,28063828,Lewis Baker,real,player,purple,profile from FM15 - redo by hand; club set to Chelsea (his open club spell)
 England,1522549269644082702,,Liam Brady,created,player,green,
 England,21914422092880653,5102349,Lloyd Doyley,real,player,blue,"staff in FM27: made a player first, retirements cleared, 13 attribute(s) and positions from FM17; from FM26: height 178 (FM17); body type not copied yet; profile from FM19, its empty attributes filled from FM24 - check it"
 England,1496042801667407422,,Lloyd Lindbergh Delapenha,created,player,green,
 England,3865473407375483316,4002273,Lomana LuaLua,recreated,player,purple,"recreated as new player 3865473407375483316; from FM26: nationality, birth city, personality, ethnicity, skin tone, 3 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM20 - redo by hand"
 England,120463099557574797,28047501,Loris Karius,real,player,purple,profile from FM19 - redo by hand
-England,382492637666403079,89056007,Louie Annesley,real,player,orange,his surname is on his club's squad sheet (Inglaterra / Avulsos: Louis Annesley) - the same player under another name? - kept until you decide
+England,382492637666403079,89056007,Louie Annesley,real,player,green,the squad sheet spells him Louis Annesley
 England,103095351320134829,24003757,Lovre Kalinić,real,player,purple,"staff in FM27: made a player first, retirements cleared, 35 attribute(s) and positions from FM26; from FM26: height 201, home-grown 1 club(s), 1 nation(s); body type not copied yet; profile from FM19 - redo by hand"
 England,369903656556461378,,Lucas Edward Neill,created,player,green,
 England,236483923029797088,55060704,Lucas João,real,player,dropped,"removed by you: Lucas João: Portugal's (FM26 edits) - user, 2026-12-11 (Comparativo duplicate cleanup) - every change dropped"
@@ -1608,10 +1607,10 @@ England,56281638006944730,13104090,Marvelous Nakamba,real,player,purple,born 19/
 England,120531544156419789,28063437,Massimo Luongo,real,player,purple,"his move opened on 28/3/2027: career read a year late, moved into 2026/2027; profile from FM19 - redo by hand"
 England,103098521006000015,24004495,Matej Delac,real,player,green,"history: FM26's rows with the file's FM26 edits, +1 (12 seasons); contract joined date set to 1/7/2019, the career's open spell"
 England,3931402610276247,915351,Mathieu Debuchy,real,player,blue,"staff in FM27: made a player first, retirements cleared, 29 attribute(s) and positions from FM17; from FM26: height 178 (FM17); body type not copied yet; reputations from CA 146; profile from FM16, its empty attributes filled from FM24 - check it"
-England,36365488103699,8467,Mathieu Louis-Jean,real,player,purple,profile from FM16 - redo by hand; PA 125 -> -65; his surname is on his club's squad sheet (França / Ligue 1 - Atual: Matthieu Louis-Jean) - the same player under another name? - kept until you decide
+England,36365488103699,8467,Mathieu Louis-Jean,real,player,purple,profile from FM16 - redo by hand; PA 125 -> -65; the squad sheet spells him Matthieu Louis-Jean
 England,2541483114764074395,,Matt Holland,created,player,green,
 England,21962590151116508,5113564,Matt Jarvis,real,player,blue,"staff in FM27: made a player first, retirements cleared, 21 attribute(s) and positions from FM17; from FM26: height 173 (FM17); body type not copied yet; profile from FM18, its empty attributes filled from FM24 - check it"
-England,8610193954739949,2004717,Matt Le Tissier,real,player,purple,profile from FM18 - redo by hand; his surname is on his club's squad sheet (Inglaterra / Championship Atual: Matthew Le Tissier) - the same player under another name? - kept until you decide
+England,8610193954739949,2004717,Matt Le Tissier,real,player,purple,profile from FM18 - redo by hand; the squad sheet spells him Matthew Le Tissier
 England,124641166434685051,29020283,Matt Phillips,real,player,purple,profile from FM18 - redo by hand; PA 132 -> -7
 England,651722632614077,151741,Matt Ritchie,real,player,purple,"staff in FM27: made a player first, retirements cleared, 39 attribute(s) and positions from FM26; from FM26: height 172, home-grown 1 club(s), 1 nation(s); body type not copied yet; profile from FM17 - redo by hand"
 England,34317046401067820,7990060,Matteo Darmian,real,player,purple,profile from FM17 - redo by hand
@@ -1641,7 +1640,7 @@ England,1305239630641128653,,Michael Lauriston Thomas,created,player,green,
 England,120417203537039055,28036815,Michail Antonio,real,player,green,"empty career, birth date still in FM18's frame: moved +8 (born 28/3/2010)"
 England,3865473334361039267,54016016,Michał Żyro,recreated,player,blue,"recreated as new player 3865473334361039267 (already missing in FM26); from FM24: height 189, home-grown 1 club(s), 1 nation(s), nationality, birth city, personality, skin tone, 1 language(s); hair colour, hair length and preferred moves not copied yet; history from FM24's database, +12 (as his date of birth): 8 season(s); contract joined date set to 1/7/2019, the career's open spell"
 England,3865473201217053060,857204,Michel Vorm,recreated,player,purple,"recreated as new player 3865473201217053060 (already missing in FM26); from FM24: nationality, birth city, personality, ethnicity, skin tone, 2 language(s); hair colour, hair length and preferred moves not copied yet; reputations from CA 139; profile from FM17 - redo by hand"
-England,77540094039521870,18053710,Michy Batshuayi,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+England,77540094039521870,18053710,Michy Batshuayi,real,player,green,PA 150 -> -8
 England,339406492110540904,79024232,Miguel Almirón,real,player,purple,profile from FM19 - redo by hand
 England,502227750655524235,,Mikael Forssell,created,player,green,
 England,28780958109286433,6701089,Mikel Arteta,real,player,purple,profile from FM16 - redo by hand
@@ -1690,8 +1689,8 @@ England,3322570819311926376,,Norman Hunter,created,player,green,
 England,2693757314773187976,,Norman Victor Deeley,created,player,green,
 England,3388336900441537937,,Norman Whiteside,created,player,green,
 England,192750252979559985,,Nwankwo Kanu,created,player,green,
-England,305292249770270127,71081391,Oleksandr Zinchenko,real,player,orange,his surname is on his club's squad sheet (Rússia / Russian First Division: Olexandr Zinchenko) - the same player under another name? - kept until you decide
-England,125018191548917602,29108066,Oli McBurnie,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+England,305292249770270127,71081391,Oleksandr Zinchenko,real,player,green,the squad sheet spells him Olexandr Zinchenko
+England,125018191548917602,29108066,Oli McBurnie,real,player,purple,profile from FM19 - redo by hand
 England,125079132839894735,29122255,Oliver Burke,real,player,green,"history: FM26's rows with the file's FM26 edits, +1 (12 seasons); contract joined date set to 30/12/2026, the career's open spell"
 England,120304138522945530,28010490,Oliver Norwood,real,player,green,
 England,18040859807193105,4200465,Olof Mellberg,real,player,purple,profile from FM17 - redo by hand
@@ -1705,7 +1704,7 @@ England,120668570793063277,28095341,Pablo Maffeo,real,player,dropped,"his change
 England,4084659928335098,951034,Pablo Zabaleta,real,player,blue,"staff in FM27: made a player first, retirements cleared, 33 attribute(s) and positions from FM17; from FM26: height 177 (FM17); body type not copied yet; reputations from CA 154; profile from FM19, its empty attributes filled from FM24 - check it"
 England,17186629466525478,4001574,Paddy Kenny,real,player,purple,profile from FM18 - redo by hand
 England,120551958135982430,28068190,Paddy McNair,real,player,green,
-England,154700246682016526,36018958,Panagiotis Tachtsidis,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+England,154700246682016526,36018958,Panagiotis Tachtsidis,real,player,green,PA 130 -> -7; the squad sheet spells him Panagiotis Tachtisidis
 England,3865473128202609011,2009066,Paolo Di Canio,recreated,player,purple,"recreated as new player 3865473128202609011 (already missing in FM26); from FM17: nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM17 - redo by hand"
 England,365327130849044247,85059351,Papy Djilobodji,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 England,3865473222691889545,4000311,Pat Jennings,recreated,player,purple,"recreated as new player 3865473222691889545 (already missing in FM26); from FM17: nationality, birth city, personality; hair colour, hair length and preferred moves not copied yet; profile from FM17 - redo by hand"
@@ -1765,7 +1764,7 @@ England,2042217411694460100,,Philip Benjamin Neil Frederick Parkes,created,playe
 England,1221592282710720351,,Philip Bernard Thompson,created,player,green,
 England,81802123232321177,19046041,Philippe Coutinho,real,player,green,PA 175 -> -95
 England,2578159528426765624,,Phillip Don,created,official,green,"match official, left as is"
-England,292094820288936625,68008625,Pontus Jansson,real,player,dropped,moved to a senior team: Inglaterra / Premier League Atual has him at Brentford (SWE) - changes dropped - every change dropped
+England,292094820288936625,68008625,Pontus Jansson,real,player,yellow,"club set to Brentford, where his own country's squad sheet lists him (Inglaterra / Premier League Atual: Pontus Jansson); the file had Malmö FF"
 England,32990983838053664,7681312,Ragnar Klavan,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM24; from FM26: height 187 (FM24); body type not copied yet"
 England,2417190897271340383,,Ralph Coates,created,player,green,
 England,9081665399833530,2114490,Ramires,real,player,blue,"staff in FM27: made a player first, retirements cleared, 22 attribute(s) and positions from FM17; from FM26: height 180 (FM17); body type not copied yet; reputations from CA 150; profile from FM19, its empty attributes filled from FM24 - check it"
@@ -1813,7 +1812,7 @@ England,864121772325895715,,Robert Gurney,created,player,green,
 England,1588065976382553660,,Robert Kelly,created,player,green,
 England,3996610827693751841,,Robert Kerr,created,player,green,
 England,8609781637879437,2004621,Robert Marc Jones,real,player,purple,profile from FM17 - redo by hand; PA 139 -> -75
-England,689397941469346963,,Robert Martin Lee,created,player,orange,his surname is on his club's squad sheet (Inglaterra / Premier League Atual: Rob Lee) - the same player under another name? - kept until you decide
+England,689397941469346963,,Robert Martin Lee,created,player,green,the squad sheet spells him Rob Lee
 England,1766394358542270019,,Robert McKinlay,created,player,green,
 England,2235543467464490018,,Robert Middleton,created,staff,green,
 England,64445140083310109,,Robert Moncur,created,player,green,
@@ -1900,7 +1899,7 @@ England,4282706553559743689,,Stanley Cullis,created,staff,green,
 England,4253358337130783728,,Stanley Matthews,created,player,green,
 England,852087445761195093,,Stanley Victor Collymore,created,player,green,
 England,3865473214101954951,3500,Steffen Freund,recreated,player,purple,"recreated as new player 3865473214101954951; from FM26: body type, nationality, birth city, personality, skin tone, 1 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM17 - redo by hand; PA 135 -> -75"
-England,8605091533591113,2003529,Stephen Andrew Bould,real,player,purple,profile from FM16 - redo by hand; his surname is on his club's squad sheet (Inglaterra /  Premier League Histórica: Steve Bould) - the same player under another name? - kept until you decide
+England,8605091533591113,2003529,Stephen Andrew Bould,real,player,purple,profile from FM16 - redo by hand; the squad sheet spells him Steve Bould
 England,1622616699061304369,,Stephen Bloomer,created,player,green,
 England,2273502908117581137,,Stephen Brian Hodge,created,player,green,
 England,4223120754275417179,,Stephen Carr,created,player,green,
@@ -1940,7 +1939,7 @@ England,21933882589703360,5106880,Szilárd Németh,real,player,purple,profile fr
 England,365293746068244666,85051578,Sébastien Haller,real,player,purple,profile from FM19 - redo by hand
 England,193609940268472119,45078327,Takuma Asano,real,player,green,PA 142 -> -75
 England,3865473038008295774,7860357,Tal Ben-Haim,recreated,player,dropped,moved to a senior team: Avulsos - Europa / Israel has him at Maccabi TelAviv (ISR) - changes dropped - every change dropped
-England,3865473007943524695,2005486,Teddy Sheringham,recreated,player,purple,"recreated as new player 3865473007943524695 (already missing in FM26); from FM24: nationality, birth city, personality, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM15 - redo by hand; PA 151 -> -8; the squad sheets list him at another club (Inglaterra / Championship Atual: Teddy Sheringham at Milwall) - kept until you decide"
+England,3865473007943524695,2005486,Teddy Sheringham,recreated,player,purple,"recreated as new player 3865473007943524695 (already missing in FM26); from FM24: nationality, birth city, personality, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM15 - redo by hand; PA 151 -> -8"
 England,3865473218396922248,106690,Teemu Tainio,recreated,player,purple,"recreated as new player 3865473218396922248 (already missing in FM26); from FM17: nationality, birth city, personality, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM17 - redo by hand"
 England,1588080733890182251,,Terance Cooper,created,player,green,
 England,3865473003648557398,4900015,Terry Ian Butcher,recreated,player,purple,"recreated as new player 3865473003648557398; from FM26: nationality, birth city, personality, skin tone, 2 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM15 - redo by hand"
@@ -1982,7 +1981,7 @@ England,36979518103314605,8609965,Tommy Elphick,real,player,blue,"staff in FM27:
 England,1856380662197157403,,Tommy Lawrence,created,player,green,
 England,107458715971339554,25019682,Tomáš Kalas,real,player,purple,profile from FM15 - redo by hand; PA 140 -> -75
 England,3865472982173720913,2003258,Tony Adams,recreated,player,purple,"recreated as new player 3865472982173720913 (already missing in FM26); from FM24: nationality, birth city, personality, skin tone, 1 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM15 - redo by hand"
-England,866112017221189021,,Tony Cascarino,created,player,dropped,moved to a senior team: Inglaterra / Championship Atual has him at Milwall (IRL) - changes dropped - every change dropped
+England,866112017221189021,,Tony Cascarino,created,player,green,
 England,8606349959009134,2003822,Tony Coton,real,player,purple,profile from FM17 - redo by hand
 England,3865473278526464406,2003883,Tony Daley,recreated,player,purple,"recreated as new player 3865473278526464406 (already missing in FM26); from FM24: nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM18 - redo by hand"
 England,8641572985811831,2012023,Tore André Flo,real,player,purple,profile from FM15 - redo by hand
@@ -2057,7 +2056,7 @@ England,369570219236063784,86047272,Yangel Herrera,real,player,orange,the squad 
 England,356483891968769078,83000374,Yannick Bolasie,real,player,purple,profile from FM17 - redo by hand
 England,365149714339939771,85018043,Yaya Sanogo,real,player,purple,profile from FM16 - redo by hand; PA 132 -> -7
 England,2290695038051168,533344,Yaya Touré,real,player,purple,profile from FM21 - redo by hand
-England,326577076902050847,76037151,Yerry Mina,real,player,dropped,moved to a senior team: Avulsos - América do Sul / Colômbia has him at Deportivo Independiente de Santa Fé (COL) - changes dropped - every change dropped
+England,326577076902050847,76037151,Yerry Mina,real,player,green,
 England,3865473385900646831,8434244,Yohan Benalouane,recreated,player,purple,"recreated as new player 3865473385900646831 (already missing in FM26); from FM24: height 185, home-grown 0 club(s), 1 nation(s); hair colour, hair length and preferred moves not copied yet; profile from FM19 - redo by hand"
 England,193403610039524239,45030287,Yoshinori Muto,real,player,green,
 England,193623748588331974,45081542,Yosuke Ideguchi,real,player,green,PA 130 -> -7
@@ -2173,7 +2172,7 @@ France,3914123201930230999,,Cyrille Pouget,created,player,green,
 France,2448131359290,570,Dagui Bakari,real,player,purple,profile from FM20 - redo by hand
 France,146053721598911254,34005782,Damien Da Silva,real,player,purple,profile from FM19 - redo by hand
 France,146048730846912140,34004620,Damien Le Tallec,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM24; from FM26: height 187 (FM24); body type not copied yet; empty career, birth date still in FM19's frame: moved +7 (born 19/4/2010)"
-France,2955651952279862657,,Daniel Bravo,created,staff,green,
+France,2955651952279862657,,Daniel Bravo,created,player,purple,"created career never rebuilt by the converter - edit by hand; PA 150 -> -8; career reads season 2027, not 2026"
 France,36211285892834809,8431097,Daniel Congré,real,player,blue,"staff in FM27: made a player first, retirements cleared, 39 attribute(s) and positions from FM24; from FM26: height 190 (FM24); body type not copied yet; profile from FM19, its empty attributes filled from FM24 - check it"
 France,3865474884844233484,3500041,Daniel Cousin,recreated,player,purple,"recreated as new player 3865474884844233484; from FM26: nationality, birth city, personality, ethnicity, skin tone, 1 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM21 - redo by hand"
 France,3425013537529183817,,Daniel Omoya Braaten,created,player,green,
@@ -2661,7 +2660,7 @@ Germany,391490877621459681,91151073,Arne Maier,real,player,green,club set to Her
 Germany,625878205544954995,,Arnold Schütz,created,player,green,
 Germany,3865474395217961626,39014438,Aron Jóhannsson,recreated,player,blue,"recreated as new player 3865474395217961626; from FM26: height 184, home-grown 1 club(s), 1 nation(s), body type, nationality, birth city, personality, skin tone, 4 language(s); hair colour, hair length and preferred moves not copied yet"
 Germany,1213763308947414236,,Arthur Boka,created,player,dropped,moved to a senior team: Bélgica / Jupiler Pro League - Atual has him at KSK Beveren (CIV) - changes dropped - every change dropped
-Germany,322123719801072081,75000273,Arturo Vidal,real,staff,green,
+Germany,322123719801072081,75000273,Arturo Vidal,real,player,purple,"history: FM26's rows with the file's FM26 edits, +1 (17 seasons); contract joined date set to 1/1/2025, the career's open spell; profile from FM19 - redo by hand"
 Germany,2694986474283760735,,Asbjørn Halvorsen,created,player,green,
 Germany,3840271994168501,894133,Ashkan Dejagah,real,player,blue,"staff in FM27: made a player first, retirements cleared, 34 attribute(s) and positions from FM24; from FM26: height 181 (FM24); body type not copied yet; profile from FM18, its empty attributes filled from FM24 - check it"
 Germany,994087384003288275,,Atli Eðvaldsson,created,player,green,
@@ -2749,7 +2748,7 @@ Germany,82410634198960137,19187721,Douglas Santos,real,player,green,PA 141 -> -7
 Germany,571518413309899,133067,Drobný,real,player,blue,"staff in FM27: made a player first, retirements cleared, 17 attribute(s) and positions from FM17; from FM26: height 192 (FM17); body type not copied yet; history: FM26's rows with the file's FM26 edits, +1 (9 seasons); contract joined date set to 1/1/2026, the career's open spell; profile from FM19, its empty attributes filled from FM24 - check it"
 Germany,3865474429577700002,16002,Ebbe Sand,recreated,player,purple,"recreated as new player 3865474429577700002; from FM26: nationality, birth city, personality, skin tone, 4 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM18 - redo by hand"
 Germany,56329252014399272,13115176,Ebenezer Ofori,real,player,green,
-Germany,36517701744704680,8502440,Edin Džeko,real,staff,green,
+Germany,36517701744704680,8502440,Edin Džeko,real,player,purple,"history: FM26's rows with the file's FM26 edits, +1 (14 seasons); contract joined date set to 10/7/2026, the career's open spell; profile from FM18 - redo by hand"
 Germany,4237592315866807385,,Edinaldo Batista Libânio,created,player,green,
 Germany,391577687500466645,91171285,Eduard Löwen,real,player,green,
 Germany,391603878211043751,91177383,Elvis Rexhbeçaj,real,player,green,"empty career, birth date still in FM18's frame: moved +8 (born 1/11/2012)"
@@ -3481,7 +3480,7 @@ Italy,266341848483773568,62012544,Adem Ljajić,real,player,orange,"his move open
 Italy,502313605253338,116954,Adrian Mutu,real,player,purple,profile from FM16 - redo by hand
 Italy,1906439399385234703,,Adriano Bassetto,created,player,green,
 Italy,4147742459027946762,,Adriano Leite Ribeiro,created,player,green,
-Italy,3865472861914636597,43062372,Afriyie Acquah,recreated,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+Italy,3865472861914636597,43062372,Afriyie Acquah,recreated,player,blue,"recreated as new player 3865472861914636597; from FM26: height 179, home-grown 0 club(s), 2 nation(s), body type, nationality, birth city, personality, ethnicity, skin tone, 2 language(s); hair colour, hair length and preferred moves not copied yet; his move opened on 1/7/2027: career read a year late, moved into 2026/2027; PA 138 -> -75"
 Italy,526559461421114597,,Agostino Di Bartolomei,created,player,green,
 Italy,3865472685820977420,10272,Alain Boghossian,recreated,player,purple,"recreated as new player 3865472685820977420 (already missing in FM26); from FM17: nationality, birth city, personality, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM18 - redo by hand"
 Italy,206317301096316030,48036990,Alban Lafont,real,player,green,
@@ -3519,17 +3518,17 @@ Italy,185082609117793191,43092903,Alessio Cragno,real,player,green,PA 140 -> -75
 Italy,185084722241703315,43093395,Alessio Romagnoli,real,player,green,
 Italy,3865472599921631480,8092,Alessio Tacchinardi,recreated,player,purple,"recreated as new player 3865472599921631480 (already missing in FM26); from FM24: nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM16 - redo by hand"
 Italy,3865473527634567632,830069,Alex Cordaz,recreated,player,blue,"recreated as new player 3865473527634567632 (already missing in FM26); from FM17: height 188, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet"
-Italy,2272047296541007244,,Alex Manninger,created,player,orange,his surname is on his club's squad sheet (Itália / Serie C G2 - Histórica: Alexander Manninger) - the same player under another name? - kept until you decide
+Italy,2272047296541007244,,Alex Manninger,created,player,green,the squad sheet spells him Alexander Manninger
 Italy,185286289351918822,43140326,Alex Meret,real,player,green,PA 161 -> -85
 Italy,81892540883857621,19067093,Alex Sandro,real,player,green,"empty career, birth date still in FM17's frame: moved +9 (born 26/1/2010); PA 165 -> -85"
-Italy,150398759624659680,35017440,Alexander Merkel,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+Italy,150398759624659680,35017440,Alexander Merkel,real,player,green,
 Italy,9068363886114721,2111393,Alexandre Pato,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM24; from FM26: height 180 (FM24); body type not copied yet"
 Italy,1100802142809783727,,Alfredo Foni,created,player,green,
 Italy,301024104544039892,70087636,Ali Adnan,real,player,dropped,moved to a senior team: Avulsos - Ásia e Oceânia / Jogadores avulsos em clubes sem has him at Baghdad FC (Iraque) - changes dropped - every change dropped
 Italy,3865472926339146052,64019604,Aljaž Struna,recreated,player,blue,"recreated as new player 3865472926339146052 (already missing in FM26); from FM24: height 189, home-grown 1 club(s), 1 nation(s), 6 language(s); hair colour, hair length and preferred moves not copied yet; reputations from CA 110; PA 125 -> -65"
 Italy,82039149592540716,19101228,Allan,real,player,green,
 Italy,2864657486569962768,,Alviero Chiorri,created,player,green,PA 147 -> -8
-Italy,185642707213060367,43223311,Amadou Diawara,real,player,orange,PA 160 -> -85; the squad sheets list him at another club (Itália / Itália - Primavera: Amadou Diawara at Boilogna) - kept until you decide
+Italy,185642707213060367,43223311,Amadou Diawara,real,player,green,PA 160 -> -85
 Italy,403593229702429960,,Amauri Carvalho de Oliveira,created,player,green,
 Italy,1406763809885938920,,Amedeo Amadei,created,player,green,
 Italy,1086353224285977716,,Amedeo Biavati,created,player,green,
@@ -3544,7 +3543,7 @@ Italy,639759200543210743,,Andrea Pirlo,created,player,green,
 Italy,3865472638576337153,43006570,Andrea Poli,recreated,player,blue,"recreated as new player 3865472638576337153 (already missing in FM26); from FM24: height 182, home-grown 2 club(s), 1 nation(s), nationality, birth city, personality, skin tone, 1 language(s); hair colour, hair length and preferred moves not copied yet; PA 143 -> -75"
 Italy,34310419266528549,7988517,Andrea Ranocchia,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM17; from FM26: height 195 (FM17); body type not copied yet; empty career, birth date still in FM17's frame: moved +9 (born 16/2/2011); PA 147 -> -8"
 Italy,3865472818964963627,43018138,Andrea Stramaccioni,recreated,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
-Italy,116069725969865933,27024589,Andreas Cornelius,real,player,orange,PA 134 -> -7; the squad sheets list him at another club (Dinamarca / Dinamarca - CJ: Andreas Cornelius at FC Copenhagen) - kept until you decide
+Italy,116069725969865933,27024589,Andreas Cornelius,real,player,green,PA 134 -> -7
 Italy,24849486779533434,5785722,Andrei Agius,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM17; from FM26: height 182 (FM17); body type not copied yet; reputations from CA 91"
 Italy,3865472660051173638,105986,Andriy Shevchenko,recreated,player,purple,"recreated as new player 3865472660051173638; from FM26: nationality, birth city, personality, skin tone, 4 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM17 - redo by hand"
 Italy,185086942739795864,43093912,Andy Bangu,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
@@ -3562,9 +3561,9 @@ Italy,103273399189431964,24045212,Ante Ćorić,real,player,green,
 Italy,3368931087146974640,,Antonello Cuccureddu,created,player,green,
 Italy,185089541195010549,43094517,Antonio Barreca,real,player,yellow,"empty career, birth date still in FM17's frame: moved +9 (born 18/3/2011); not in the squad sheet - club left as FM27 has it; PA 148 -> -8; no club in the file; set to Torino, where the squad sheets list him (Itália / Itália - Primavera: Antonio Barreca), FM27 had Calcio Padova"
 Italy,719113209056879598,,Antonio Benarrivo,created,player,green,
-Italy,3865472720180715796,1400480,Antonio Candreva,recreated,player,dropped,moved to a senior team: Itália / Serie C G3 - Atual has him at Salernitana (ITA) - changes dropped - every change dropped
+Italy,3865472720180715796,1400480,Antonio Candreva,recreated,player,purple,"recreated as new player 3865472720180715796 (already missing in FM26); from FM24: height 180, home-grown 1 club(s), 1 nation(s), nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM19 - redo by hand; club set to U.S. Salernitana 1919, where his own country's squad sheet lists him (Itália / Serie C G3 - Atual: Antonio Candreva); the file had S.S. Lazio"
 Italy,3865472604216598777,3804527,Antonio Cassano,recreated,player,purple,"recreated as new player 3865472604216598777 (already missing in FM26); from FM17: nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM18 - redo by hand"
-Italy,34737695498136,8088,Antonio Conte,real,player,dropped,moved to a senior team: Itália / Serie A - Atual has him at Juventus (ITA) - changes dropped - every change dropped
+Italy,34737695498136,8088,Antonio Conte,real,player,purple,"profile from FM16 - redo by hand; PA 125 -> 157 (below CA); club set to Juventus, where his own country's squad sheet lists him (Itália / Serie A - Atual: Antonio Conte); the file had Fredrikstad FK"
 Italy,154004433794661680,,Antonio Di Gennaro,created,player,green,
 Italy,3154379818396187722,,Antonio Di Natale,created,player,green,
 Italy,2122149922758884380,,Antonio Juliano,created,player,green,
@@ -3576,7 +3575,7 @@ Italy,94547138038457887,22013471,Antonio Vutov,real,player,green,PA 123 -> -65
 Italy,2360813627535686688,,Antônio de Oliveira Filho,created,player,orange,"career reads season 2025, not 2026"
 Italy,3565235173370512,830096,Archimede Morleo,real,player,blue,"staff in FM27: made a player first, retirements cleared, 32 attribute(s) and positions from FM17; from FM26: height 172 (FM17); body type not copied yet; reputations from CA 119; profile from FM17, its empty attributes filled from FM24 - check it"
 Italy,2611266291169780981,,Ardico Magnini,created,player,green,
-Italy,1224338737595442394,,Aristide Guarneri,created,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+Italy,1224338737595442394,,Aristide Guarneri,created,player,green,the squad sheet spells him Aristide Guarnieri
 Italy,412430853239029677,96026541,Arkadiusz Milik,real,player,purple,born 28/2/2008: FM26's date moved by the career's +14; profile from FM16 - redo by hand; PA 145 -> -75
 Italy,420945862128533512,98009096,Arlind Ajeti,real,player,purple,profile from FM19 - redo by hand
 Italy,755413688527119610,,Armando Segato,created,player,green,
@@ -3590,7 +3589,7 @@ Italy,8630195617442078,2009374,Attilio Lombardo,real,player,purple,profile from 
 Italy,184759902454965799,43017767,Bartosz Salamon,real,player,green,"his move opened on 1/7/2027: career read a year late, moved into 2026/2027; PA 129 -> -7"
 Italy,412542599698163023,96052559,Bartłomiej Drągowski,real,player,green,born 19/8/2008: FM26's date moved by the career's +11
 Italy,56390906269947707,13129531,Bastos,real,player,green,PA 144 -> -75
-Italy,420973075041327304,98015432,Berat Djimsiti,real,player,dropped,moved to a senior team: Itália / Serie A - Atual has him at Atalanta (ALB) - changes dropped - every change dropped
+Italy,420973075041327304,98015432,Berat Djimsiti,real,player,purple,"profile from FM19 - redo by hand; club set to Atalanta, where his own country's squad sheet lists him (Itália / Serie A - Atual: Berat Djimsiti); the file had Benevento"
 Italy,3865473437440254395,5725580,Blerim Dzemaili,recreated,player,purple,"recreated as new player 3865473437440254395 (already missing in FM26); from FM24: height 179, home-grown 1 club(s), 1 nation(s), nationality, birth city, personality, ethnicity, skin tone, 8 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM18 - redo by hand; PA 140 -> -75"
 Italy,517607983797955,120515,Bogdan Lobonţ,real,player,purple,"his move opened on 16/1/2027: career read a year late, moved into 2026/2027; profile from FM19 - redo by hand"
 Italy,266776670972921848,62113784,Boris Radunović,real,player,green,PA 140 -> -75
@@ -3602,11 +3601,11 @@ Italy,3865472514022285540,829418,Bruno Conti,recreated,player,purple,"recreated 
 Italy,3865472767425356063,120096,Bruno Giordano,recreated,player,purple,"recreated as new player 3865472767425356063 (already missing in FM26); hair colour, hair length and preferred moves not copied yet; profile from FM16 - redo by hand"
 Italy,2490642942636227877,,Bruno Ispiro,created,player,green,
 Italy,82197870109001351,19138183,Bruno Peres,real,player,orange,"empty career, birth date still in FM17's frame: moved +9 (born 1/3/2002); not in the squad sheet - club left as FM27 has it; the squad sheets list him at another club (Avulsos - América do Sul / Jogadores livres: Bruno Peres at ) - kept until you decide"
-Italy,185074921126331561,43091113,Bryan Cristante,real,player,dropped,moved to a senior team: Itália / Serie A - Atual has him at AS Roma (ITA) - changes dropped - every change dropped
+Italy,185074921126331561,43091113,Bryan Cristante,real,player,yellow,"club set to Associazione Sportiva Roma, where his own country's squad sheet lists him (Itália / Serie A - Atual: Bryan Cristante); the file had Associazione Calcio Milan"
 Italy,365328891785636017,85059761,Bryan Dabo,real,player,green,PA 132 -> -7
 Italy,37920695761942700,8829100,Camilo Zúñiga,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM17; from FM26: height 172 (FM17); body type not copied yet; empty career, birth date still in FM16's frame: moved +10 (born 14/12/2011)"
 Italy,36463954523950022,8489926,Caner Erkin,real,player,green,
-Italy,86663850118866,20178,Carlo Ancelotti,real,player,dropped,moved to a senior team: Itália / Serie C G2 - Histórica has him at Reggiana (ITA) - changes dropped - every change dropped
+Italy,86663850118866,20178,Carlo Ancelotti,real,player,purple,"profile from FM16 - redo by hand; club set to AC Reggiana 1919, where his own country's squad sheet lists him (Itália / Serie C G2 - Histórica: Carlo Ancelotti); the file had Associazione Calcio Milan"
 Italy,1100443289702267828,,Carlo Annovazzi,created,player,green,
 Italy,1582813227084577911,,Carlo Nervo,created,player,green,
 Italy,724613778488589597,,Carlo Rigotti,created,player,green,
@@ -3632,12 +3631,12 @@ Italy,1523061899760663827,,Claudio Sala,created,player,green,
 Italy,3595630656931381,837173,Claudio Terzi,real,player,blue,"staff in FM27: made a player first, retirements cleared, 39 attribute(s) and positions from FM17; from FM26: height 182 (FM17); body type not copied yet; profile from FM15, its empty attributes filled from FM24 - check it"
 Italy,2138750778811776132,,Cláudio Olinto de Carvalho,created,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 Italy,2553237134583168129,,Comunardo Niccolai,created,player,green,
-Italy,1434127820143623448,,Corrado Zorzin,created,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+Italy,1434127820143623448,,Corrado Zorzin,created,player,green,the squad sheet spells him Corrado Zordin
 Italy,3865473463210058177,964420,Cristian Ansaldi,recreated,player,purple,"recreated as new player 3865473463210058177 (already missing in FM26); from FM24: height 181, home-grown 1 club(s), 1 nation(s), nationality, birth city, personality, ethnicity, skin tone, 2 language(s); hair colour, hair length and preferred moves not copied yet; reputations from CA 140; profile from FM18 - redo by hand"
-Italy,3587251175734934,835222,Cristian Ledesma,real,player,dropped,moved to a senior team: Itália / Serie A - Atual has him at Lecce (ITA) - changes dropped - every change dropped
+Italy,3587251175734934,835222,Cristian Ledesma,real,player,purple,"profile from FM19 - redo by hand; club set to Unione Sportiva Lecce, where his own country's squad sheet lists him (Itália / Serie A - Atual: Cristian Ledesma); the file had S.S. Lazio"
 Italy,3568572362960281,830873,Cristian Molinaro,real,player,blue,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM17; from FM26: height 182 (FM17); body type not copied yet; reputations from CA 131; profile from FM15, its empty attributes filled from FM24 - check it"
 Italy,3865472930634113349,3801411,Cristian Zaccardo,recreated,player,purple,"recreated as new player 3865472930634113349 (already missing in FM26); from FM17: height 184, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM17 - redo by hand"
-Italy,3029678521238394,705402,Cristian Zenoni,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+Italy,3029678521238394,705402,Cristian Zenoni,real,player,purple,profile from FM17 - redo by hand
 Italy,184812034768016785,43029905,Cristiano Biraghi,real,player,green,
 Italy,3565029014940256,830048,Cristiano Del Grosso,real,player,blue,"staff in FM27: made a player first, retirements cleared, 36 attribute(s) and positions from FM17; from FM26: height 175 (FM17); body type not copied yet; profile from FM15, its empty attributes filled from FM24 - check it"
 Italy,3001564005831179191,,Cristiano Doni,created,player,green,
@@ -3647,7 +3646,7 @@ Italy,3865472857619669300,8442996,Cyril Théréau,recreated,player,purple,"recre
 Italy,236533774715213367,55072311,Dalbert,real,staff,green,
 Italy,3865472737360584984,12237,Damiano Tommasi,recreated,player,purple,"recreated as new player 3865472737360584984 (already missing in FM26); from FM17: height 180, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM18 - redo by hand"
 Italy,3029682816205691,705403,Damiano Zenoni,real,player,purple,profile from 2636 - redo by hand
-Italy,2120578488801214163,,Damien Chrysostome,created,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+Italy,2120578488801214163,,Damien Chrysostome,created,player,green,the squad sheet spells him Damien Chysostome
 Italy,40226663703702,9366,Daniel Jerry Andersson,real,player,dropped,"his changes belong in the Sweden file (216 changes there, last in FM24; 144 here, last in FM24) - every change dropped"
 Italy,17209933959079,4007,Daniele Baldini,real,player,purple,"empty career, birth date still in FM17's frame: moved +9 (born 21/2/2009); profile from FM16 - redo by hand; PA 126 -> -7"
 Italy,323666151250879734,,Daniele Carnasciali,created,player,green,
@@ -3689,7 +3688,7 @@ Italy,64553358473910,15030,Domenico Di Carlo,real,player,purple,profile from FM1
 Italy,2047784470994124078,,Domenico Volpati,created,player,green,
 Italy,3865472780310257954,2001451,Dunga,recreated,player,purple,"recreated as new player 3865472780310257954 (already missing in FM26); from FM17: nationality, birth city, personality, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM16 - redo by hand"
 Italy,24715062893071928,5754424,Dušan Basta,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM17; from FM26: height 185 (FM17); body type not copied yet; PA 144 -> -75"
-Italy,186285157011280221,43372893,Eddie Salcedo,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+Italy,186285157011280221,43372893,Eddie Salcedo,real,player,green,club set to Genoa (his open club spell)
 Italy,1056969824005684293,,Edwin Firmani,created,player,green,
 Italy,3865473514749665741,8800539,Elia Benedettini,recreated,player,blue,"recreated as new player 3865473514749665741; from FM26: height 189, home-grown 0 club(s), 2 nation(s), body type, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; reputations from CA 68"
 Italy,422464315273674006,,Elio Loschi,created,player,green,
@@ -3699,7 +3698,7 @@ Italy,26202427247892216,6100728,Emanuele Calaiò,real,player,blue,"staff in FM27
 Italy,3865472788900192548,7990445,Emanuele Giaccherini,recreated,player,purple,"recreated as new player 3865472788900192548 (already missing in FM26); from FM17: height 167, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM16 - redo by hand"
 Italy,82283168159519771,19158043,Emerson,real,player,green,"empty career, birth date still in FM17's frame: moved +9 (born 13/3/2012)"
 Italy,3865472879094505785,7840348,Emil Hallfreðsson,recreated,player,purple,"recreated as new player 3865472879094505785 (already missing in FM26); from FM24: height 185, home-grown 1 club(s), 1 nation(s), nationality, birth city, personality, skin tone, 4 language(s); hair colour, hair length and preferred moves not copied yet; no date of birth to move - set his age by hand; profile from FM17 - redo by hand"
-Italy,3023442228723150,703950,Emiliano Bonazzoli,real,player,dropped,moved to a senior team: Itália / Serie C G3 - Histórica has him at Reggina (ITA) - changes dropped - every change dropped
+Italy,3023442228723150,703950,Emiliano Bonazzoli,real,player,yellow,"staff in FM27: made a player first, retirements cleared, 36 attribute(s) and positions from FM17; from FM26: height 192 (FM17); body type not copied yet; profile from FM15, its empty attributes filled from FM24 - check it; club set to Reggina 1914, where his own country's squad sheet lists him (Itália / Serie C G3 - Histórica: Emiliano Bonazzoli); the file had Reggio Calabria"
 Italy,16331239484687661,3802413,Emiliano Moretti,real,player,yellow,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM17; from FM26: height 183 (FM17); body type not copied yet; empty career, birth date still in FM17's frame: moved +9 (born 11/6/2012); not in the squad sheet - club left as FM27 has it; PA 140 -> -75; no club in the file; set to Atletico Roma Nord Lodigiani, where the squad sheets list him (Itália / Itália - Avulsos: Emiliano Moretti), FM27 had Torino"
 Italy,3865472677231042826,7989257,Emiliano Viviano,recreated,player,yellow,"recreated as new player 3865472677231042826 (already missing in FM26); from FM24: height 195, home-grown 1 club(s), 1 nation(s), nationality, birth city, personality, ethnicity, skin tone, 1 language(s); hair colour, hair length and preferred moves not copied yet; history from FM24's database, +15 (as his date of birth): 11 season(s); contract joined date set to 13/7/2024, the career's open spell; not in the squad sheet - club left as FM27 has it; no club in the file; set to Union Brescia, where the squad sheets list him (Itália / Itália - Primavera: Emiliano Viviano), FM27 had Ascoli Calcio 1898"
 Italy,2640146390523215129,,Emilio Rancilio,created,player,green,
@@ -3726,7 +3725,7 @@ Italy,60132724728767077,14000741,Ezequiel Muñoz,real,player,purple,profile from
 Italy,875831566866742319,,Ezio Loik,created,player,green,
 Italy,3524387866512358521,,Ezio Pascutti,created,player,green,
 Italy,3865473433145287098,28018401,Fabio Borini,recreated,player,blue,"recreated as new player 3865473433145287098; from FM26: height 180, home-grown 1 club(s), 2 nation(s), body type, nationality, birth city, personality, ethnicity, skin tone, 2 language(s); hair colour, hair length and preferred moves not copied yet; PA 140 -> -75"
-Italy,47772921244531,11123,Fabio Cannavaro,real,player,dropped,moved to a senior team: Itália / Serie A - Atual has him at Parma (ITA) - changes dropped - every change dropped
+Italy,47772921244531,11123,Fabio Cannavaro,real,player,purple,"profile from FM16 - redo by hand; club set to Parma Calcio 1913, where his own country's squad sheet lists him (Itália / Serie A - Atual: Fabio Cannavaro); the file had Juventus"
 Italy,2781567122275990796,,Fabio Capello,created,staff,green,
 Italy,34114925240071,7943,Fabio Galante,real,player,purple,profile from FM19 - redo by hand
 Italy,26201155937572304,6100432,Fabio Grosso,real,player,purple,profile from FM15 - redo by hand
@@ -3747,7 +3746,7 @@ Italy,185299870038511936,43143488,Federico Dimarco,real,player,green,
 Italy,37796365048629144,8800152,Federico Gasperoni,real,player,purple,"his move opened on 1/7/2027: career read a year late, moved into 2026/2027; profile from FM19 - redo by hand"
 Italy,48253957581795,11235,Federico Giunti,real,player,purple,profile from FM16 - redo by hand
 Italy,3865472672936075529,829683,Federico Marchetti,recreated,player,yellow,"recreated as new player 3865472672936075529 (already missing in FM26); from FM24: height 188, home-grown 1 club(s), 1 nation(s), nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; history from FM24's database, +18 (as his date of birth): 12 season(s); contract joined date set to 1/7/2024, the career's open spell; not in the squad sheet - club left as FM27 has it; no club in the file; set to S.S. Lazio, where the squad sheets list him (Itália / Serie A - Atual: Federico Marchetti), FM27 had Ħamrun Spartans FC"
-Italy,339322319341454298,79004634,Federico Santander,real,staff,dropped,not in the Staff tab nor in any squad sheet at his club - every change dropped
+Italy,339322319341454298,79004634,Federico Santander,real,staff,green,
 Italy,626762800783451336,,Felice Borel,created,player,green,
 Italy,3244852260809374832,,Felice Gasperi,created,player,green,
 Italy,3595793865688667,837211,Felipe,real,player,orange,"staff in FM27: made a player first, retirements cleared, 38 attribute(s) and positions from FM24; from FM26: height 188 (FM24); body type not copied yet; profile from FM17, its empty attributes filled from FM24 - check it; PA 133 -> -7; the squad sheets list him at another club (Avulsos - América do Sul / Jogadores livres: Felipe at ) - kept until you decide"
@@ -3789,7 +3788,7 @@ Italy,1520418423138,354,Frank de Boer,real,player,purple,profile from FM16 - red
 Italy,3865473531929534929,5262184,Fredy Guarín,recreated,player,purple,"recreated as new player 3865473531929534929 (already missing in FM26); from FM17: height 183, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM21 - redo by hand"
 Italy,3091086946418582756,,Fulvio Bernardini,created,player,green,
 Italy,3865472509727318243,837385,Fulvio Collovati,recreated,player,purple,"recreated as new player 3865472509727318243 (already missing in FM26); from FM17: nationality, personality; hair colour, hair length and preferred moves not copied yet; playing history could not be rebuilt - check it; profile from FM15 - redo by hand; PA 148 -> -8"
-Italy,2162718452965080162,,Fábio Henrique Simplício,created,staff,green,
+Italy,2162718452965080162,,Fábio Henrique Simplício,created,player,purple,"created career never rebuilt by the converter - edit by hand; career reads season 2028, not 2026"
 Italy,129001077932182988,30035404,Gabriel Barbosa,real,player,dropped,moved to a senior team: Brasil / Brasileirão Série A - Atual has him at Flamengo (BRA) - changes dropped - every change dropped
 Italy,3865472565561893104,4635,Gabriel Batistuta,recreated,player,purple,"recreated as new player 3865472565561893104 (already missing in FM26); from FM17: nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM18 - redo by hand"
 Italy,36254153961426166,8441078,Gabriel Paletta,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM17; from FM26: height 190 (FM17); body type not copied yet; history: FM26's rows with the file's FM26 edits, +1 (7 seasons); contract joined date set to 1/7/2025, the career's open spell"
@@ -3820,9 +3819,9 @@ Italy,949292056137333693,,Gian Paolo Manighetti,created,player,green,
 Italy,4169682216607048687,,Giancarlo Antognoni,created,player,green,
 Italy,343601429619193774,80000942,Giancarlo González,real,player,green,
 Italy,498161095231044628,,Giancarlo Marocchi,created,player,green,
-Italy,26201641268876865,6100545,Gianfranco Matteoli,real,player,dropped,moved to a senior team: Itália / Serie B - Histórica has him at Como (ITA) - changes dropped - every change dropped
+Italy,26201641268876865,6100545,Gianfranco Matteoli,real,player,purple,"profile from FM17 - redo by hand; club set to Como 1907, where his own country's squad sheet lists him (Itália / Serie B - Histórica: Gianfranco Matteoli); the file had Cagliari Calcio"
 Italy,4165302351213264177,,Gianfranco Zigoni,created,player,green,
-Italy,184972778214074307,43067331,Gianluca Caprari,real,player,dropped,moved to a senior team: Itália / Serie C G2 - Atual has him at Pescara (ITA) - changes dropped - every change dropped
+Italy,184972778214074307,43067331,Gianluca Caprari,real,player,purple,"history: FM26's rows with the file's FM26 edits, +1 (21 seasons); contract joined date set to 1/7/2024, the career's open spell; profile from FM19 - redo by hand; club set to Delfino Pescara, where his own country's squad sheet lists him (Itália / Serie C G2 - Atual: Gianluca Caprari); the file had Catania Football Club"
 Italy,34285813398884036,7982788,Gianluca Curci,real,player,blue,"staff in FM27: made a player first, retirements cleared, 29 attribute(s) and positions from FM17; from FM26: height 191 (FM17); body type not copied yet; profile from FM15, its empty attributes filled from FM24 - check it"
 Italy,184770773017194506,43020298,Gianluca Lapadula,real,player,green,"his move opened on 1/7/2027: career read a year late, moved into 2026/2027; born 7/2/2002: FM26's date moved by the career's +12"
 Italy,185085181803204094,43093502,Gianluca Mancini,real,player,green,
@@ -3840,7 +3839,7 @@ Italy,16328112748495445,3801685,Gianpaolo Bellini,real,player,purple,profile fro
 Italy,2747887246645421045,,Gianpiero Combi,created,player,green,
 Italy,3951828973224885560,,Gilberto D'Ignazio Pulpito,created,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 Italy,23128403189312297,5385001,Gilberto Martínez,real,player,blue,"staff in FM27: made a player first, retirements cleared, 9 attribute(s) and positions from FM17; from FM26: height 174 (FM17); body type not copied yet; born 1/10/2003: FM26's date moved by the career's +24; profile from FM17, its empty attributes filled from FM24 - check it; club set to Brescia (his open club spell)"
-Italy,819886718733417589,,Gino Cappello,created,player,dropped,moved to a senior team: Itália / Serie B - Histórica has him at Padova (ITA) - changes dropped - every change dropped
+Italy,819886718733417589,,Gino Cappello,created,player,yellow,"club set to Calcio Padova, where his own country's squad sheet lists him (Itália / Serie B - Histórica: Gino Cappello); the file had Bologna FC 1909"
 Italy,417785880412585254,,Gino Colaussi,created,player,green,
 Italy,2696872222624742706,,Gino Pivatelli,created,player,green,PA 159 -> -85
 Italy,1940525028645436676,,Giorgio Chinaglia,created,player,green,
@@ -3855,7 +3854,7 @@ Italy,64544768539316,15028,Giovanni Lopez,real,player,dropped,not in the Compara
 Italy,520607156960656529,,Giovanni Luigi Cecilio De Prà,created,player,green,
 Italy,60263278849693986,14031138,Giovanni Simeone,real,player,green,"empty career, birth date still in FM17's frame: moved +9 (born 9/8/2011); PA 153 -> -8"
 Italy,20160576492118,4694,Giovanni Tedesco,real,player,purple,profile from FM16 - redo by hand
-Italy,3570501525394449610,,Giovanni Trapattoni,created,player,dropped,moved to a senior team: Itália / Serie A - Histórica has him at Juventus (ITA) - changes dropped - every change dropped
+Italy,3570501525394449610,,Giovanni Trapattoni,created,player,yellow,"club set to Juventus, where his own country's squad sheet lists him (Itália / Serie A - Histórica: Giovanni Trapattoni); the file had Associazione Calcio Milan"
 Italy,2127784267016207283,,Giovanni Vavassori,created,player,green,
 Italy,3865472870504571191,14452,Giuliano Giannichedda,recreated,player,purple,"recreated as new player 3865472870504571191 (already missing in FM26); from FM17: nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM17 - redo by hand"
 Italy,26199343461372970,6100010,Giulio Migliaccio,real,player,purple,profile from FM17 - redo by hand
@@ -3972,14 +3971,14 @@ Italy,158925626918870532,37002756,Kevin Strootman,real,player,green,
 Italy,2769799998596357518,,Kewullay Conteh,created,player,green,
 Italy,184872327518932071,43043943,Khouma Babacar,real,player,green,"empty career, birth date still in FM19's frame: moved +7 (born 17/3/2012); PA 147 -> -8"
 Italy,365520717910021928,85104424,Kingsley Coman,real,player,green,
-Italy,2709784036777819071,,Klas Inge Ingesson,created,staff,green,
+Italy,2709784036777819071,,Klas Inge Ingesson,created,player,purple,"created career never rebuilt by the converter - edit by hand; club spells open after 2026 and do not match his playing history - fix by hand; career reads season 2028, not 2026"
 Italy,945119461049531713,,Knut Erik Alexander Nordahl,created,player,green,
 Italy,412550592632302740,96054420,Krzysztof Piątek,real,player,green,
 Italy,2113540123943140385,,Kurt Hamrin,created,player,green,
 Italy,3865472582741762292,12012662,Kwadwo Asamoah,recreated,player,orange,"recreated as new player 3865472582741762292 (already missing in FM26); from FM17: height 173, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; his move opened on 1/7/2027: career read a year late, moved into 2026/2027; PA 153 -> -8; the squad sheets list him at another club (Itália / Itália - Primavera: Kwadwo Asamoah at Udinese) - kept until you decide"
 Italy,107454283565089050,25018650,Ladislav Krejčí,real,player,green,"empty career, birth date still in FM17's frame: moved +9 (born 5/7/2012); PA 135 -> -75"
 Italy,51067161161330,11890,Lamberto Zauli,real,player,purple,profile from FM18 - redo by hand
-Italy,60604823239086020,14110660,Lautaro Martínez,real,player,dropped,moved to a senior team: Itália / Serie A - Atual has him at Inter (ARG) - changes dropped - every change dropped
+Italy,60604823239086020,14110660,Lautaro Martínez,real,player,yellow,"club set to FC Internazionale Milano, where his own country's squad sheet lists him (Itália / Serie A - Atual: Lautaro Martínez); the file had Racing Club de Avellaneda"
 Italy,82682338125135654,19250982,Leandrinho,real,player,green,"his move opened on 1/1/2027: career read a year late, moved into 2026/2027"
 Italy,9070494189894033,2111889,Leandro Castán,real,player,blue,"staff in FM27: made a player first, retirements cleared, 31 attribute(s) and positions from FM17; from FM26: height 184 (FM17); body type not copied yet; profile from FM16, its empty attributes filled from FM24 - check it"
 Italy,184719083085775111,43008263,Ledian Memushaj,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM17; from FM26: height 175 (FM17); body type not copied yet; club set to Delfino Pescara (his open club spell)"
@@ -4006,7 +4005,7 @@ Italy,184795005222684180,43025940,Luca Marrone,real,player,green,
 Italy,3598662903843063,837879,Luca Rigoni,real,player,blue,"staff in FM27: made a player first, retirements cleared, 42 attribute(s) and positions from FM17; from FM26: height 185 (FM17); body type not copied yet; profile from FM17, its empty attributes filled from FM24 - check it"
 Italy,34275204829660446,7980318,Luca Rossettini,real,player,blue,"staff in FM27: made a player first, retirements cleared, 36 attribute(s) and positions from FM17; from FM26: height 187 (FM17); body type not copied yet; profile from FM15, its empty attributes filled from FM24 - check it"
 Italy,2201533738866343175,,Luca Toni,created,player,green,
-Italy,185039139753780254,43082782,Luca Valzania,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+Italy,185039139753780254,43082782,Luca Valzania,real,player,green,PA 138 -> -75
 Italy,4108827709315317,956661,Lucas Biglia,real,player,blue,"staff in FM27: made a player first, retirements cleared, 25 attribute(s) and positions from FM24; from FM26: height 178 (FM24); body type not copied yet; profile from FM16, its empty attributes filled from FM24 - check it"
 Italy,60605549088559213,14110829,Lucas Boyé,real,player,green,"empty career, birth date still in FM17's frame: moved +9 (born 28/2/2012); PA 145 -> -75"
 Italy,120631651254178265,28086745,Lucas Evangelista,real,player,green,
@@ -4038,7 +4037,7 @@ Italy,82668431021027968,19247744,Léo Duarte,real,staff,green,
 Italy,2093719189174516993,,Maicon Douglas Sisenando,created,player,green,
 Italy,918679865713654919,,Manlio Scopigno,created,staff,green,
 Italy,3865472784605225251,43050841,Manolo Gabbiadini,recreated,player,yellow,"recreated as new player 3865472784605225251; from FM26: height 186, home-grown 1 club(s), 1 nation(s), body type, nationality, birth city, personality, ethnicity, skin tone, 1 language(s); hair colour, hair length and preferred moves not copied yet; empty career, birth date still in FM17's frame: moved +9 (born 26/11/2013); not in the squad sheet - club left as FM27 has it; PA 155 -> -85; no club in the file; set to Atalanta, where the squad sheets list him (Itália / Itália - Primavera: Manolo Gabbiadini), FM27 had no club"
-Italy,185098221323917786,43096538,Manuel Lazzari,real,player,dropped,moved to a senior team: Itália / Serie B - Histórica has him at S.P.A.L. (ITA) - changes dropped - every change dropped
+Italy,185098221323917786,43096538,Manuel Lazzari,real,player,purple,profile from FM19 - redo by hand
 Italy,185402373728022138,43167354,Manuel Locatelli,real,player,purple,"his move opened on 1/7/2027: career read a year late, moved into 2026/2027; profile from FM18 - redo by hand"
 Italy,3865473441735221692,833422,Manuel Pasqual,recreated,player,purple,"recreated as new player 3865473441735221692 (already missing in FM26); from FM17: height 178, nationality, birth city, personality, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM19 - redo by hand"
 Italy,185957030099724015,43296495,Marash Kumbulla,real,player,green,
@@ -4050,7 +4049,7 @@ Italy,3566111346699100,830300,Marco Borriello,real,player,green,"staff in FM27: 
 Italy,16330341836522588,3802204,Marco Cassetti,real,player,purple,profile from FM19 - redo by hand
 Italy,1741816008238195943,,Marco Delvecchio,created,player,green,
 Italy,3030584759338061,705613,Marco Di Loreto,real,player,purple,profile from FM16 - redo by hand
-Italy,4917737555065,1145,Marco Di Vaio,real,player,dropped,moved to a senior team: Itália / Serie A - Atual has him at Bologna (ITA) - changes dropped - every change dropped
+Italy,4917737555065,1145,Marco Di Vaio,real,player,purple,"profile from FM17 - redo by hand; club set to Genoa (his open club spell); club set to Bologna FC 1909, where his own country's squad sheet lists him (Itália / Serie A - Atual: Marco Di Vaio); the file had Genoa"
 Italy,2484971219278527505,,Marco Evangelista de Moraes,created,player,green,
 Italy,3587356914614959164,,Marco Lanna,created,player,green,PA 143 -> -75
 Italy,16327039006671195,3801435,Marco Marchionni,real,player,purple,profile from FM18 - redo by hand
@@ -4095,13 +4094,13 @@ Italy,130403605683010560,,Massimo Ambrosini,created,player,green,
 Italy,64579128277692,15036,Massimo Beghetto,real,player,purple,profile from FM18 - redo by hand
 Italy,3865473519044633038,3803572,Massimo Bonini,recreated,player,purple,"recreated as new player 3865473519044633038; from FM26: body type, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM19 - redo by hand; PA 148 -> -8"
 Italy,364686353623579962,,Massimo Briaschi,created,player,green,
-Italy,3478923510570,810,Massimo Carrera,real,player,dropped,moved to a senior team: Itália / Serie C G1 - Histórica has him at Pro Sesto (ITA) - changes dropped - every change dropped
-Italy,3865473454620123583,6100012,Massimo Gobbi,recreated,player,dropped,moved to a senior team: Itália / Serie C G1 - Atual has him at Treviso (ITA) - changes dropped - every change dropped
+Italy,3478923510570,810,Massimo Carrera,real,player,purple,"profile from FM17 - redo by hand; club set to Pro Sesto, where his own country's squad sheet lists him (Itália / Serie C G1 - Histórica: Massimo Carrera); the file had Atalanta"
+Italy,3865473454620123583,6100012,Massimo Gobbi,recreated,player,purple,"recreated as new player 3865473454620123583 (already missing in FM26); from FM17: height 182, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM18 - redo by hand; not in the squad sheet - club left as FM27 has it; club set to Treviso FBC 1993, where his own country's squad sheet lists him (Itália / Serie C G1 - Atual: Massimo Gobbi); the file had Parma Calcio 1913"
 Italy,3021024162134939,703387,Massimo Maccarone,real,player,blue,"staff in FM27: made a player first, retirements cleared, 37 attribute(s) and positions from FM17; from FM26: height 181 (FM17); body type not copied yet; reputations from CA 135; profile from FM15, its empty attributes filled from FM24 - check it"
 Italy,3029584031957860,705380,Massimo Oddo,real,player,purple,profile from FM18 - redo by hand
 Italy,3852138418597952945,,Massimo Paganin,created,player,green,
 Italy,6057136544384239,1410287,Massimo Volta,real,player,purple,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM26; from FM26: height 184, home-grown 0 club(s), 1 nation(s); body type not copied yet; no date of birth to move - set his age by hand"
-Italy,186512403730964491,43425803,Matias Rocchi,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+Italy,186512403730964491,43425803,Matias Rocchi,real,player,purple,no date of birth to move - set his age by hand; club set to Bologna FC 1909 (his open club spell)
 Italy,1616734556752494286,,Matjaž Florijančič,created,player,green,
 Italy,103096742889539057,24004081,Mato Jajalo,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM24; from FM26: height 182 (FM24); body type not copied yet; PA 126 -> -7"
 Italy,16332953176639164,3802812,Matteo Brighi,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM17; from FM26: height 178 (FM17); body type not copied yet; empty career, birth date still in FM16's frame: moved +10 (born 14/2/2011); PA 142 -> -75"
@@ -4131,7 +4130,7 @@ Italy,3865472840439800112,951030,Maxi López,recreated,player,purple,"recreated 
 Italy,146035639786590884,34001572,Maxime Gonalons,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM24; from FM26: height 187 (FM24); body type not copied yet"
 Italy,4032736360261123169,,Maximiliano Emilio Faotto,created,player,orange,the squad sheets list him at another club (Avulsos - América do Sul / Camadas jovens: Maximiliano Faotto at Club Nacional) - kept until you decide
 Italy,335184655221706923,78041259,Maximiliano Olivera,real,player,purple,born 5/3/2006: FM26's date moved by the career's +14; profile from FM17 - redo by hand; PA 135 -> -75
-Italy,36262958644385016,8443128,Medhi Benatia,real,player,orange,"staff in FM27: made a player first, retirements cleared, 29 attribute(s) and positions from FM17; from FM26: height 190 (FM17); body type not copied yet; profile from FM17, its empty attributes filled from FM24 - check it; his surname is on his club's squad sheet (Itália / Serie A - Atual: Mehdi Benatia) - the same player under another name? - kept until you decide"
+Italy,36262958644385016,8443128,Medhi Benatia,real,player,blue,"staff in FM27: made a player first, retirements cleared, 29 attribute(s) and positions from FM17; from FM26: height 190 (FM17); body type not copied yet; profile from FM17, its empty attributes filled from FM24 - check it; the squad sheet spells him Mehdi Benatia"
 Italy,36537669047668433,8507089,Mehmet Hetemaj,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM24; from FM26: height 185 (FM24); body type not copied yet"
 Italy,399537099420430560,93024480,Melker Hallberg,real,player,green,PA 125 -> -65
 Italy,357241846322507153,83176849,Merih Demiral,real,player,green,
@@ -4171,7 +4170,7 @@ Italy,185283149730824715,43139595,Nicolò Barella,real,player,green,club set to 
 Italy,185845455439282549,43270517,Nicolò Zaniolo,real,player,yellow,"empty career, birth date still in FM19's frame: moved +7 (born 2/7/2011); not in the squad sheet - club left as FM27 has it; no club in the file; set to ACF Fiorentina, where the squad sheets list him (Itália / Itália - Primavera: Nicolò Zaniolo), FM27 had Udinese Calcio"
 Italy,2847030741966172,662876,Nikola Kalinić,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM24; from FM26: height 187 (FM24); body type not copied yet; reputations from CA 146"
 Italy,266524212795204188,62055004,Nikola Maksimović,real,player,green,PA 144 -> -75
-Italy,267109148686349915,62191195,Nikola Milenković,real,player,dropped,moved to a senior team: Itália / Serie A - Atual has him at Fiorentina (SRB) - changes dropped - every change dropped
+Italy,267109148686349915,62191195,Nikola Milenković,real,player,yellow,"his move opened on 1/7/2027: career read a year late, moved into 2026/2027; club set to ACF Fiorentina, where his own country's squad sheet lists him (Itália / Serie A - Atual: Nikola Milenkovic); the file had FK Partizan Beograd"
 Italy,266532270153853360,62056880,Nikola Ninković,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 Italy,2056852362431724546,,Nils Liedholm,created,player,green,
 Italy,270638997624160444,63013052,Norbert Gyömbér,real,player,green,"empty career, birth date still in FM17's frame: moved +9 (born 3/7/2009); PA 131 -> -7"
@@ -4203,16 +4202,16 @@ Italy,3865472556971958510,3802422,Patrice Evra,recreated,player,purple,"recreate
 Italy,185402360843120247,43167351,Patrick Cutrone,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 Italy,107555176641862877,25042141,Patrik Schick,real,player,green,"empty career, birth date still in FM17's frame: moved +9 (born 24/1/2012); PA 163 -> -85"
 Italy,3865472479662547164,135879,Paul Codrea,recreated,player,purple,"recreated as new player 3865472479662547164 (already missing in FM26); from FM24: nationality, birth city, personality, ethnicity, skin tone, 3 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM15 - redo by hand"
-Italy,60319164964162550,14044150,Paulo Dybala,real,player,purple,profile from FM16 - redo by hand; his surname is on his club's squad sheet (Itália / Serie A - Histórica: Paolo Dybala) - the same player under another name? - kept until you decide
+Italy,60319164964162550,14044150,Paulo Dybala,real,player,purple,profile from FM16 - redo by hand; the squad sheet spells him Paolo Dybala
 Italy,2825503151655386206,,Paulo Vítor Barreto,created,player,green,
-Italy,36249523986680,8440,Pavel Nedved,real,player,dropped,moved to a senior team: Itália / Serie A - Atual has him at Lazio (CZE) - changes dropped - every change dropped
-Italy,184841008617402347,43036651,Pedro Obiang,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM26; from FM26: height 186, home-grown 1 club(s), 1 nation(s); body type not copied yet; reputations from CA 100"
+Italy,36249523986680,8440,Pavel Nedved,real,player,purple,"profile from FM16 - redo by hand; club set to S.S. Lazio, where his own country's squad sheet lists him (Itália / Serie A - Atual: Pavel Nedved); the file had Juventus"
+Italy,184841008617402347,43036651,Pedro Obiang,real,player,dropped,"his changes belong in the England file (76 changes there, last in FM24; 70 here, last in FM24) - every change dropped"
 Italy,599075157191589114,,Pedro Waldemar Manfredini,created,player,green,
-Italy,2441268651436440894,,Per Bredesen,created,player,dropped,moved to a senior team: Itália / Serie A - Atual has him at Frosinone (NOR) - changes dropped - every change dropped
+Italy,2441268651436440894,,Per Bredesen,created,player,yellow,"club set to Frosinone Calcio, where his own country's squad sheet lists him (Itália / Serie A - Atual: Per Bredesen); the file had ACR Messina"
 Italy,116072595008020329,27025257,Peter Ankersen,real,player,purple,profile from FM19 - redo by hand
 Italy,3865472943519015240,12485,Phil Masinga,recreated,player,dropped,"removed by you: Phil Masinga (recreated): the created record is kept - user, 2026-12-11 (Comparativo duplicate cleanup) - every change dropped"
 Italy,4260821290091593426,,Phil Masinga,created,player,green,
-Italy,1010564888510757903,,Philippe Mexès,created,player,orange,his surname is on his club's squad sheet (Itália / Serie A - Atual: Phillipe Mexés) - the same player under another name? - kept until you decide
+Italy,1010564888510757903,,Philippe Mexès,created,player,green,the squad sheet spells him Phillipe Mexés
 Italy,64609193048771,15043,Pierluigi Brivio,real,player,purple,profile from FM18 - redo by hand
 Italy,3865472612806533371,8433,Pierluigi Casiraghi,recreated,player,purple,"recreated as new player 3865472612806533371 (already missing in FM26); from FM17: nationality, birth city, personality; hair colour, hair length and preferred moves not copied yet; empty career, birth date still in FM16's frame: moved +10 (born 4/3/2011); profile from FM16 - redo by hand"
 Italy,2546448230102236288,,Pierluigi Cera,created,player,green,
@@ -4230,7 +4229,7 @@ Italy,186161616571949313,43344129,Pietro Pellegri,real,player,green,"history: FM
 Italy,2095430625747035323,,Pietro Rava,created,player,green,PA 160 -> -85
 Italy,3865472668641108232,9730,Pietro Vierchowod,recreated,player,purple,"recreated as new player 3865472668641108232 (already missing in FM26); from FM17: nationality, birth city, personality; hair colour, hair length and preferred moves not copied yet; profile from FM16 - redo by hand"
 Italy,3865472466777645273,825458,Pinga,recreated,player,purple,"recreated as new player 3865472466777645273 (already missing in FM26); hair colour, hair length and preferred moves not copied yet; profile from FM15 - redo by hand; PA 136 -> -75"
-Italy,185083760169028787,43093171,Piotr Zieliński,real,player,dropped,moved to a senior team: Itália / Serie A - Atual has him at Napoli (POL) - changes dropped - every change dropped
+Italy,185083760169028787,43093171,Piotr Zieliński,real,player,yellow,"empty career, birth date still in FM16's frame: moved +10 (born 20/5/2012); PA 161 -> -85; club set to Napoli, where his own country's squad sheet lists him (Itália / Serie A - Atual: Piotr Zielinski); the file had KGHM Zagłębie Lubin"
 Italy,288669455020560215,67211095,Pol Lirola,real,player,purple,"empty career, birth date still in FM16's frame: moved +10 (born 13/8/2011); profile from FM16 - redo by hand"
 Italy,1842254699444206520,,Poul Åge Rasmussen,created,player,orange,his surname is on his club's squad sheet (Itália / Serie A - Atual: Poul Aage Rasmussen) - the same player under another name? - kept until you decide
 Italy,1584222710797073515,,Preben Elkjær Larsen,created,player,green,
@@ -4238,10 +4237,10 @@ Italy,412502115336421501,96043133,Przemysław Szymiński,real,player,dropped,not
 Italy,36531389805480219,8505627,Përparim Hetemaj,real,player,blue,"staff in FM27: made a player first, retirements cleared, 35 attribute(s) and positions from FM17; from FM26: height 175 (FM17); body type not copied yet; profile from FM19, its empty attributes filled from FM24 - check it"
 Italy,2256415037133061051,,Rachid Neqrouz,created,player,green,
 Italy,266399143347515548,62025884,Rade Krunić,real,player,green,
-Italy,35087013778335604,8169332,Radja Nainggolan,real,player,dropped,moved to a senior team: Itália / Serie A - Atual has him at Cagliari (BEL) - changes dropped - every change dropped
+Italy,35087013778335604,8169332,Radja Nainggolan,real,player,purple,"profile from FM19 - redo by hand; club set to Cagliari Calcio, where his own country's squad sheet lists him (Itália / Serie A - Atual: Radja Nainggolan); the file had Associazione Sportiva Roma"
 Italy,81674880531180255,19016415,Rafael Cabral,real,player,green,"his move opened on 1/1/2027: career read a year late, moved into 2026/2027; PA 140 -> -75"
-Italy,81831676902291834,19052922,Rafael Toloi,real,player,dropped,moved to a senior team: Itália / Serie A - Atual has him at Atalanta (ITA/BRA) - changes dropped - every change dropped
-Italy,1182375954151537805,,Raffaele Constantino,created,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+Italy,81831676902291834,19052922,Rafael Toloi,real,player,purple,"profile from FM17 - redo by hand; club set to Atalanta, where his own country's squad sheet lists him (Itália / Serie A - Atual: Rafael Tóloi); the file had Goiás Esporte Clube"
+Italy,1182375954151537805,,Raffaele Constantino,created,player,green,the squad sheet spells him Raffaele Costantino
 Italy,184872297454160992,43043936,Raffaele Maiello,real,player,green,
 Italy,3570840105693097,831401,Raffaele Palladino,real,player,green,"staff in FM27: made a player first, retirements cleared, 54 attribute(s) and positions from FM17; from FM26: height 182 (FM17); body type not copied yet"
 Italy,3437651203833101427,,Raffaele Sansone,created,player,green,PA 138 -> -75
@@ -4256,14 +4255,14 @@ Italy,3836709384242232366,,Renato Zaccarelli,created,player,green,
 Italy,981803455329500307,,Renzo De Vecchi,created,player,green,
 Italy,24582636166403527,5723591,Reto Ziegler,real,player,blue,"staff in FM27: made a player first, retirements cleared, 19 attribute(s) and positions from FM24; from FM26: height 183 (FM24); body type not copied yet; profile from FM18, its empty attributes filled from FM24 - check it"
 Italy,185245993968738368,43130944,Rey Manaj,real,player,green,
-Italy,90298895690681950,21024350,Riad Bajić,real,player,orange,his surname is on his club's squad sheet (Turquia / Süper Lig - Atual: Ruad Bajic) - the same player under another name? - kept until you decide
+Italy,90298895690681950,21024350,Riad Bajić,real,player,green,the squad sheet spells him Ruad Bajic
 Italy,1798862223945923833,,Ricardo Izecson dos Santos Leite,created,player,green,
 Italy,159025802736105760,37026080,Ricardo Kishna,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM24; from FM26: height 187 (FM24); body type not copied yet"
 Italy,3797411511520623643,,Ricardo Rogério de Brito,created,player,green,
 Italy,60171577002935739,14009787,Ricardo Álvarez,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 Italy,184811961753572736,43029888,Riccardo Ferri,real,player,purple,profile from FM18 - redo by hand
 Italy,3865472629986402559,7982726,Riccardo Montolivo,recreated,player,purple,"recreated as new player 3865472629986402559 (already missing in FM26); from FM17: height 181, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM19 - redo by hand"
-Italy,185380757157616337,43162321,Riccardo Orsolini,real,player,dropped,moved to a senior team: Itália / Serie A - Atual has him at Bologna (ITA) - changes dropped - every change dropped
+Italy,185380757157616337,43162321,Riccardo Orsolini,real,player,yellow,"club set to Bologna FC 1909, where his own country's squad sheet lists him (Itália / Serie A - Atual: Riccardo Orsolini); the file had Ascoli Calcio 1898"
 Italy,184926212178640233,43056489,Riccardo Saponara,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM24; from FM26: height 184 (FM24); body type not copied yet"
 Italy,159085322392907586,37039938,Rick Karsdorp,real,player,green,
 Italy,2215019738607287732,,Riza Lushta,created,player,green,
@@ -4281,8 +4280,8 @@ Italy,3865472544087056619,11129,Roberto Mussi,recreated,player,purple,"recreated
 Italy,907738075749841962,,Roberto Rosato,created,player,green,
 Italy,47777216211828,11124,Roberto Sensini,real,player,purple,profile from FM16 - redo by hand
 Italy,2731283792658070824,,Roberto Tricella,created,player,green,
-Italy,159093203657897581,37041773,Robin Gosens,real,player,dropped,moved to a senior team: Itália / Serie A - Atual has him at Atalanta (GER) - changes dropped - every change dropped
-Italy,292088764385047855,68007215,Robin Olsen,real,player,dropped,moved to a senior team: Dinamarca / SAS Ligaen - Atual has him at FC Copenhaga (SWE) - changes dropped - every change dropped
+Italy,159093203657897581,37041773,Robin Gosens,real,player,purple,"profile from FM17 - redo by hand; club set to Atalanta, where his own country's squad sheet lists him (Itália / Serie A - Atual: Robin Gosens); the file had Heracles Almelo"
+Italy,292088764385047855,68007215,Robin Olsen,real,player,green,
 Italy,2346023804572695842,,Rodolfo Ostromann,created,player,green,
 Italy,60535725805211884,14094572,Rodrigo Bentancur,real,player,green,"empty career, birth date still in FM17's frame: moved +9 (born 25/6/2010); PA 160 -> -85"
 Italy,60337173762038871,14048343,Rodrigo De Paul,real,player,green,
@@ -4294,7 +4293,7 @@ Italy,3865472505432350946,7988251,Romeo Benetti,recreated,player,purple,"recreat
 Italy,3865472771720323360,3300184,Roque Júnior,recreated,player,purple,"recreated as new player 3865472771720323360 (already missing in FM26); from FM24: nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM16 - redo by hand; PA 144 -> -75"
 Italy,3865472793195159845,2010704,Ruud Gullit,recreated,player,purple,"recreated as new player 3865472793195159845; from FM26: nationality, birth city, personality, ethnicity, skin tone, 2 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM18 - redo by hand"
 Italy,3865473446030188989,8833765,Rômulo,recreated,player,purple,"recreated as new player 3865473446030188989; from FM26: height 178, home-grown 0 club(s), 1 nation(s), body type, nationality, birth city, personality, ethnicity, skin tone, 1 language(s); hair colour, hair length and preferred moves not copied yet; reputations from CA 136; profile from FM18 - redo by hand"
-Italy,3945262462150540314,,Salvatore Bagni,created,player,dropped,moved to a senior team: Itália / Serie B - Histórica has him at Perugia (ITA) - changes dropped - every change dropped
+Italy,3945262462150540314,,Salvatore Bagni,created,player,yellow,"club set to Perugia, where his own country's squad sheet lists him (Itália / Serie B - Histórica: Salvatore Bagni); the file had Napoli"
 Italy,3999251592630664622,,Salvatore Schillaci,created,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 Italy,6017305017671861,1401013,Salvatore Sirigu,real,player,purple,profile from FM17 - redo by hand
 Italy,37468684813671826,8723858,Sami Khedira,real,player,blue,"staff in FM27: made a player first, retirements cleared, 19 attribute(s) and positions from FM17; from FM26: height 189 (FM17); body type not copied yet; profile from FM19, its empty attributes filled from FM24 - check it; PA 159 -> -85"
@@ -4305,14 +4304,14 @@ Italy,3865472952108949834,961210,Santiago Gentiletti,recreated,player,purple,"re
 Italy,365251887316968104,85041832,Saphir Taïder,real,player,green,
 Italy,3865472655756206341,60,Sebastiano Rossi,recreated,player,purple,"recreated as new player 3865472655756206341 (already missing in FM26); from FM17: nationality, birth city, personality, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM17 - redo by hand"
 Italy,296361445096743722,69002026,Senad Lulić,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM17; from FM26: height 183 (FM17); body type not copied yet; his move opened on 1/7/2027: career read a year late, moved into 2026/2027; PA 147 -> -8"
-Italy,266833592174508989,62127037,Sergej Milinković-Savić,real,player,dropped,moved to a senior team: Itália / Serie A - Atual has him at Lazio (SRB) - changes dropped - every change dropped
+Italy,266833592174508989,62127037,Sergej Milinković-Savić,real,player,yellow,"club set to S.S. Lazio, where his own country's squad sheet lists him (Itália / Serie A - Atual: Sergej Milinkovic-Savic); the file had FK Vojvodina Novi Sad"
 Italy,3865472651461239044,106988,Serginho,recreated,player,purple,"recreated as new player 3865472651461239044 (already missing in FM26); from FM17: nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM16 - redo by hand"
 Italy,3865472836144832815,6300119,Sergio Almirón,recreated,player,purple,"recreated as new player 3865472836144832815 (already missing in FM26); from FM17: nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; no date of birth to move - set his age by hand; profile from FM17 - redo by hand; club set to Catania Football Club (his open club spell)"
 Italy,3865472608511566074,8159885,Sergio Brio,recreated,player,purple,"recreated as new player 3865472608511566074 (already missing in FM26); from FM17: nationality, birth city, personality; hair colour, hair length and preferred moves not copied yet; profile from FM16 - redo by hand; the squad sheets list him at another club (Itália / Itália - Primavera: Sergio Brio at Juventus FC) - kept until you decide"
 Italy,653065193909812540,,Sergio Campana,created,player,green,
 Italy,2911467003689204988,,Sergio Cervato,created,player,green,
 Italy,3819669423617899534,,Sergio Cragnotti,created,staff,green,
-Italy,3026457295765644,704652,Sergio Pellissier,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+Italy,3026457295765644,704652,Sergio Pellissier,real,player,purple,profile from FM19 - redo by hand; not in the squad sheet - club left as FM27 has it; the squad sheet spells him Sergio Pelissier
 Italy,3019215980902902,702966,Sergio Volpi,real,player,purple,profile from FM18 - redo by hand
 Italy,3865472535497122025,45001742,Seydou Doumbia,recreated,player,purple,"recreated as new player 3865472535497122025 (already missing in FM26); from FM17: height 178, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM16 - redo by hand"
 Italy,420953099148428957,98010781,Silvan Widmer,real,player,purple,profile from FM17 - redo by hand
@@ -4363,13 +4362,13 @@ Italy,3865473497569796553,2014660,Tomas Danilevicius,recreated,player,purple,"re
 Italy,62949249697997808,,Tomas Locatelli,created,player,green,
 Italy,3865472694410912014,830068,Tommaso Berni,recreated,player,purple,"recreated as new player 3865472694410912014 (already missing in FM26); from FM17: height 185, nationality, birth city, personality, skin tone; hair colour, hair length and preferred moves not copied yet; no date of birth to move - set his age by hand; profile from FM16 - redo by hand"
 Italy,158387314776243136,,Tommaso Maestrelli,created,player,green,
-Italy,3032294156322267,706011,Tommaso Rocchi,real,player,dropped,moved to a senior team: Itália / Serie B - Atual has him at Empoli (ITA) - changes dropped - every change dropped
+Italy,3032294156322267,706011,Tommaso Rocchi,real,player,purple,"profile from FM18 - redo by hand; club set to Empoli Football Club, where his own country's squad sheet lists him (Itália / Serie B - Atual: Tommaso Rocchi); the file had S.S. Lazio"
 Italy,3865472797490127142,86000589,Tomás Rincón,recreated,player,blue,"recreated as new player 3865472797490127142; from FM26: height 177, home-grown 0 club(s), 1 nation(s), body type, nationality, birth city, personality, ethnicity, skin tone, 3 language(s); hair colour, hair length and preferred moves not copied yet"
 Italy,4236365939495042209,,Tomáš Skuhravý,created,player,green,
 Italy,2071204184629869821,,Tomáš Ujfaluši,created,player,dropped,moved to a senior team: Chéquia / República Checa - Gambrinus Lig has him at Sigma Olomouc (CZE) - changes dropped - every change dropped
 Italy,2572196258394045759,,Tore André Flo,created,player,dropped,"removed by you: Tore André Flo (created): England's real record is kept (299 changes vs 268) - user, 2026-12-11 (Comparativo duplicate cleanup) - every change dropped"
 Italy,51261703087743982,,Ubaldo Passalacqua,created,player,green,
-Italy,3023638973275727095,,Ugo Ferrante,created,player,dropped,moved to a senior team: Itália / Serie A - Histórica has him at Vicenza (ITA) - changes dropped - every change dropped
+Italy,3023638973275727095,,Ugo Ferrante,created,player,yellow,"club set to Lanerossi Vicenza, where his own country's squad sheet lists him (Itália / Serie A - Histórica: Ugo Ferrante); the file had ACF Fiorentina"
 Italy,185521889782995757,43195181,Umar Sadiq,real,player,dropped,"his changes belong in the Spain file (243 changes there, last in FM24; 40 here, last in FM24) - every change dropped"
 Italy,2259064198210282482,,Umberto Caligaris,created,player,green,
 Italy,365118893654616499,85010867,Valentin Eysseric,real,player,orange,"empty career, birth date still in FM17's frame: moved +9 (born 25/3/2011); the squad sheets list him at another club (França / França - CJ: Valentin Eysseric at AS Monaco) - kept until you decide"
@@ -4404,7 +4403,7 @@ Italy,159002751646622761,37020713,Wesley Hoedt,real,player,green,"empty career, 
 Italy,3865472733065617687,856882,Wesley Sneijder,recreated,player,purple,"recreated as new player 3865472733065617687 (already missing in FM26); from FM24: nationality, birth city, personality, 4 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM19 - redo by hand"
 Italy,241601146495073443,,William Garbutt,created,staff,green,
 Italy,1847758085853707365,,William Negri,created,player,green,
-Italy,3865472526907187431,8440925,William Vainqueur,recreated,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
+Italy,3865472526907187431,8440925,William Vainqueur,recreated,player,blue,"recreated as new player 3865472526907187431 (already missing in FM26); from FM17: height 179, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; empty career, birth date still in FM17's frame: moved +9 (born 19/11/2010); PA 132 -> -7"
 Italy,193296424835660307,45005331,Yuto Nagatomo,real,player,purple,profile from FM16 - redo by hand; PA 145 -> -75
 Italy,8625552757794021,2008293,Zisis Vryzas,real,player,purple,profile from FM16 - redo by hand
 Italy,47824460852095,11135,Zé Maria,real,player,purple,profile from FM16 - redo by hand
@@ -4913,7 +4912,7 @@ Other Nations,118465788026343,,Akie Noah,created,player,green,
 Other Nations,452938661207026,105458,Akwá,real,player,purple,profile from FM20 - redo by hand
 Other Nations,1732478138460078,403374,Alain Gouaméné,real,player,purple,"his move opened on 1/7/2027: career read a year late, moved into 2026/2027; profile from FM20 - redo by hand"
 Other Nations,2985156603695234345,,Alakbar Mammadov,created,player,green,
-Other Nations,1940556419097837,451821,Alban Bushi,real,player,dropped,moved to a senior team: Avulsos - Europa / Albânia has him at KF Tirana (ALB) - changes dropped - every change dropped
+Other Nations,1940556419097837,451821,Alban Bushi,real,player,purple,"profile from FM20 - redo by hand; club set to FC Remscheid (his open club spell); club set to Klubi i Futbollit Tirana, where his own country's squad sheet lists him (Avulsos - Europa / Albânia: Alban Bushi); the file had FC Remscheid"
 Other Nations,47246628836858511,11000463,Alban Hoxha,real,player,purple,"staff in FM27: made a player first, retirements cleared, 32 attribute(s) and positions from FM26; from FM26: height 188, home-grown 1 club(s), 1 nation(s); body type not copied yet; reputations from CA 109; profile from FM19 - redo by hand; not in the squad sheet - club left as FM27 has it"
 Other Nations,3513965329504697372,,Albert Sarkisyan,created,player,green,
 Other Nations,325789042523553712,,Alberto Fouillioux,created,player,green,the squad sheet spells him Alberto Fouilloux
@@ -5112,7 +5111,7 @@ Other Nations,24568441299486942,5720286,Daniel Hasler,real,player,purple,profile
 Other Nations,3865473897001755174,5340207,Daniel Huss,recreated,player,purple,"recreated as new player 3865473897001755174; from FM26: nationality, birth city, personality, skin tone, 2 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM19 - redo by hand"
 Other Nations,3865473914181624362,98001688,Daniel Kaufmann,recreated,player,purple,"recreated as new player 3865473914181624362 (already missing in FM26); from FM17: height 186; hair colour, hair length and preferred moves not copied yet; reputations from CA 85; playing history could not be rebuilt - check it; no date of birth to move - set his age by hand; profile from FM19 - redo by hand; not in the squad sheet - club left as FM27 has it; no club in the file; set to FC Balzers, where the squad sheets list him (Suíça / Switzerland - Avulsos: Daniel Kaufmann), FM27 had USV Eschen/Mauren"
 Other Nations,616808843456764,143612,Danijel Bogdanović,real,player,purple,profile from FM19 - redo by hand; the squad sheet spells him Daniel Bogdanović
-Other Nations,257722459004050742,60005686,Danilo Rinaldi,real,player,dropped,moved to a senior team: Avulsos - Europa / São Marino has him at La Fiorita (SMR) - changes dropped - every change dropped
+Other Nations,257722459004050742,60005686,Danilo Rinaldi,real,player,purple,"born 18/4/1999: FM26's date moved by the career's +13; profile from FM19 - redo by hand; club set to Chengdu Rongcheng (his open club spell); club set to La Fiorita, where his own country's squad sheet lists him (Avulsos - Europa / São Marino: Danilo Rinaldi); the file had Chengdu Rongcheng"
 Other Nations,23128454728919861,5385013,Danny Fonseca,real,player,purple,profile from FM18 - redo by hand; not in the squad sheet - club left as FM27 has it
 Other Nations,602854494708811,140363,Dare Vršič,real,player,purple,"his move opened on 31/1/2027: career read a year late, moved into 2026/2027; profile from FM19 - redo by hand"
 Other Nations,3865473888411820580,5750043,Darko Božović,recreated,player,purple,"recreated as new player 3865473888411820580; from FM26: nationality, birth city, personality, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM19 - redo by hand"
@@ -5131,7 +5130,7 @@ Other Nations,266394019451530227,62024691,Dejan Blaževski,real,player,green,
 Other Nations,3865473815397376531,656570,Dejan Mezga,recreated,player,purple,"recreated as new player 3865473815397376531 (already missing in FM26); from FM24: height 175, home-grown 0 club(s), 1 nation(s), nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; reputations from CA 113; profile from FM19 - redo by hand"
 Other Nations,266687073660139131,62092923,Dejan Trajkovski,real,player,purple,profile from FM19 - redo by hand
 Other Nations,274897273015542173,64004509,Dejan Školnik,real,player,blue,"staff in FM27: made a player first, retirements cleared, 10 attribute(s) and positions from FM17; from FM26: height 175 (FM17); body type not copied yet; profile from FM19, its empty attributes filled from FM24 - check it"
-Other Nations,73030837939172649,17003817,Denis Polyakov,real,player,dropped,moved to a senior team: Avulsos - Europa / Bielorrússia has him at BATE Borisov (BLR) - changes dropped - every change dropped
+Other Nations,73030837939172649,17003817,Denis Polyakov,real,player,yellow,"club set to FC BATE Borisov, where his own country's squad sheet lists him (Avulsos - Europa / Bielorrússia: Denis Polyakov); the file had FC Dinamo Minsk"
 Other Nations,601385615893237,140021,Denis Romanenco,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 Other Nations,2432277592753479169,,Denis Uboa,created,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 Other Nations,3865473656483586542,650145,Devis Muka,recreated,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
@@ -5187,7 +5186,7 @@ Other Nations,33759370667356152,7860216,Elyaniv Barda,real,player,purple,profile
 Other Nations,14177626917854842,3300986,Emerson Sheik,real,player,purple,born 6/9/1998: FM26's date moved by the career's +20; profile from FM21 - redo by hand; club set to Al-Sadd Sports Club (his open club spell)
 Other Nations,4068894663428963439,,Emil Šterbal,created,player,green,
 Other Nations,249303764756182132,58045556,Emin Mahmudov,real,player,purple,profile from FM19 - redo by hand; not in the squad sheet - club left as FM27 has it
-Other Nations,2315174785357348199,,Emmanuel Debattista,created,player,dropped,moved to a senior team: Avulsos - Europa / Malta has him at Valletta F.C. (MLT) - changes dropped - every change dropped
+Other Nations,2315174785357348199,,Emmanuel Debattista,created,player,yellow,"PA 115 -> -65; club set to Valletta FC, where his own country's squad sheet lists him (Avulsos - Europa / Malta: Lolly Debattista); the file had Floriana FC"
 Other Nations,3456309160326897051,,Emmanuel Moh,created,player,green,
 Other Nations,3865474064505479757,13102277,Emmanuel Okwi,recreated,player,blue,"recreated as new player 3865474064505479757; from FM26: height 179, home-grown 1 club(s), 1 nation(s), body type, nationality, birth city, personality, ethnicity, skin tone, 3 language(s); hair colour, hair length and preferred moves not copied yet"
 Other Nations,3397786502887284252,,Emment Kapengwe,created,player,green,
@@ -5417,7 +5416,7 @@ Other Nations,3865473570584240602,12011763,Job,recreated,player,red,"recreated a
 Other Nations,3876462716770745702,,Joe Cilia,created,player,green,PA 121 -> -65
 Other Nations,639204179099417967,,Joe Zarb,created,player,green,
 Other Nations,2352635735010876750,,Joel Isaac Solanilla Valdespino,created,player,green,the squad sheet spells him Joel Soladilla
-Other Nations,2210095681755666,514578,Joel Lindpere,real,player,dropped,moved to a senior team: Avulsos - Europa / Estónia has him at Flora Tallinn (EST) - changes dropped - every change dropped
+Other Nations,2210095681755666,514578,Joel Lindpere,real,player,purple,"profile from FM18 - redo by hand; club set to FC Warrior Valga (his open club spell); club set to FC Flora Tallinn, where his own country's squad sheet lists him (Avulsos - Europa / Estónia: Joel Lindpere); the file had FC Warrior Valga"
 Other Nations,260844309462818345,,Joel Shambo,created,player,green,
 Other Nations,2180382532553719714,,Joffre Guerrón,created,player,green,
 Other Nations,34819823862789234,8107122,John Baraza,real,player,purple,"his move opened on 1/7/2027: career read a year late, moved into 2026/2027; profile from FM20 - redo by hand"
@@ -5465,8 +5464,8 @@ Other Nations,24486776791301784,5701272,Jung-Bae,real,player,purple,"empty caree
 Other Nations,2227925174818610664,,Junior Parade,created,player,orange,the squad sheets list him at another club (Avulsos - África / Jogadores livres: Junior Parade at ) - kept until you decide
 Other Nations,36095850056793340,8404220,Jurijs Žigajevs,real,player,purple,profile from FM18 - redo by hand
 Other Nations,2086138630596949,485717,Juris Laizans,real,player,purple,profile from FM18 - redo by hand; PA 125 -> -65; the squad sheet spells him Jurijs Laizans
-Other Nations,3004832518893108277,,Jusuf Hatunić,created,player,dropped,moved to a senior team: Avulsos - Europa / Bósnia has him at FK Borac Banja Luka (BIH) - changes dropped - every change dropped
-Other Nations,6445180163619951,,Jusuf Hatunić,created,player,dropped,moved to a senior team: Avulsos - Europa / Bósnia has him at FK Borac Banja Luka (BIH) - changes dropped - every change dropped
+Other Nations,3004832518893108277,,Jusuf Hatunić,created,player,yellow,"club set to FK Borac Banja Luka, where his own country's squad sheet lists him (Avulsos - Europa / Bósnia: Jusuf Hatunic); the file had FK Sloboda Tuzla"
+Other Nations,6445180163619951,,Jusuf Hatunić,created,player,yellow,"club set to FK Borac Banja Luka, where his own country's squad sheet lists him (Avulsos - Europa / Bósnia: Jusuf Hatunic); the file had FK Sloboda Tuzla"
 Other Nations,500187596441323,116459,Jákup á Borg,real,player,purple,profile from FM19 - redo by hand
 Other Nations,2731620247595818312,,Jëan-Kasongo Banza,created,player,green,
 Other Nations,116025251583505498,27014234,Jóan Símun Edmundsson,real,player,green,
@@ -5531,7 +5530,7 @@ Other Nations,24489882052657515,5701995,Lee Woon-Jae,real,player,purple,profile 
 Other Nations,982912256971537485,,Leo Turunen,created,player,orange,club spells open after 2026 and do not match his playing history - fix by hand; PA 117 -> -65
 Other Nations,32727736702485940,7620020,Leonardo González,real,player,blue,"staff in FM27: made a player first, retirements cleared, 25 attribute(s) and positions from FM17; from FM26: height 186 (FM17); body type not copied yet; profile from FM18, its empty attributes filled from FM24 - check it"
 Other Nations,2463606432832208819,,Leonel Sánchez,created,player,green,
-Other Nations,22763507062726474,5300042,Leonel Vielma,real,player,dropped,moved to a senior team: Avulsos - América do Sul / Venezuela has him at Caracas F.C. (VEN) - changes dropped - every change dropped
+Other Nations,22763507062726474,5300042,Leonel Vielma,real,player,purple,"born 30/8/1997: FM26's date moved by the career's +19; profile from FM21 - redo by hand; club set to C.D. ItalMaracaibo (his open club spell); club set to Caracas Fútbol Club, where his own country's squad sheet lists him (Avulsos - América do Sul / Venezuela: Leonel Vielma); the file had C.D. ItalMaracaibo"
 Other Nations,18898517531763738,4400154,Leonel Álvarez,real,player,purple,profile from FM21 - redo by hand
 Other Nations,2307580544530300815,,Leopoldo Jiménez,created,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 Other Nations,1332978093412228585,,Leslie Allen,created,player,green,
@@ -5755,7 +5754,6 @@ Other Nations,3865473669368488433,2016385,Peter Binkovski,recreated,player,purpl
 Other Nations,24567689680209967,5720111,Peter Karl,real,player,purple,profile from FM19 - redo by hand
 Other Nations,4061862938761665955,,Petit Sory,created,player,green,
 Other Nations,8616133894511700,2006100,Petri Helin,real,player,purple,profile from FM18 - redo by hand
-Other Nations,2192958762240636,510588,Petri Pasanen,real,player,purple,profile from FM18 - redo by hand; PA 135 -> -75
 Other Nations,2586726442078739817,,Petri Pasanen,created,player,purple,created career never rebuilt by the converter - edit by hand
 Other Nations,2435964027608145320,,Pewou Bestman,created,player,green,the squad sheet spells him Pekou Bestman
 Other Nations,3865474000080970302,5120076,Phil Younghusband,recreated,player,blue,"recreated as new player 3865474000080970302 (already missing in FM26); from FM24: height 180, home-grown 1 club(s), 1 nation(s), nationality, birth city, personality, skin tone, 2 language(s); hair colour, hair length and preferred moves not copied yet"
@@ -5794,13 +5792,13 @@ Other Nations,7087494903967242,1650186,Revaz Chelebadze,real,player,purple,profi
 Other Nations,622890517149316,145028,Revaz Dzodzuashvili,real,player,purple,profile from FM18 - redo by hand
 Other Nations,625441727723734,145622,Reza,real,player,purple,profile from FM20 - redo by hand
 Other Nations,3865473879821885986,47045899,Risto Kallaste,recreated,player,purple,"recreated as new player 3865473879821885986 (already missing in FM26); hair colour, hair length and preferred moves not copied yet; playing history could not be rebuilt - check it; profile from FM19 - redo by hand; PA 104 -> -55"
-Other Nations,1242016853571304498,,Rizah Meskovic,created,player,dropped,moved to a senior team: Avulsos - Europa / Bósnia has him at FK Borac Banja Luka (BIH) - changes dropped - every change dropped
+Other Nations,1242016853571304498,,Rizah Meskovic,created,player,yellow,"club set to FK Borac Banja Luka, where his own country's squad sheet lists him (Avulsos - Europa / Bósnia: Rizah Meskovic); the file had FK Sloboda Tuzla"
 Other Nations,7096819277969029,1652357,Robert Arzumanyan,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM17; from FM26: height 186 (FM17); body type not copied yet; reputations from CA 113"
 Other Nations,598097188843322695,,Robert Guiling,created,player,green,the squad sheet spells him Robert Guilling
 Other Nations,37581921626457231,8750223,Robert Kidiaba,real,player,purple,profile from FM20 - redo by hand; not in the squad sheet - club left as FM27 has it
 Other Nations,2939992145036361624,,Roberto Fernández,created,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 Other Nations,1954462347931467688,,Roberto Rojas,created,player,green,
-Other Nations,322206531065525538,75019554,Roberto Rojas,real,player,dropped,moved to a senior team: Avulsos - América do Sul / Chile has him at Colo-Colo (CHI) - changes dropped - every change dropped
+Other Nations,322206531065525538,75019554,Roberto Rojas,real,player,purple,"no date of birth to move - set his age by hand; not in the squad sheet - club left as FM27 has it; club set to Colo Colo, where his own country's squad sheet lists him (Avulsos - América do Sul / Chile: Roberto Rojas); the file had Deportes Temuco"
 Other Nations,421038792335938701,98030733,Robin Gubser,real,player,purple,"staff in FM27: made a player first, retirements cleared, 0 attribute(s) and positions from FM17; body type not copied yet; profile from FM19 - redo by hand"
 Other Nations,2061577170054708244,,Roby Young,created,player,green,
 Other Nations,594719826648293,138469,Roderick Briffa,real,player,purple,profile from FM19 - redo by hand
@@ -5823,7 +5821,7 @@ Other Nations,3542765610665147417,,Roni Kalderon,created,player,green,PA 138 -> 
 Other Nations,594341869526157,138381,Ronny Büchel,real,player,purple,profile from FM19 - redo by hand
 Other Nations,3620658312911682583,,Ronny Rosenthal,created,player,green,
 Other Nations,2170976872003059601,,Roque Máspoli,created,player,green,
-Other Nations,467364234185195438,,Rubén Marcos,created,player,dropped,moved to a senior team: Avulsos - América do Sul / Chile has him at CD Universidad de Chile (CHI) - changes dropped - every change dropped
+Other Nations,467364234185195438,,Rubén Marcos,created,player,yellow,"club set to Universidad de Chile, where his own country's squad sheet lists him (Avulsos - América do Sul / Chile: Rubén Marcos); the file had Colo Colo"
 Other Nations,130813294023441768,,Ruggieru Friggieri,created,player,orange,club spells open after 2026 and do not match his playing history - fix by hand
 Other Nations,253433242668261425,59007025,Ruslan Abışov,real,player,green,"staff in FM27: made a player first, retirements cleared, 31 attribute(s) and positions from FM24; from FM26: height 187 (FM24); body type not copied yet; the squad sheet spells him Ruslan Abishov"
 Other Nations,2087130768042556,485948,Ruslan Baltiev,real,player,purple,profile from FM19 - redo by hand
@@ -5838,7 +5836,7 @@ Other Nations,4388898231785390,1021870,Sahib Al-Abdullah,real,player,green,
 Other Nations,288672122195251652,67211716,Salanović,real,player,purple,profile from FM19 - redo by hand; PA 116 -> -65
 Other Nations,3018543446156025392,,Saleh Al-Nu'eimeh,created,player,green,
 Other Nations,3865473561994306008,12041448,Saleh Gomaa,recreated,player,blue,"recreated as new player 3865473561994306008; from FM26: height 175, home-grown 1 club(s), 1 nation(s), body type, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; club set to Al-Ahly Sporting Club (his open club spell)"
-Other Nations,2861786580105461101,,Salvinu Schembri,created,player,dropped,moved to a senior team: Avulsos - Europa / Malta has him at Floriana FC (MLT) - changes dropped - every change dropped
+Other Nations,2861786580105461101,,Salvinu Schembri,created,player,yellow,"club set to Floriana FC, where his own country's squad sheet lists him (Avulsos - Europa / Malta: Salvinu Schembri); the file had Sliema Wanderers FC"
 Other Nations,3865473798217507343,106798,Sami Al-Jaber,recreated,player,purple,"recreated as new player 3865473798217507343; from FM26: nationality, birth city, personality, ethnicity, skin tone, 2 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM19 - redo by hand"
 Other Nations,253433130999111703,59006999,Samir Abasov,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 Other Nations,421032822331395871,98029343,Samir Ramizi,real,player,purple,profile from FM19 - redo by hand
@@ -5883,7 +5881,7 @@ Other Nations,1975863749060640679,,Sergio Livingstone,created,player,green,
 Other Nations,414467977702833262,96500846,Sergiu Gheorghiev,real,player,green,
 Other Nations,4119833370696514691,,Sergiu Stroenco,created,player,green,the squad sheet spells him Serghei Stroenco
 Other Nations,765416852563852370,,Sergo Kotrikadze,created,player,green,
-Other Nations,253557440237588774,59035942,Serikzhan Muzhikov,real,player,dropped,moved to a senior team: Avulsos - Europa / Cazaquistão has him at Astana (KAZ) - changes dropped - every change dropped
+Other Nations,253557440237588774,59035942,Serikzhan Muzhikov,real,player,purple,"profile from FM19 - redo by hand; club set to Qaisar Qyzylorda (his open club spell); club set to FK Astana, where his own country's squad sheet lists him (Avulsos - Europa / Cazaquistão: Serikzhan Muzhikov); the file had Qaisar Qyzylorda"
 Other Nations,461404041749413,107429,Shefki Kuqi,real,player,purple,profile from FM18 - redo by hand
 Other Nations,2953766568924445736,,Shigetatsu Matsunaga,created,player,green,
 Other Nations,24481442441918910,5700030,Shin Bum-Chul,real,player,purple,"his move opened on 1/7/2027: career read a year late, moved into 2026/2027; profile from FM20 - redo by hand"
@@ -5923,7 +5921,7 @@ Other Nations,3865473708023194106,707664,Tal Banin,recreated,player,purple,"recr
 Other Nations,180410689721004689,42005137,Tal Ben-Chaim,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 Other Nations,1116332362384711111,,Tarek Al-Tayeb,created,player,green,
 Other Nations,1737623558037339380,,Tarek El Sayed,created,player,green,
-Other Nations,32991069737399604,7681332,Tarmo Kink,real,player,dropped,moved to a senior team: Avulsos - Europa / Estónia has him at Flora Tallinn (EST) - changes dropped - every change dropped
+Other Nations,32991069737399604,7681332,Tarmo Kink,real,player,yellow,"staff in FM27: made a player first, retirements cleared, 32 attribute(s) and positions from FM17; from FM26: height 183 (FM17); body type not copied yet; his move opened on 1/7/2027: career read a year late, moved into 2026/2027; profile from FM19, its empty attributes filled from FM24 - check it; club set to FC Levadia Tallinn (his open club spell); club set to FC Flora Tallinn, where his own country's squad sheet lists him (Avulsos - Europa / Estónia: Tarmo Kink); the file had FC Levadia Tallinn"
 Other Nations,253581114097329838,59041454,Taron Voskanyan,real,player,green,
 Other Nations,3261413659084373955,,Tchiressoua Guel,created,player,green,
 Other Nations,4241631857162747201,,Teet Allas,created,player,green,
@@ -9966,7 +9964,7 @@ Ukraine,3865475928521286655,8050735,Dmytro Bezotosnyi,recreated,player,dropped,n
 Ukraine,22825230037751661,5314413,Dmytro Chygrynskyi,real,player,blue,"staff in FM27: made a player first, retirements cleared, 29 attribute(s) and positions from FM24; from FM26: height 190 (FM24); body type not copied yet; profile from FM18, its empty attributes filled from FM24 - check it; the squad sheet spells him Dmytro Chygrynski"
 Ukraine,2083475750872809,485097,Dmytro Shutkov,real,player,purple,profile from FM16 - redo by hand
 Ukraine,103094354887721925,24003525,Domagoj Vida,real,player,purple,profile from FM17 - redo by hand
-Ukraine,81796406630848870,19044710,Douglas Costa,real,staff,green,
+Ukraine,81796406630848870,19044710,Douglas Costa,real,player,purple,"history: FM26's rows with the file's FM26 edits, +1 (17 seasons); contract joined date set to 2/2/2027, the career's open spell; profile from FM16 - redo by hand"
 Ukraine,1521042084015537290,,Eduard Son,created,player,green,
 Ukraine,3865475864096777200,652907,Eduardo,recreated,player,blue,"recreated as new player 3865475864096777200 (already missing in FM26); from FM17: height 178, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet"
 Ukraine,22831376135953668,5315844,Eghishe Melikyan,real,player,green,the squad sheet spells him Yegishe Melikyan
