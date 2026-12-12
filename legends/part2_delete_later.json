@@ -1184,5 +1184,347 @@
    "PLcl:-": 1
   },
   "why": "Part 2 (Spain run, 2026-12-08): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Jonathan Cafu",
+  "dbid": 19087214,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (France run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "England",
+  "name": "Josh Maja",
+  "dbid": 28106417,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (France run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Samuel Kalu",
+  "dbid": 63029733,
+  "changes": {
+   "Pcij": 1
+  },
+  "why": "Part 2 (France run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Miloš Veljković",
+  "dbid": 28070894,
+  "changes": {
+   "Pbnl": 1
+  },
+  "why": "Part 2 (Germany run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Stefanos Kapino",
+  "dbid": 36035300,
+  "changes": {
+   "Pcij": 1
+  },
+  "why": "Part 2 (Germany run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Lisandro Magallán",
+  "dbid": 14027418,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Erlend Dahl Reitan",
+  "dbid": 89051950,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Norway run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Jonathan Levi",
+  "dbid": 93060290,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Norway run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Stian Gregersen",
+  "dbid": 53084421,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Norway run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Tobias Svendsen",
+  "dbid": 53122153,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Norway run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Yann-Erik de Lanlay",
+  "dbid": 53033356,
+  "changes": {
+   "Pcij": 1
+  },
+  "why": "Part 2 (Norway run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Alexandr Yerokhin",
+  "dbid": 59010237,
+  "changes": {
+   "Pbnl": 1
+  },
+  "why": "Part 2 (Russia run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Andrey Lunev",
+  "dbid": 58051185,
+  "changes": {
+   "Pcij": 1,
+   "Pbnl": 1
+  },
+  "why": "Part 2 (Russia run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Daler Kuzyaev",
+  "dbid": 58090284,
+  "changes": {
+   "Pcij": 1,
+   "Pbnl": 1
+  },
+  "why": "Part 2 (Russia run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Emanuel Mammana",
+  "dbid": 14059326,
+  "changes": {
+   "Pcij": 1
+  },
+  "why": "Part 2 (Russia run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Italy",
+  "name": "Ezequiel Ponce",
+  "dbid": 14092553,
+  "changes": {
+   "Ptaj": 1
+  },
+  "why": "Part 2 (Russia run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Ezequiel Ponce",
+  "dbid": 14092553,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Russia run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Sardar Azmoun",
+  "dbid": 58098760,
+  "changes": {
+   "Pbnl": 1
+  },
+  "why": "Part 2 (Russia run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Wílmar Barrios",
+  "dbid": 76033272,
+  "changes": {
+   "Pbnl": 1
+  },
+  "why": "Part 2 (Russia run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Ukraine",
+  "name": "Yaroslav Rakitskyi",
+  "dbid": 71002993,
+  "changes": {
+   "PCAB": 1,
+   "PPAB": 1
+  },
+  "why": "Part 2 (Russia run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "England",
+  "name": "Glen Kamara",
+  "dbid": 28084932,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Scotland run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Hatem Abd Elhamed",
+  "dbid": 42009301,
+  "changes": {
+   "Pcij": 1
+  },
+  "why": "Part 2 (Scotland run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "England",
+  "name": "Jeremie Frimpong",
+  "dbid": 28113828,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Scotland run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "England",
+  "name": "Luca Connell",
+  "dbid": 29192671,
+  "changes": {
+   "Ptaj": 1
+  },
+  "why": "Part 2 (Scotland run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Njegoš Petrović",
+  "dbid": 62175134,
+  "changes": {
+   "Pbnl": 1
+  },
+  "why": "Part 2 (Serbia run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Rajiv van La Parra",
+  "dbid": 37001854,
+  "changes": {
+   "Pbnl": 1
+  },
+  "why": "Part 2 (Serbia run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "France",
+  "name": "Joël Ngoya",
+  "dbid": 49061662,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Spain run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Mariano Gómez",
+  "dbid": 14201670,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Spain run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "France",
+  "name": "Redouane Halhal",
+  "dbid": 49060934,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Spain run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Jesper Nyholm",
+  "dbid": 93024929,
+  "changes": {
+   "Pcij": 1
+  },
+  "why": "Part 2 (Sweden run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Oscar Linnér",
+  "dbid": 93065339,
+  "changes": {
+   "Pcij": 1
+  },
+  "why": "Part 2 (Sweden run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Mathias Jørgensen",
+  "dbid": 27000592,
+  "changes": {
+   "Pbnl": 1
+  },
+  "why": "Part 2 (Turkey run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Germany",
+  "name": "Max Kruse",
+  "dbid": 35008236,
+  "changes": {
+   "Ptaj": 1
+  },
+  "why": "Part 2 (Turkey run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Max Kruse",
+  "dbid": 35008236,
+  "changes": {
+   "Pbnl": 1
+  },
+  "why": "Part 2 (Turkey run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Mbaye Diagne",
+  "dbid": 43130485,
+  "changes": {
+   "Pbnl": 1,
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Turkey run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Valentine Ozornwafor",
+  "dbid": 13205474,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Turkey run, 2026-12-12): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Manor Solomon",
+  "dbid": 42077304,
+  "changes": {
+   "Pcij": 1
+  },
+  "why": "Part 2 (Ukraine run, 2026-12-12): a squad player whose changes belong in no other file"
  }
 ]

@@ -1469,8 +1469,11 @@ has seen the probe.
   still drops (Armando Sa, Portugal / Folha4).
 - *Parked players* (`fm27_part2.py parked`): our files once moved the current
   players of a club that became a legend club to a dummy club - Sporting Clube de
-  Arcozelo (8877820) and 2000005223, "Unknown Club (Portugal)" in the name index,
-  taken to be Infesta. They go through the Part 2 check judged at the club FM27
+  Arcozelo (8877820) and 2000005223, "Unknown Club (Portugal)" in the name index
+  (not FC Infesta, 2398: nobody is parked there). The user's rules (2026-12-13):
+  Part 2 as is - internationals, youth caps included, lose the retirement our file
+  gave them and go to their youth club; a parked player our file already retired
+  and who is no international stays retired. They go through the Part 2 check judged at the club FM27
   has them at (a free agent: club 0, matching none), one dry plan per file in
   `work/part2/<Country>/parked_*`.
 

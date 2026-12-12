@@ -42,7 +42,7 @@ written yet): 115 already retired by our file, 117 internationals to their youth
 club (107 of them also lose the retirement our file gave them), 39 no longer
 players in FM27, 29 more to their youth club, 9 placed where a sheet lists them,
 20 to retire, 23 skipped for more than 5 changes. 155 players-for-script rows,
-195 XML changes, 37 deletions in other files. Waiting for the user's review.
+195 XML changes, 37 deletions in other files. Reviewed by the user 2026-12-13: Part 2 as is, the already-retired stay retired, club 2000005223 is "Unknown Club (Portugal)" (not FC Infesta, which nobody is parked at). XML WRITTEN 2026-12-13 in all 15 files (backups in `backup/`, "before part2 2026-12-12"; 37 delete-later entries added). SHEETS WRITTEN 2026-12-12 from the merged plan `work/part2/Parked/parked_plan.json` (marked written: `Parked/parked_written_20261212-1751.json`): youth rows in 22 squad sheets (137 rows) and 127 players-for-script rows in 31 tabs (new tabs Guiné, Israel, Montenegro, Estónia, copied from Letónia). 19 players the Spain/France/Uruguay Part 2 runs had already written were left out of players-for-script, and their youth rows, inserted a second time, were deleted again (Spain 15, France 1, Avulsos - América do Sul 1; for Aitor Paredes, Sannadi and Mestanza the row inside the club block was kept). `written_plans()` now also reads `parked_written_*`. HELD, not in the sheets (XML written; nation and birth date unreadable, need a hand): Glen Kamara, Jordan Jones, Milan Gajić, Nemanja Milunović, Emanuel Mammana, Eirik Hestad, Nabil Bahoui, Alexey Sutormin, Mbaye Diagne. Seen on the way, not ours: the Avulsos - América do Sul youth tab has the Nacional Montevideo block (Faotto to Fonseca) twice.
 
 ## Done 2026-12-12
 
@@ -65,7 +65,7 @@ players in FM27, 29 more to their youth club, 9 placed where a sheet lists them,
 - **Parked players**: `fm27_part2.py parked` finds the current players our files
   parked at a dummy club when their club became a legend club - Sporting Clube de
   Arcozelo (8877820, 193 players in 12 files) and 2000005223, "Unknown Club
-  (Portugal)" in the name index, taken to be Infesta (160: Spain 152, Portugal 8) -
+  (Portugal)" in the name index (160: Spain 152, Portugal 8) -
   and runs each through the Part 2 check, judged at his FM27 club.
 - Reruns: England, France, Germany, Italy, Ukraine, Other Nations (fix, purple
   without the creator, finish); creator for Sánchez, Vidal and Džeko.
@@ -125,7 +125,7 @@ players in FM27, 29 more to their youth club, 9 placed where a sheet lists them,
 
 ## Open questions and doubts to raise with the user
 
-- **Parked players**: confirm 2000005223 is Infesta (open one in the editor);
+- **Parked players**: settled 2026-12-13 (Part 2 as is, retired stay retired);
   Part 2 skips players with more than 5 changes (six in Belgium have 8); Younousse
   Sankharé (France) is a legend parked at Arcozelo.
 - Jusuf Hatunić has two records in Other Nations, both now at Borac Banja Luka.

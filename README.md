@@ -259,8 +259,8 @@ py -X utf8 scripts/fm27_part2.py parked                    # every file, or: par
 ```
 
 `parked` finds the current players our files once parked at a dummy club because
-their club became a legend club (Sporting Clube de Arcozelo, 8877820, and Infesta,
-2000005223 - "Unknown Club (Portugal)" in FM's name index) and runs each through
+their club became a legend club (Sporting Clube de Arcozelo, 8877820, and 2000005223,
+"Unknown Club (Portugal)" in FM's name index) and runs each through
 the same check, judged at the club FM27 has him at. It writes
 `work/part2/<Country>/parked_dry.json`, `parked_plan.json` and `parked_plan.txt`;
 read the `.txt`, then give the write steps the plan with

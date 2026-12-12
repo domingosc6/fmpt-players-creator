@@ -12,7 +12,7 @@ retired, or sent to his youth club as a youth player.
     py scripts/fm27_part2.py youth  Spain            # squad-sheet batchUpdate requests
     py scripts/fm27_part2.py pfs    Spain            # players-for-script rows per tab
     py scripts/fm27_part2.py written Spain           # mark the plan as written
-    py scripts/fm27_part2.py parked [Spain]          # players our files parked at Arcozelo / Infesta
+    py scripts/fm27_part2.py parked [Spain]          # players our files parked at Arcozelo / Unknown Club (Portugal)
 
 `plan` writes work/part2/<Country>/dry.json (every player and his case),
 plan.json (what the write steps do) and plan.txt (the same, to read). It needs
@@ -27,7 +27,7 @@ the formula copied down the whole column at the end of the same batch.
 
 `parked` finds the current players our files once parked at a dummy club -
 Sporting Clube de Arcozelo (8877820) and the club FM's name index calls "Unknown
-Club (Portugal)" (2000005223, Infesta) - because their club became a legend club
+Club (Portugal)" (2000005223; not FC Infesta, 2398, which nobody is parked at) - because their club became a legend club
 and its current squad was not handled then (user, 2026-12-12). Each goes through
 the same check as a squad player, judged at the club FM27 has him at, and gets a
 plan per file: work/part2/<Country>/parked_{dry,plan}.json and parked_plan.txt,
@@ -112,7 +112,9 @@ NO_NATION = {"Grupo Desportivo de Ribeirão": "Portugal", "B-SAD": "Portugal", "
              # Spain Part 2 (2026-12-08): defunct or index-less clubs
              "F.C. Cubillas de Albolote": "Spain", "Huracán C.F.": "Spain", "Lorca F.C.": "Spain",
              "U.D. Vecindario": "Spain", "Racing C. Zaragoza": "Spain", "Lleida": "Spain",
-             "Dalkurd FF": "Sweden", "Saburtalo": "Georgia", "Gee-Lec International Academy": "Nigeria"}
+             "Dalkurd FF": "Sweden", "Saburtalo": "Georgia", "Gee-Lec International Academy": "Nigeria",
+             # parked players (2026-12-13)
+             "FC Viitorul Constanţa": "Romania", "CS Gaz Metan Mediaş": "Romania", "Staines Town": "England"}
 _AF = ("Cape Verde", "Côte d'Ivoire", "Mozambique", "Cameroon", "The Gambia", "Nigeria", "Guinea-Bissau", "Equatorial Guinea",
        "Angola", "São Tomé & Príncipe", "Cape Verde Islands", "Senegal", "Ghana", "Mali", "Guinea", "Morocco",
        "Algeria", "Tunisia", "Egypt", "South Africa", "DR Congo", "Congo", "Gabon", "Burkina Faso", "Togo",
@@ -126,7 +128,7 @@ CONTINENT = {**{n: "África" for n in _AF}, **{n: "América do Sul" for n in _SA
              **{n: "Europa" for n in _EU}, **{n: "América do Norte" for n in _NA}}
 # Portuguese country names as the sheets write them (players-for-script tabs,
 # Avulsos "Pais do Clube", every "Pais" column)
-PT_COUNTRY = {"Luxembourg": "Luxemburgo", "Latvia": "Letónia", "Mali": "Mali", "Georgia": "Geórgia", "The Dominican Republic": "República Dominicana", "Peru": "Perú", "Australia": "Austrália", "Colombia": "Colômbia", "Côte d'Ivoire": "Costa do Marfim",
+PT_COUNTRY = {"Guinea": "Guiné", "Estonia": "Estónia", "Luxembourg": "Luxemburgo", "Latvia": "Letónia", "Mali": "Mali", "Georgia": "Geórgia", "The Dominican Republic": "República Dominicana", "Peru": "Perú", "Australia": "Austrália", "Colombia": "Colômbia", "Côte d'Ivoire": "Costa do Marfim",
               "Mozambique": "Moçambique", "Bosnia and Herzegovina": "Bósnia", "Cameroon": "Camarões",
               "The Gambia": "Gâmbia", "Nigeria": "Nigéria", "Guinea-Bissau": "Guiné-Bissau",
               "Equatorial Guinea": "Guiné Equatorial", "Angola": "Angola", "São Tomé & Príncipe": "São Tomé e Príncipe",
@@ -157,7 +159,7 @@ CODE_EN = {"CRO": "Croatia", "GRE": "Greece", "SVK": "Slovakia", "BUL": "Bulgari
            "SCO": "Scotland", "TLS": "Timor-Leste", "MAC": "Macau", "DEN": "Denmark", "SWE": "Sweden", "SUI": "Switzerland",
            "USA": "United States", "TUR": "Turkey", "CYP": "Cyprus", "PAN": "Panama", "ROU": "Romania", "JPN": "Japan",
            "UKR": "Ukraine", "RUS": "Russia", "HUN": "Hungary", "LIB": "Lebanon", "BLR": "Belarus", "PER": "Peru"}
-PT_NATION = {"KEN": "Quénia", "CUB": "Cuba", "ISR": "Israel", "MLI": "Mali", "UAE": "Emirados Árabes Unidos", "BHR": "Barém", "GLP": "Guadalupe", "FIN": "Finlândia", "ISL": "Islândia", "LUX": "Luxemburgo", "CUW": "Curaçau", "PHI": "Filipinas", "AND": "Andorra", "DOM": "República Dominicana", "BOL": "Bolívia", "PUR": "Porto Rico", "MTN": "Mauritânia", "CAN": "Canadá", "CTA": "República Centro-Africana",
+PT_NATION = {"EST": "Estónia", "GUI": "Guiné", "KEN": "Quénia", "CUB": "Cuba", "ISR": "Israel", "MLI": "Mali", "UAE": "Emirados Árabes Unidos", "BHR": "Barém", "GLP": "Guadalupe", "FIN": "Finlândia", "ISL": "Islândia", "LUX": "Luxemburgo", "CUW": "Curaçau", "PHI": "Filipinas", "AND": "Andorra", "DOM": "República Dominicana", "BOL": "Bolívia", "PUR": "Porto Rico", "MTN": "Mauritânia", "CAN": "Canadá", "CTA": "República Centro-Africana",
              "HAI": "Haiti", "GUI": "Guiné", "MTQ": "Martinica", "BFA": "Burkina Faso", "CGO": "Congo", "COD": "RD Congo",
              "POR": "Portugal", "BRA": "Brasil", "POL": "Polónia", "AUS": "Austrália", "NOR": "Noruega",
              "ITA": "Itália", "ESP": "Espanha", "ARG": "Argentina", "MAR": "Marrocos", "COL": "Colômbia",
@@ -230,7 +232,7 @@ def cmd_clubs(a):
 def written_plans():
     """Every plan already written, of any country (and the two Portugal batches
     from before this script)."""
-    paths = glob.glob(os.path.join(ROOT, "work", "part2", "*", "written_*.json"))
+    paths = glob.glob(os.path.join(ROOT, "work", "part2", "*", "*written_*.json"))
     paths += [os.path.join(ROOT, "work", p) for p in ("part2_plan_written_big3.json", "part2_plan_batch2_final.json")]
     return [p for p in paths if os.path.exists(p)]
 
@@ -823,7 +825,8 @@ EN_NAT = {"Portugal": "Portugal", "Espanha": "Spain", "Inglaterra": "England", "
           "Timor-Leste": "Timor-Leste", "Macau": "Macau", "Nigéria": "Nigeria", "Gana": "Ghana", "Irlanda": "Ireland",
           "País de Gales": "Wales", "Alemanha": "Germany", "Países Baixos": "Netherlands", "Itália": "Italy",
           "Camarões": "Cameroon", "Costa do Marfim": "Ivory Coast", "Senegal": "Senegal", "Guiné-Bissau": "Guinea-Bissau",
-          "Cabo Verde": "Cape Verde", "Angola": "Angola", "Estados Unidos": "USA", "Jamaica": "Jamaica"}
+          "Cabo Verde": "Cape Verde", "Angola": "Angola", "Estados Unidos": "USA", "Jamaica": "Jamaica",
+          "Roménia": "Romania", "Sérvia": "Serbia", "Nigéria": "Nigeria"}
 
 
 def new_tab(sid, title, header, rows):
@@ -880,11 +883,13 @@ def cmd_youth(a):
     fam = lambda x, y: F.club_family(x, y, namer)
     ids = load_json(os.path.join(ROOT, "work", "squad_sheet_ids.json"))
     plan = load_json(a.plan or os.path.join(out_dir(a.country), "plan.json"))
-    od = os.path.join(out_dir(a.country), "youth")
+    od = os.path.join(out_dir(a.country), tag(a) + "youth")
     os.makedirs(od, exist_ok=True)
     by_sheet = defaultdict(list)
     for key, rows in sorted(plan["cj"].items()):
         sheet, tab = key.split("|")
+        # a tab name read from an xlsx export is cut to 31 characters
+        tab = next((t for s_, t in SID if s_ == sheet and t != tab and t.startswith(tab) and len(tab) == 31), tab)
         by_sheet[sheet].append((tab, rows))
     for sheet, tabs in by_sheet.items():
         reqs = []
@@ -985,7 +990,8 @@ def cmd_youth(a):
                 print("%-26s %-24s %-5s -> %-32s row %d (%s)" % (sheet, name, pos, spelled, at,
                                                                "in its block" if block else "new block"))
             for at in sorted(inserts, reverse=True):          # bottom-up: row numbers stay valid
-                vs = sorted(inserts[at], key=lambda v: (v[ct - cn] != (data.get(at - 1) or {}).get(ct), ORDEM.get(v[cp - cn], 99)))
+                vs = sorted(inserts[at], key=lambda v: (v[ct - cn] != (data.get(at - 1) or {}).get(ct),
+                                                     v[ct - cn].casefold(), ORDEM.get(v[cp - cn], 99)))
                 reqs.append({"insertDimension": {"range": {"sheetId": sid, "dimension": "ROWS", "startIndex": at - 1,
                                                            "endIndex": at - 1 + len(vs)}, "inheritFromBefore": at > hr + 1}})
                 reqs.append({"updateCells": {"start": {"sheetId": sid, "rowIndex": at - 1, "columnIndex": cn - 1},
@@ -1030,22 +1036,27 @@ def cmd_pfs(a):
                     t.append(v)
             typed.append(t)
         out[tab] = typed
-    path = os.path.join(out_dir(a.country), "pfs.json")
+    path = os.path.join(out_dir(a.country), tag(a) + "pfs.json")
     save_json(out, path)
     for tab, rows in sorted(out.items()):
         print("%-24s %d rows" % (tab, len(rows)))
     print("->", path)
 
 
+def tag(a):
+    """'parked_' for a parked plan, so its outputs never overwrite the squad run's."""
+    return "parked_" if a.plan and os.path.basename(a.plan).startswith("parked") else ""
+
+
 def cmd_written(a):
     od = out_dir(a.country)
-    dst = os.path.join(od, "written_%s.json" % datetime.datetime.now().strftime("%Y%m%d-%H%M"))
-    shutil.copy2(os.path.join(od, "plan.json"), dst)
+    dst = os.path.join(od, "%swritten_%s.json" % (tag(a), datetime.datetime.now().strftime("%Y%m%d-%H%M")))
+    shutil.copy2(a.plan or os.path.join(od, "plan.json"), dst)
     print("->", dst)
 
 
 # ----------------------------------------------------------------- parked ---
-PARKING = {8877820: "Sporting Clube de Arcozelo", 2000005223: "Infesta (Unknown Club (Portugal))"}
+PARKING = {8877820: "Sporting Clube de Arcozelo", 2000005223: "Unknown Club (Portugal)"}
 
 
 def cmd_parked(a):
@@ -1108,7 +1119,7 @@ def main():
         p.set_defaults(fn=fn)
         if name == "plan":
             p.add_argument("--only", help="club DBIDs, comma-separated")
-        if name in ("xml", "youth", "pfs"):
+        if name in ("xml", "youth", "pfs", "written"):
             p.add_argument("--plan", help="default work/part2/<Country>/plan.json")
     a = ap.parse_args()
     a.fn(a)
