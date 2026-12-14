@@ -29,9 +29,29 @@ uniform +1 year, `convert_edition.py --offset 1 --from-season 2025`) into
 | England | done | written 2026-12-10 (48 rows reclaimed, 1037 added, 3571-4607) | done 2026-12-12 (XML, 658 players-for-script rows, 617 youth rows in 29 squad sheets) |
 | France | Part 1 run 2026-12-11 | - | done 2026-12-12 (XML, 249 players-for-script rows, 244 youth rows in 26 squad sheets) |
 | Germany | Part 1 run 2026-12-11 | - | done 2026-12-13 (XML, 416 players-for-script rows, 405 youth rows in 29 squad sheets) |
-| the other 27 (Argentina, Brazil, Netherlands, ...) | Part 1 run 2026-12-11; probe built, not yet checked by the user | - | plans only (dry) |
+| Netherlands | Part 1 run 2026-12-11 | - | done 2026-12-14 (XML, 149 players-for-script rows, 145 youth rows in 21 squad sheets) |
+| the other 26 (Argentina, Brazil, Denmark, ...) | Part 1 run 2026-12-11; probe built, not yet checked by the user | - | plans only (dry) |
 
 The Staff tab was not redone for Spain, Italy or England.
+
+## Netherlands Part 2, written 2026-12-14
+
+- Plan rerun after the fix below (old plan in `work/part2/Netherlands/before_20261214/`). 492
+  players at 5 clubs. XML: removed 31 records (240 players), added 916 changes (229
+  retirements), 19 delete-later entries; backup
+  `backup/FMPT Legends - Netherlands - target2026 - before part2 2026-12-14.xml`.
+- Players-for-script: 149 rows in 23 tabs, all existing.
+- Youth: fresh exports of 21 sheets (old copies in `work/squad_sheets_20261214_preNL/`), 145
+  rows. Marked written: `work/part2/Netherlands/written_20261214-1002.json`.
+- Fix: Dutch and Belgian reserve sides are named with a PREFIX, "Jong Ajax", which the
+  B-side SUFFIX test never saw, so Mokio and Abdalla had a youth club "Jong Ajax" with no
+  youth tab. `parent_club` now strips `Jong ` too, and `hg_youth` returns the parent club. Since
+  Jong seasons now count as the parent's, the youth season moved later for many Ajax and PSV
+  players (Youri Baas 2019 to 2021, Dest 2017 to 2018, Hlynsson 2019 to 2022), which is the
+  rule as written: the last season at the club aged 18 or under. One test added.
+- The other differences from the old plan came from the Germany fixes: Spina to Atletico (was
+  Athletic), Salazar to Espanyol (was Barcelona), Bos to Melbourne City in Avulsos - Asia e
+  Oceania (was Shelbourne), Weidmann to PSG (was Paris FC), nation names now Portuguese.
 
 ## Germany Part 2, written 2026-12-13
 
@@ -232,7 +252,7 @@ made before the fix: rerun `plan` before showing each.
 3. **The parked plans**: show them, then `xml/youth/pfs --plan
    work/part2/<Country>/parked_plan.json` per file once the user agrees.
 4. **The user checks Spain, Italy and England in the FM27 editor.**
-5. **Part 2 for the 29** (Italy, England and France done 2026-12-12, Germany 2026-12-13) (`fm27_part2.py clubs/plan`;
+5. **Part 2 for the 29** (Italy, England and France done 2026-12-12, Germany 2026-12-13, Netherlands 2026-12-14) (`fm27_part2.py clubs/plan`;
    show the user `plan.txt` before `xml/youth/pfs`).
 6. After every country: the delete-later run (`legends/part2_delete_later.json`)
    and the creator on all the Part 2 players-for-script rows.

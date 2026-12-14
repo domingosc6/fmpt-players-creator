@@ -206,6 +206,7 @@ NAMED = {19342677: "Athletic Club (MG)", 5290566: "César Vallejo"}    # clubs o
 PT = {"Pgoa": "GR", "Pdrs": "DD", "Pwbr": "DD", "Pdce": "DC", "Pdls": "DE", "Pwbl": "DE", "Pdmc": "Mdef",
       "Pmce": "MC", "Pamc": "MAC", "Pmrs": "ED", "Pamr": "ED", "Pmls": "EE", "Paml": "EE", "Pace": "PL"}
 SUFFIX = re.compile(r"\s+(\(npl\)|b|ii|c|2|u-?1[6-9]|u-?2[0-3]|sub-?2[0-3]|sub-?1[79]|reservas|reserves|juniors?)$", re.I)
+PREFIX = re.compile(r"^jong\s+", re.I)    # Dutch and Belgian reserve sides: Jong Ajax, Jong PSV
 
 
 def pt_nation(code):
@@ -383,8 +384,8 @@ class Planner:
         self.namer.fetch([("team", c)])
         en = self.namer.entry("team", c) or {}
         for t in [en.get("n")] + list(en.get("t") or []):
-            if t and SUFFIX.search(t):
-                hit = self.build.resolve_club(SUFFIX.sub("", t).strip(), en.get("na") or None, self.cache)
+            if t and (SUFFIX.search(t) or PREFIX.search(t)):
+                hit = self.build.resolve_club(PREFIX.sub("", SUFFIX.sub("", t)).strip(), en.get("na") or None, self.cache)
                 if hit:
                     pid = self.F.as_dbid(hit["id"])
                     if pid != c:
@@ -516,7 +517,7 @@ class Planner:
         if not cands:
             return None, None
         _listed, y, c = max(cands)
-        return c, y
+        return self.parent_club(c), y
 
     def youth_club(self, dob, rows):
         """(club, season): most seasons aged 15-18 (B sides to the parent), a tie to

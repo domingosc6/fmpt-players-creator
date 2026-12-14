@@ -144,3 +144,29 @@ def test_an_avulsos_row_under_another_countrys_tab_never_counts():
     p.spelling = lambda texts, c: seen.extend(texts) or ""
     p.placement(1)
     assert seen == []
+
+
+def test_a_jong_side_follows_its_parent_club():
+    # Jong Ajax has no youth tab of its own: Mokio and Abdalla belong in Ajax's block (2026-12-14)
+    JONG, AJAX = 856118, 856
+    names = {JONG: {"n": "Jong Ajax", "t": ["JONGAJAX", "Jong Ajax"], "na": ""},
+             AJAX: {"n": "AFC Ajax", "t": ["Ajax"], "na": "Netherlands"}}
+
+    class Names:
+        def fetch(self, keys):
+            pass
+
+        def entry(self, kind, cid):
+            return names.get(cid)
+
+    class Build:
+        def resolve_club(self, t, na, cache):
+            return {"id": AJAX} if t == "Ajax" else None
+
+    class F:
+        as_dbid = staticmethod(lambda x: x)
+
+    p = P.Planner.__new__(P.Planner)
+    p.namer, p.build, p.cache, p.F = Names(), Build(), None, F
+    assert p.parent_club(JONG) == AJAX
+    assert p.parent_club(AJAX) == AJAX

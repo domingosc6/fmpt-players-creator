@@ -5468,5 +5468,183 @@
    "PLcl:-": 1
   },
   "why": "Part 2 (Germany run, 2026-12-13): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Romania",
+  "name": "Dennis Man",
+  "dbid": 57142187,
+  "changes": {
+   "Ptaj": 1
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Sam Lammers",
+  "dbid": 37056187,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Armando Obispo",
+  "dbid": 37056071,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Nick Olij",
+  "dbid": 37039865,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "France",
+  "name": "Thilo Kehrer",
+  "dbid": 91126230,
+  "changes": {
+   "Pcti:-": 2,
+   "PErt": 2
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Ukraine",
+  "name": "Viktor Tsygankov",
+  "dbid": 71080414,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "England",
+  "name": "Sofyan Amrabat",
+  "dbid": 37045879,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Sofyan Amrabat",
+  "dbid": 37045879,
+  "changes": {
+   "Pbnl": 1,
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Kasper Dolberg",
+  "dbid": 27102380,
+  "changes": {
+   "Pcij": 1,
+   "Pbnl": 1
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Caio Henrique",
+  "dbid": 19258927,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Sem Steijn",
+  "dbid": 37066573,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Charles Vanhoutte",
+  "dbid": 18103350,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Jakub Moder",
+  "dbid": 96086697,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Bart Nieuwkoop",
+  "dbid": 37049835,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Belgium",
+  "name": "Liam Bossin",
+  "dbid": 18079805,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "England",
+  "name": "Liam Bossin",
+  "dbid": 18079805,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Belgium",
+  "name": "Thomas Didillon-Hödl",
+  "dbid": 85093462,
+  "changes": {
+   "Pcti:-": 3,
+   "PErt": 2
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Justin Hoogma",
+  "dbid": 37059335,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Thomas Verheydt",
+  "dbid": 37050019,
+  "changes": {
+   "Pcij": 1
+  },
+  "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
  }
 ]
