@@ -137,7 +137,9 @@ NO_NATION = {"Grupo Desportivo de Ribeirão": "Portugal", "B-SAD": "Portugal", "
              "FC Dinamo-BGUFK Minsk": "Belarus", "FC Shakhter Petrikov": "Belarus", "FK Kara-Balta": "Kyrgyzstan",
              "JS Centre Salif Keïta": "Mali", "K Lierse SK": "Belgium", "KV Oostende": "Belgium",
              "Nogoom El Mostakbal": "Egypt", "Tallinna JK Puuma": "Estonia", "Banants Yerevan": "Armenia",
-             "Saburtalo Tbilisi": "Georgia", "Chamois Niortais FC": "France"}
+             "Saburtalo Tbilisi": "Georgia", "Chamois Niortais FC": "France",
+             # Denmark Part 2 (2026-12-14)
+             "SuperSport United Football Club": "South Africa"}
 _AF = ("Cape Verde", "Côte d'Ivoire", "Mozambique", "Cameroon", "The Gambia", "Nigeria", "Guinea-Bissau", "Equatorial Guinea",
        "Angola", "São Tomé & Príncipe", "Cape Verde Islands", "Senegal", "Ghana", "Mali", "Guinea", "Morocco",
        "Algeria", "Tunisia", "Egypt", "South Africa", "DR Congo", "Congo", "Gabon", "Burkina Faso", "Togo",
@@ -624,10 +626,15 @@ class Planner:
         pool = [x for x in self.sheet if (sh and x["sheet"] == sh)
                 or (not sh and x["sheet"].startswith("Avulsos") and not other(x))]
         texts = {}
-        for x in pool:
+        # the youth tab's own spellings are tried first, on their own: an exact name in
+        # a senior tab ("Koln" in Divisoes - Atual) opened a second block beside the
+        # youth tab's "FC Koln" (2026-12-14)
+        for x in sorted(pool, key=lambda x: not self.sheets.youth_tab(x["tab"])):
             if x["club"] and x["club"] not in texts:
                 texts[x["club"]] = x
-        spelled = self.spelling([(t, self.F.SHEET_NATION.get(x["sheet"])) for t, x in texts.items()], c)
+        cand = lambda xs: [(t, self.F.SHEET_NATION.get(x["sheet"])) for t, x in xs]
+        youth = [(t, x) for t, x in texts.items() if self.sheets.youth_tab(x["tab"])]
+        spelled = self.spelling(cand(youth), c) or self.spelling(cand(texts.items()), c)
         where = texts[spelled]["sheet"] if spelled else (sh or "Avulsos (%s)" % na)
         cj = sorted({x["tab"] for x in self.sheet if x["sheet"] == where and self.sheets.youth_tab(x["tab"])})
         self.struct[c] = (where, cj[0] if cj else "no youth tab", spelled)

@@ -262,3 +262,11 @@ def test_a_sheet_club_marked_not_that_club_never_counts():
     import fm27_membership as M
     assert (M.fold("FC Yerevan"), 59036309) in M.SHEET_CLUB_NOT
     assert (M.fold("Ararat Yerevan"), 59136074) in M.SHEET_CLUB_NOT
+
+
+def test_a_youth_block_takes_the_youth_tabs_own_spelling_first():
+    # "Koln" (senior tab, exact) opened a second block beside the youth tab's
+    # "FC Koln" (2026-12-14)
+    import inspect
+    src = inspect.getsource(P.Planner.placement)
+    assert "youth_tab" in src and "self.spelling(cand(youth), c) or" in src

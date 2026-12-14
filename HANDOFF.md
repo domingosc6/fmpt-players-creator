@@ -31,9 +31,26 @@ uniform +1 year, `convert_edition.py --offset 1 --from-season 2025`) into
 | Germany | Part 1 run 2026-12-11 | - | done 2026-12-13 (XML, 416 players-for-script rows, 405 youth rows in 29 squad sheets) |
 | Netherlands | Part 1 run 2026-12-11 | - | done 2026-12-14 (XML, 149 players-for-script rows, 145 youth rows in 21 squad sheets) |
 | Other Nations | Part 1 run 2026-12-11 | - | done 2026-12-14 (XML, 229 players-for-script rows in 54 tabs, 227 youth rows in 25 squad sheets) |
-| the other 25 (Argentina, Brazil, Denmark, ...) | Part 1 run 2026-12-11; probe built, not yet checked by the user | - | plans only (dry) |
+| Denmark | Part 1 run 2026-12-11 | - | done 2026-12-14 (XML, 54 players-for-script rows in 21 tabs, 55 youth rows in 20 squad sheets) |
+| the other 24 (Argentina, Brazil, Croatia, ...) | Part 1 run 2026-12-11; probe built, not yet checked by the user | - | plans only (dry) |
 
 The Staff tab was not redone for Spain, Italy or England.
+
+## Denmark Part 2, written 2026-12-14
+
+- 284 players at 3 clubs (old plan in `work/part2/Denmark/before_20261214/`). XML: removed 1
+  record (116 players), added 460 changes (115 retirements), 10 delete-later entries; backup
+  `backup/FMPT Legends - Denmark - target2026 - before part2 2026-12-14.xml`.
+- Players-for-script: 54 rows in 21 tabs; one new tab, Costa Rica (from Quenia). Robert
+  (Cruzeiro youth, FC Kobenhavn) held back: no nationality and no date of birth read. His
+  row is in the Brasil youth tab with a blank nationality cell. Fill it by hand.
+- Youth: fresh exports of 20 sheets (old copies in `work/squad_sheets_20261214_preDK/`), 55
+  rows, 20 of them opening a new club block. Marked written:
+  `work/part2/Denmark/written_20261214-1104.json`.
+- Fix, with a test: a youth row takes the youth tab's own spelling of the club first. An
+  exact name in a senior tab used to win ("Koln" in Divisoes - Atual opened a block beside
+  the youth tab's 15 "FC Koln" rows; Bröndby, FC Nordsjælland and Hamburg likewise).
+- SuperSport United added to `NO_NATION` (South Africa): Maseko had no country.
 
 ## Other Nations Part 2, written 2026-12-14
 
@@ -285,7 +302,7 @@ made before the fix: rerun `plan` before showing each.
 3. **The parked plans**: show them, then `xml/youth/pfs --plan
    work/part2/<Country>/parked_plan.json` per file once the user agrees.
 4. **The user checks Spain, Italy and England in the FM27 editor.**
-5. **Part 2 for the 29** (Italy, England and France done 2026-12-12, Germany 2026-12-13, Netherlands and Other Nations 2026-12-14) (`fm27_part2.py clubs/plan`;
+5. **Part 2 for the 29** (Italy, England and France done 2026-12-12, Germany 2026-12-13, Netherlands, Other Nations and Denmark 2026-12-14) (`fm27_part2.py clubs/plan`;
    show the user `plan.txt` before `xml/youth/pfs`).
 6. After every country: the delete-later run (`legends/part2_delete_later.json`)
    and the creator on all the Part 2 players-for-script rows.

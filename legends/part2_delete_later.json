@@ -5781,5 +5781,98 @@
    "Ptaj": 1
   },
   "why": "Part 2 (Other Nations run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Netherlands",
+  "name": "Mathijs Tielemans",
+  "dbid": 37078347,
+  "changes": {
+   "Ptaj": 1
+  },
+  "why": "Part 2 (Denmark run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Frederik Børsting",
+  "dbid": 27058366,
+  "changes": {
+   "Pcij": 1
+  },
+  "why": "Part 2 (Denmark run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Germany",
+  "name": "Mats Köhlert",
+  "dbid": 91144336,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Denmark run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Netherlands",
+  "name": "Mats Köhlert",
+  "dbid": 91144336,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Denmark run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Jordi Vanlerberghe",
+  "dbid": 18077354,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Denmark run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Felix Beijmo",
+  "dbid": 93059028,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Denmark run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Mohamed Elyounoussi",
+  "dbid": 53052372,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Denmark run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Magnus Mattsson",
+  "dbid": 27119215,
+  "changes": {
+   "Pcij": 1
+  },
+  "why": "Part 2 (Denmark run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Austria",
+  "name": "Asger Sørensen",
+  "dbid": 27069968,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Denmark run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Other Nations",
+  "name": "Asger Sørensen",
+  "dbid": 27069968,
+  "changes": {
+   "PLcl:-": 1
+  },
+  "why": "Part 2 (Denmark run, 2026-12-14): a squad player whose changes belong in no other file"
  }
 ]
