@@ -80,5 +80,46 @@
     "sheet": "33 FC",
     "club": 7522626,
     "why": "33 Football Club"
+  },
+  {
+    "sheet": "Gabala ÍK",
+    "club": 59001469,
+    "why": "Qəbələ Futbol Klubu (Gabala FK), Azerbaijan tab of Avulsos - Europa"
+  },
+  {
+    "sheet": "FK Trepça",
+    "club": 8351590,
+    "why": "KF Trepça '89 Mitrovicë, the sheet's spelling is a typo (user, 2026-12-14)"
+  },
+  {
+    "sheet": "F.C. Ashdod",
+    "club": 1091,
+    "why": "Sport Club Ironi Ashdod, the same club (user, 2026-12-14)"
+  },
+  "sheet club names the word test takes for ANOTHER club (2026-12-14)",
+  {
+    "sheet": "Ararat Yerevan",
+    "not": 59136074,
+    "why": "Ararat Yerevan is not Ararat-Armenia Yerevan"
+  },
+  {
+    "sheet": "FC Yerevan",
+    "not": 59036309,
+    "why": "FC Yerevan is not BKMA Yerevan (shared city word only)"
+  },
+  {
+    "sheet": "FC Yerevan",
+    "not": 59127608,
+    "why": "FC Yerevan is not Avan Academy Yerevan (shared city word only)"
+  },
+  {
+    "sheet": "Tallinna Sport",
+    "not": 2000085398,
+    "why": "Tallinna Sport is not FC Tallinn (near spelling of the city only)"
+  },
+  {
+    "sheet": "FC Yerevan",
+    "not": 59136074,
+    "why": "FC Yerevan is not Ararat-Armenia Yerevan (shared city word only)"
   }
 ]

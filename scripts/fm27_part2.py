@@ -104,7 +104,8 @@ def save_json(obj, path):
 # ------------------------------------------------------------------ names ---
 # the index's country names where the sheets use FM's older ones
 NA_ALIAS = {"Czechia": "Czech Republic", "The Netherlands": "Netherlands", "Türkiye": "Turkey",
-            "The United States of America": "United States", "China": "China PR"}
+            "The United States of America": "United States", "China": "China PR",
+            "The Republic of North Macedonia": "North Macedonia"}
 # a country file's name -> the nation its own clubs belong to
 FILE_NATION = {"Czech": "Czech Republic", "USA": "United States", "China": "China PR"}
 # clubs the index gives no country (2026-11-16)
@@ -130,23 +131,33 @@ NO_NATION = {"Grupo Desportivo de Ribeirão": "Portugal", "B-SAD": "Portugal", "
              # Germany Part 2 (2026-12-13)
              "RB Akademie Salzburg": "Austria", "Unknown Cameroonian Academy": "Cameroon",
              "Grêmio Osasco Audax EC": "Brazil", "Hyundai High School": "Korea Republic",
-             "Diamond F.C.": "Nigeria", "FK Olimpik Sarajevo": "Bosnia and Herzegovina"}
+             "Diamond F.C.": "Nigeria", "FK Olimpik Sarajevo": "Bosnia and Herzegovina",
+             # Other Nations Part 2 (2026-12-14)
+             "AFI Sud-Comoé": "Côte d'Ivoire", "AS-FNIS": "Niger", "CF Saksan Ceadîr-Lunga": "Moldova",
+             "FC Dinamo-BGUFK Minsk": "Belarus", "FC Shakhter Petrikov": "Belarus", "FK Kara-Balta": "Kyrgyzstan",
+             "JS Centre Salif Keïta": "Mali", "K Lierse SK": "Belgium", "KV Oostende": "Belgium",
+             "Nogoom El Mostakbal": "Egypt", "Tallinna JK Puuma": "Estonia", "Banants Yerevan": "Armenia",
+             "Saburtalo Tbilisi": "Georgia", "Chamois Niortais FC": "France"}
 _AF = ("Cape Verde", "Côte d'Ivoire", "Mozambique", "Cameroon", "The Gambia", "Nigeria", "Guinea-Bissau", "Equatorial Guinea",
        "Angola", "São Tomé & Príncipe", "Cape Verde Islands", "Senegal", "Ghana", "Mali", "Guinea", "Morocco",
        "Algeria", "Tunisia", "Egypt", "South Africa", "DR Congo", "Congo", "Gabon", "Burkina Faso", "Togo",
-       "Benin", "Zambia", "Zimbabwe", "Kenya", "Sierra Leone", "Liberia")
+       "Benin", "Zambia", "Zimbabwe", "Kenya", "Sierra Leone", "Liberia", "Niger", "Central African Republic")
 _SA = ("Colombia", "Peru", "Chile", "Uruguay", "Paraguay", "Ecuador", "Bolivia", "Venezuela")
 _EU = ("Bosnia and Herzegovina", "Slovenia", "Montenegro", "North Macedonia", "Albania", "Kosovo", "Belarus",
        "Lithuania", "Latvia", "Estonia", "Finland", "Iceland", "Republic of Ireland", "The Republic of Ireland", "Northern Ireland", "Wales",
        "Cyprus", "Israel", "Georgia", "Armenia", "Azerbaijan", "Moldova", "Luxembourg", "Malta", "Andorra")
-_AS = ("New Zealand", "Australia", "Korea Republic", "South Korea")
+_AS = ("New Zealand", "Australia", "Korea Republic", "South Korea", "Kyrgyzstan", "The United Arab Emirates",
+       "United Arab Emirates")
 _NA = ("The Dominican Republic", "Dominican Republic", "Canada", "Costa Rica", "Honduras", "Panama", "Jamaica", "Haiti", "El Salvador", "Guatemala")
 CONTINENT = {**{n: "África" for n in _AF}, **{n: "América do Sul" for n in _SA},
              **{n: "Europa" for n in _EU}, **{n: "América do Norte" for n in _NA},
              **{n: "Ásia e Oceânia" for n in _AS}}
 # Portuguese country names as the sheets write them (players-for-script tabs,
 # Avulsos "Pais do Clube", every "Pais" column)
-PT_COUNTRY = {"Guinea": "Guiné", "Estonia": "Estónia", "Luxembourg": "Luxemburgo", "Latvia": "Letónia", "Mali": "Mali", "Georgia": "Geórgia", "The Dominican Republic": "República Dominicana", "Peru": "Perú", "Australia": "Austrália", "Colombia": "Colômbia", "Côte d'Ivoire": "Costa do Marfim",
+PT_COUNTRY = {"Bolivia": "Bolívia", "Armenia": "Arménia", "Azerbaijan": "Azerbaijão", "Kosovo": "Kosovo",
+              "Algeria": "Argélia", "Liberia": "Libéria", "North Macedonia": "Macedónia do Norte", "Kyrgyzstan": "Quirguistão", "Niger": "Níger",
+              "Central African Republic": "República Centro-Africana", "The United Arab Emirates": "Emirados Árabes Unidos",
+              "United Arab Emirates": "Emirados Árabes Unidos", "Guinea": "Guiné", "Estonia": "Estónia", "Luxembourg": "Luxemburgo", "Latvia": "Letónia", "Mali": "Mali", "Georgia": "Geórgia", "The Dominican Republic": "República Dominicana", "Peru": "Perú", "Australia": "Austrália", "Colombia": "Colômbia", "Côte d'Ivoire": "Costa do Marfim",
               "Mozambique": "Moçambique", "Bosnia and Herzegovina": "Bósnia", "Cameroon": "Camarões",
               "The Gambia": "Gâmbia", "Nigeria": "Nigéria", "Guinea-Bissau": "Guiné-Bissau",
               "Equatorial Guinea": "Guiné Equatorial", "Angola": "Angola", "São Tomé & Príncipe": "São Tomé e Príncipe",
@@ -207,6 +218,7 @@ PT = {"Pgoa": "GR", "Pdrs": "DD", "Pwbr": "DD", "Pdce": "DC", "Pdls": "DE", "Pwb
       "Pmce": "MC", "Pamc": "MAC", "Pmrs": "ED", "Pamr": "ED", "Pmls": "EE", "Paml": "EE", "Pace": "PL"}
 SUFFIX = re.compile(r"\s+(\(npl\)|b|ii|c|2|u-?1[6-9]|u-?2[0-3]|sub-?2[0-3]|sub-?1[79]|reservas|reserves|juniors?)$", re.I)
 PREFIX = re.compile(r"^jong\s+", re.I)    # Dutch and Belgian reserve sides: Jong Ajax, Jong PSV
+DASH2 = re.compile(r"-2\b")                # Sheriff Tiraspol-2, Ararat-Armenia-2 Yerevan (2026-12-14)
 
 
 def pt_nation(code):
@@ -316,7 +328,9 @@ def names_another_club(t, rid, cid, clubs, fam, namer):
         # short name and nicknames is a real club (FBK Kaunas is not Kauno
         # Zalgiris, whose index names include "Zalgiris Kaunas" - 2026-12-13)
         return near and M.fold(t) in club_names(namer, rid)
-    if M.fold(t) in club_names(namer, rid):
+    # spaces ignored: Talleres de Cordoba's index names include "catalleres", so the
+    # sheet's "CA Talleres" is Cordoba, not Talleres de Remedios de Escalada (2026-12-14)
+    if M.fold(t).replace(" ", "") in {n.replace(" ", "") for n in club_names(namer, rid)}:
         return True
     return near
 
@@ -384,11 +398,17 @@ class Planner:
         self.namer.fetch([("team", c)])
         en = self.namer.entry("team", c) or {}
         for t in [en.get("n")] + list(en.get("t") or []):
-            if t and (SUFFIX.search(t) or PREFIX.search(t)):
-                hit = self.build.resolve_club(PREFIX.sub("", SUFFIX.sub("", t)).strip(), en.get("na") or None, self.cache)
+            if t and (SUFFIX.search(t) or PREFIX.search(t) or DASH2.search(t)):
+                bare = DASH2.sub("", PREFIX.sub("", SUFFIX.sub("", t))).strip()
+                hit = self.build.resolve_club(bare, en.get("na") or None, self.cache)
                 if hit:
                     pid = self.F.as_dbid(hit["id"])
-                    if pid != c:
+                    # the index resolves loosely: only a parent that answers to the
+                    # bare name counts ("Din-2" read as CSM Resita, "Ararat-2 Yerevan"
+                    # as Ararat-Armenia - 2026-12-14)
+                    import fm27_membership as M
+                    key = lambda x: M.fold(x).replace(" ", "")
+                    if pid != c and key(bare) in {n.replace(" ", "") for n in club_names(self.namer, pid)}:
                         return pid
         return c
 
@@ -573,7 +593,7 @@ class Planner:
             alts = [x.strip() for x in re.split(r"[\[\]]", t) if x.strip()] or [t]
             if any(M.fold(x) in own for x in alts):
                 return t
-            if loose or not self.clubs.same(t, na, c, self.fam):
+            if loose or (M.fold(t), M.as_id(c)) in M.SHEET_CLUB_NOT or not self.clubs.same(t, na, c, self.fam):
                 continue
             if (M.fold(t), M.as_id(c)) in M.SHEET_CLUB_ALIASES:
                 loose = t

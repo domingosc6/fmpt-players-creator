@@ -170,3 +170,95 @@ def test_a_jong_side_follows_its_parent_club():
     p.namer, p.build, p.cache, p.F = Names(), Build(), None, F
     assert p.parent_club(JONG) == AJAX
     assert p.parent_club(AJAX) == AJAX
+
+
+
+
+def test_a_club_name_written_without_its_spaces_is_still_that_club():
+    # "CA Talleres" in the Argentina sheet is Talleres de Cordoba, whose index names
+    # include "catalleres": not Talleres de Remedios de Escalada's block (2026-12-14)
+    REMEDIOS, CORDOBA = 15, 16
+    names = {REMEDIOS: ["Club Atletico Talleres de Remedios de Escalada", "Talleres (RE)"],
+             CORDOBA: ["Club Atletico Talleres de Cordoba", "CATALLERES", "Talleres"]}
+
+    class Names:
+        def fetch(self, keys):
+            pass
+
+        def entry(self, kind, cid):
+            return {"n": names[cid][0], "t": names[cid][1:], "na": "Argentina"}
+
+    class Clubs:
+        def pool(self, c):
+            import fm27_membership as M
+            return {w for n in names[c] for w in M.club_words(n)}
+
+    assert P.names_another_club("CA Talleres", CORDOBA, REMEDIOS, Clubs(), lambda a, b: False, Names())
+
+
+def test_a_near_club_spelling_keeps_its_first_letter():
+    # Nimba FC (Liberia) matched Simba FC and Enyimba FC on the near-spelling rule (2026-12-14)
+    import fm27_membership as M
+    assert not M.near_word("nimba", "simba")
+    assert not M.near_word("nimba", "enyimba")
+    assert M.near_word("krylja", "krylya")
+
+
+def test_a_dash_two_side_follows_its_parent_club():
+    # Sheriff Tiraspol-2 and Ararat-Armenia-2 Yerevan are reserve sides: their youth
+    # players belong in the parent's block (2026-12-14)
+    B2, SHERIFF = 59007630, 478105
+    names = {B2: {"n": "FC Sheriff Tiraspol-2", "t": [], "na": ""},
+             SHERIFF: {"n": "FC Sheriff Tiraspol", "t": [], "na": "Moldova"}}
+
+    class Names:
+        def fetch(self, keys):
+            pass
+
+        def entry(self, kind, cid):
+            return names.get(cid)
+
+    class Build:
+        def resolve_club(self, t, na, cache):
+            return {"id": SHERIFF} if t == "FC Sheriff Tiraspol" else None
+
+    class F:
+        as_dbid = staticmethod(lambda x: x)
+
+    p = P.Planner.__new__(P.Planner)
+    p.namer, p.build, p.cache, p.F = Names(), Build(), None, F
+    assert p.parent_club(B2) == SHERIFF
+
+
+def test_a_reserve_side_never_follows_a_club_that_does_not_answer_to_its_name():
+    # Dinamo-BGUFK Minsk's short name "Din-2" stripped to "Din", which the index
+    # resolved to CSM Resita; its other name "Dinamo-2 Minsk" is Dinamo Minsk (2026-12-14)
+    B2, DINAMO, RESITA = 7481171, 303, 57131211
+    names = {B2: {"n": "FC Dinamo-BGUFK Minsk", "t": ["Din-2", "Dinamo-2 Minsk"], "na": ""},
+             DINAMO: {"n": "FC Dinamo Minsk", "t": ["Dinamo Minsk"], "na": "Belarus"},
+             RESITA: {"n": "CSM Resita", "t": ["Milanul din Banat"], "na": "Romania"}}
+
+    class Names:
+        def fetch(self, keys):
+            pass
+
+        def entry(self, kind, cid):
+            return names.get(cid)
+
+    class Build:
+        def resolve_club(self, t, na, cache):
+            return {"id": {"Din": RESITA, "Dinamo Minsk": DINAMO}[t]} if t in ("Din", "Dinamo Minsk") else None
+
+    class F:
+        as_dbid = staticmethod(lambda x: x)
+
+    p = P.Planner.__new__(P.Planner)
+    p.namer, p.build, p.cache, p.F = Names(), Build(), None, F
+    assert p.parent_club(B2) == DINAMO
+
+
+def test_a_sheet_club_marked_not_that_club_never_counts():
+    # "FC Yerevan" took BKMA Yerevan's youth player on the city word alone (2026-12-14)
+    import fm27_membership as M
+    assert (M.fold("FC Yerevan"), 59036309) in M.SHEET_CLUB_NOT
+    assert (M.fold("Ararat Yerevan"), 59136074) in M.SHEET_CLUB_NOT

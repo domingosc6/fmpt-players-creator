@@ -30,9 +30,42 @@ uniform +1 year, `convert_edition.py --offset 1 --from-season 2025`) into
 | France | Part 1 run 2026-12-11 | - | done 2026-12-12 (XML, 249 players-for-script rows, 244 youth rows in 26 squad sheets) |
 | Germany | Part 1 run 2026-12-11 | - | done 2026-12-13 (XML, 416 players-for-script rows, 405 youth rows in 29 squad sheets) |
 | Netherlands | Part 1 run 2026-12-11 | - | done 2026-12-14 (XML, 149 players-for-script rows, 145 youth rows in 21 squad sheets) |
-| the other 26 (Argentina, Brazil, Denmark, ...) | Part 1 run 2026-12-11; probe built, not yet checked by the user | - | plans only (dry) |
+| Other Nations | Part 1 run 2026-12-11 | - | done 2026-12-14 (XML, 229 players-for-script rows in 54 tabs, 227 youth rows in 25 squad sheets) |
+| the other 25 (Argentina, Brazil, Denmark, ...) | Part 1 run 2026-12-11; probe built, not yet checked by the user | - | plans only (dry) |
 
 The Staff tab was not redone for Spain, Italy or England.
+
+## Other Nations Part 2, written 2026-12-14
+
+- Plan rerun six times while fixing the club spellings below (old plan in
+  `work/part2/Other Nations/before_20261214/`). 649 players at 15 clubs. XML: removed 45
+  records (225 players), added 792 changes (198 retirements), 14 delete-later entries; backup
+  `backup/FMPT Legends - Other Nations - target2026 - before part2 2026-12-14.xml`.
+- Players-for-script: 229 rows in 54 tabs; 11 new tabs made from Quenia (Armenia, Azerbaijao,
+  Bolivia, Argelia, Liberia, Kosovo, Macedonia do Norte, Niger, Quirguistao, Republica
+  Centro-Africana, Emirados Arabes Unidos). Two rows held back, not written: Kabaka (Al Ahly,
+  no nationality read) and Cristo (Al Ahly, no nationality and no date of birth). Both are in
+  the youth tab of Avulsos - Africa with a blank nationality cell. Fill them by hand.
+- Youth: fresh exports of 25 sheets (old copies in `work/squad_sheets_20261214_preON/`), 227
+  rows, 121 of them opening a new club block. Marked written:
+  `work/part2/Other Nations/written_20261214-1052.json`.
+- Fixes, each with a test:
+  - a near club spelling must keep its first letter (Nimba FC had matched Simba and Enyimba);
+  - the exact-name test ignores spaces ("CA Talleres" is Cordoba's name, not Talleres de
+    Remedios);
+  - a "-2" side (Sheriff Tiraspol-2, Ararat-Armenia-2) follows its parent, but only a parent
+    whose own names contain the bare name ("Din-2" had resolved to CSM Resita);
+  - `legends/club_aliases.json` takes `{"sheet", "not", "why"}` entries: a sheet club the
+    word test wrongly takes for one of ours (`SHEET_CLUB_NOT`). Ararat Yerevan is not
+    Ararat-Armenia, FC Yerevan is not BKMA, Avan Academy or Ararat-Armenia, Tallinna Sport is
+    not FC Tallinn.
+- User decisions: the sheet's "FK Trepca" is a typo for KF Trepca '89 (Akinyemi), and "F.C.
+  Ashdod" is Ironi Ashdod (Zasano), both as aliases. Gabala IK = Qabala FK, alias.
+- Nations added: `NO_NATION` for 14 clubs the index gives no nation (Lierse, Oostende,
+  Banants, Saburtalo, Niort, Shakhter Petrikov, Kara-Balta, ...), North Macedonia, Niger,
+  Central African Republic, Kyrgyzstan and the Emirates to their continents, and Portuguese
+  names for Bolivia, Armenia, Azerbaijan, Kosovo, Algeria, Liberia and the rest (Bolivia was
+  why Galindo matched Millonarios in the Colombia tab).
 
 ## Netherlands Part 2, written 2026-12-14
 
@@ -252,7 +285,7 @@ made before the fix: rerun `plan` before showing each.
 3. **The parked plans**: show them, then `xml/youth/pfs --plan
    work/part2/<Country>/parked_plan.json` per file once the user agrees.
 4. **The user checks Spain, Italy and England in the FM27 editor.**
-5. **Part 2 for the 29** (Italy, England and France done 2026-12-12, Germany 2026-12-13, Netherlands 2026-12-14) (`fm27_part2.py clubs/plan`;
+5. **Part 2 for the 29** (Italy, England and France done 2026-12-12, Germany 2026-12-13, Netherlands and Other Nations 2026-12-14) (`fm27_part2.py clubs/plan`;
    show the user `plan.txt` before `xml/youth/pfs`).
 6. After every country: the delete-later run (`legends/part2_delete_later.json`)
    and the creator on all the Part 2 players-for-script rows.

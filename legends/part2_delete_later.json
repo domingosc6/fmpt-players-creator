@@ -5646,5 +5646,140 @@
    "Pcij": 1
   },
   "why": "Part 2 (Netherlands run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Portugal",
+  "name": "Žan Jevšenak",
+  "dbid": 83320134,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 3
+  },
+  "why": "Part 2 (Other Nations run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Hungary",
+  "name": "Miha Blažič",
+  "dbid": 62082870,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Other Nations run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "England",
+  "name": "Josh Onomah",
+  "dbid": 29126225,
+  "changes": {
+   "PLcl:-": 1,
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Other Nations run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Netherlands",
+  "name": "Nigel Lonwijk",
+  "dbid": 37078342,
+  "changes": {
+   "Ptaj": 1
+  },
+  "why": "Part 2 (Other Nations run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Spain",
+  "name": "Pierre Cornud",
+  "dbid": 48038601,
+  "changes": {
+   "Ptaj": 1
+  },
+  "why": "Part 2 (Other Nations run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Belgium",
+  "name": "Kenny Saief",
+  "dbid": 42022933,
+  "changes": {
+   "Pcti:-": 3,
+   "PErt": 2
+  },
+  "why": "Part 2 (Other Nations run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Russia",
+  "name": "Daniil Kulikov",
+  "dbid": 58130000,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Other Nations run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Spain",
+  "name": "Ángel García",
+  "dbid": 67157158,
+  "changes": {
+   "Ptaj": 1
+  },
+  "why": "Part 2 (Other Nations run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Italy",
+  "name": "Antonín Barák",
+  "dbid": 25040431,
+  "changes": {
+   "Pcti:-": 1
+  },
+  "why": "Part 2 (Other Nations run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Ukraine",
+  "name": "Murad Xaçayev",
+  "dbid": 71090334,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Other Nations run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Italy",
+  "name": "Andreaw Gravillon",
+  "dbid": 43207127,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Other Nations run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Italy",
+  "name": "Ľubomír Tupta",
+  "dbid": 43206262,
+  "changes": {
+   "Pcti:-": 1,
+   "PErt": 2
+  },
+  "why": "Part 2 (Other Nations run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Germany",
+  "name": "Orhan Vojić",
+  "dbid": 16155244,
+  "changes": {
+   "Ptaj": 1
+  },
+  "why": "Part 2 (Other Nations run, 2026-12-14): a squad player whose changes belong in no other file"
+ },
+ {
+  "file": "Portugal",
+  "name": "Miguel Mota",
+  "dbid": 2000019892,
+  "changes": {
+   "Ptaj": 1
+  },
+  "why": "Part 2 (Other Nations run, 2026-12-14): a squad player whose changes belong in no other file"
  }
 ]

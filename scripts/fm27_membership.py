@@ -275,7 +275,9 @@ def near_word(w, p):
     if len(w) < 5 or len(p) < 5:
         return False
     w2, p2 = w.replace("aa", "a"), p.replace("aa", "a")
-    return w2 == p2 or difflib.SequenceMatcher(None, w2, p2).ratio() >= 0.8
+    # a near spelling keeps its first letter, as a near name does: Nimba FC
+    # (Liberia) is not Simba FC nor Enyimba FC (2026-12-14)
+    return w2 == p2 or (w2[:1] == p2[:1] and difflib.SequenceMatcher(None, w2, p2).ratio() >= 0.8)
 
 
 def as_id(cid):
@@ -293,10 +295,24 @@ def _load_sheet_aliases():
         data = json.load(open(p, encoding="utf-8"))
     except OSError:
         return set()
-    return {(fold(x["sheet"]), int(x["club"])) for x in data if isinstance(x, dict) and "sheet" in x}
+    return {(fold(x["sheet"]), int(x["club"])) for x in data if isinstance(x, dict) and "sheet" in x and "club" in x}
+
+
+def _load_sheet_not():
+    """legends/club_aliases.json, entries {"sheet": text, "not": DBID, "why": ...}: a
+    sheet club that the word test takes for club DBID but is another club (FC Yerevan
+    is not BKMA Yerevan, 2026-12-14)."""
+    import json, os
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "legends", "club_aliases.json")
+    try:
+        data = json.load(open(p, encoding="utf-8"))
+    except OSError:
+        return set()
+    return {(fold(x["sheet"]), int(x["not"])) for x in data if isinstance(x, dict) and "sheet" in x and "not" in x}
 
 
 SHEET_CLUB_ALIASES = _load_sheet_aliases()
+SHEET_CLUB_NOT = _load_sheet_not()
 
 
 # The same player at another club has his nationality and plays where he plays
