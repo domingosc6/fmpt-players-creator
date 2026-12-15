@@ -34,3 +34,7 @@ __pycache__/
 # pytest
 .pytest_cache/
 __pycache__/
+
+# Per-person Claude Code files: identity, paths, spreadsheet links
+CLAUDE.local.md
+.claude/settings.local.json

@@ -59,6 +59,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path[:0] = [HERE, os.path.join(ROOT, "creator"), os.path.join(ROOT, "placements")]
 
+import paths     # noqa: E402
 import progress  # noqa: E402
 
 NOTICEABLE = 5
@@ -76,7 +77,7 @@ GOOD_CODES = (-75, -8, -85, -9, -95, -10)
 
 
 def files_dir():
-    return os.environ.get("FM27_FILES_DIR") or os.path.join(os.path.dirname(ROOT), "FM 27 converted files")
+    return paths.fm27_dir()
 
 
 def country_xml(country):

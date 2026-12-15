@@ -6,9 +6,9 @@ League (the club's nation), Editor File, Obs., FM27.
     py scripts/fm27_comparativo_append.py Portugal [extra uid ...]
 """
 import os, sys, json, csv, struct
-ROOT = r"C:\DBC\FMPT\fmpt-players-creator"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "scripts"), os.path.join(ROOT, "creator")]
-import convert_edition as c, fm_names, fm27_fix as F, progress
+import convert_edition as c, fm_names, fm27_fix as F, paths, progress
 
 S = 4294967297
 country = sys.argv[1] if len(sys.argv) > 1 else "Portugal"
@@ -179,7 +179,7 @@ def sheet_names(country):
 def main():
     namer = fm_names.Names()
     ed17, ed24, ed26, ed27 = F.Edition(17), F.Edition(24), F.Edition(26), F.Edition(27)
-    path = os.path.join(r"C:\DBC\FMPT\FM 27 converted files", "FMPT Legends - %s - target2026.xml" % country)
+    path = paths.fm27_file(country)
     tree, changes, created, recs, staff, names = F.scan(path)
     status = {r["uid"]: r for r in csv.DictReader(open(F.STATUS, encoding="utf-8")) if r["file"] == country}
     miss = json.load(open(os.path.join(ROOT, "work", "comparativo_%s_missing.json" % country.lower()), encoding="utf-8"))

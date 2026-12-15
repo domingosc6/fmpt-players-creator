@@ -9,8 +9,9 @@ import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "scripts"), os.path.join(ROOT, "creator"), os.path.join(ROOT, "tests")]
-FM27_DIR = os.path.join(ROOT, "..", "FM 27 converted files")
-FM26_DIR = os.path.join(ROOT, "..", "fm_26_xml_files")
+import paths
+FM27_DIR = paths.fm27_dir()
+FM26_DIR = paths.fm26_dir()
 STATUS = os.path.join(ROOT, "legends", "fm27_status.csv")
 os.environ.setdefault("FMPT_QUIET", "1")
 

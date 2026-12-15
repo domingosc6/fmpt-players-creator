@@ -1,7 +1,8 @@
 # Handoff - FM27 conversion of FMPT Legends (2026-12-15)
 
 Read this first, then `CLAUDE.md` (§2 for how the user wants the work done, §5g
-to §5j for the FM27 rules) and `README.md` (every command). The older handoff
+to §5j for the FM27 rules) and `README.md` (every command). If you are not
+Domingos, read `COLLABORATING.md` before this file. The older handoff
 notes (`HANDOFF-resume.md` and the others) cover the FM26 conversion and are
 history.
 
@@ -9,7 +10,7 @@ history.
 
 The 33 country files of FMPT Legends were converted from FM26 to FM27 (a
 uniform +1 year, `convert_edition.py --offset 1 --from-season 2025`) into
-`C:\DBC\FMPT\FM 27 converted files\`. Each country then goes through two parts:
+`../FM 27 converted files/`, next to this repository. Each country then goes through two parts:
 
 - **Part 1** (`scripts/fm27_fix.py`, `scripts/fm27_purple.py`, then
   `scripts/fm27_finish.py`): fix the
@@ -53,8 +54,37 @@ uniform +1 year, `convert_edition.py --offset 1 --from-season 2025`) into
 | Ukraine | Part 1 run 2026-12-11 | - | done 2026-12-15 (XML, 98 retirements; sheets written with the other 18) |
 | Bulgaria, China, Japan, Mexico, USA | Part 1 run 2026-12-11 | - | nothing to do (empty plans) |
 
-The probe of the 29 countries after England is built and not yet checked by the user, so none of them
+The user checked the probe of the 29 countries on 2026-12-15. The repairs it asked for are written
+(`scripts/fm27_repair.py`) but NOT yet run on any country file: see the next section. None of the 29
 has Comparativo rows.
+
+## Repairs from the probe, ready to run (2026-12-15)
+
+Rules: CLAUDE.md §5j, "Rules settled 2026-12-15". The user wants them in all 33 files, but asked
+not to run them that day. Tried on copies of Argentina, Brazil, France, Germany, Netherlands, Czech,
+Italy and Serbia: nobody who is not a kept legend changed, and no club is written after the contract
+end any more. Not seen in the editor yet.
+
+1. The user checks `creator/out/fm27_probe/probe_repairs_2026-12-15.xml` (11 players cut from the
+   copies): contract end and Full Time (Tevez, Francescoli, Casco, Thomas Muller), home-grown (Tevez,
+   Adriano), career (Beckenbauer, Bossio), spells (Van der Sar, Simplicio, Henri Michel), and whether
+   Sagna is a player now. If he is, make his fix (`repeat_type`) a rule; if not, drop it.
+2. Decisions still to write, before running their country:
+   - **Careers with no years**, from the web, as `career` (the user's choice): Paulo Isidoro
+     (Brazil), Poborsky (Czech), Donaghy (England), Haller (Germany), Dacroce (Greece), Khouma
+     Babacar (Italy, one row), Kristjan Orn Sigurdsson (Norway), Spiteri-Gonzi, Trabelsi, Mera Vergara,
+     Kim Seung-gyu (Other Nations), Mostovoi, Salenko (one row) (Spain), John Mensah (Switzerland).
+   - **A season ahead**: about 44 created legends join their last club on 1/7/2027 like Bossio. The
+     script lists them under "For the user" and needs a `repair_shift` for each. Check the real birth
+     year first: for some the file's birth date is already a year or two behind the career (Diouf), and
+     then only the career moves (`"dob": false`).
+3. `py -X utf8 scripts/fm27_repair.py <Country>` for each country, one at a time (seconds to a minute
+   each). It keeps `work/repair/<c>_prerepair.xml` and can be run again safely. Then the slow tests
+   and `legends_index.py`.
+4. Comparativo for the 29, from the repaired files.
+
+Removed by the rules when they run: 58 legends with no attributes anywhere (39 in Other Nations) and,
+of the 20 whose attributes only an older FM has, those under 21.
 
 The Staff tab was not redone for Spain, Italy or England.
 
@@ -331,8 +361,8 @@ the youth writer (tests in `tests/test_part2.py`). The five rows already written
 read back: Zajc to Interblock and Gueye to Partizani Tirana (Avulsos Europa), Pablo to
 Ferroviario (CE) (Brasil), Taylan Antalyali to Bucaspor (Turquia), Amos Wanjala to Athletic
 Club Torrellano (Espanha - CJ). Portugal's
-Part 2 used the older work/ scripts and was not rechecked. The 29 other dry plans were
-made before the fix: rerun `plan` before showing each.
+Part 2 used the older work/ scripts and was not rechecked. (The other countries' plans
+were rerun after the fix and are all written: do not rerun them.)
 
 ## Next steps, in order
 
@@ -371,6 +401,11 @@ made before the fix: rerun `plan` before showing each.
 
 ## Things that bit before (do not repeat)
 
+- Part 2 is written in every file, so rerunning Part 1 is no longer safe:
+  `fm27_fix.py` restarts from the unfixed copy and loses Part 2, and
+  `fm27_purple.py` / `fm27_finish.py` no longer recognise their own output and
+  would apply twice ("shift" decisions included). New fixes go through
+  `fm27_repair.py`, which works on the finished files.
 - Never set a basic filter with sortSpecs on the Comparativo while writing, and
   never paste into the Staff tab (its filter hides rows).
 - Never write to `FM 27 converted files/old`.

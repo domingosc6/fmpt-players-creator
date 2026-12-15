@@ -6,6 +6,22 @@ resuming. **Start with `HANDOFF.md`** (where the work stands, what is next),
 then §2 (how the user wants the work done) and §5j (the per-country FM27 run).
 `README.md` has every command, for running the pipeline by hand.
 
+## Who you are working with (check this first)
+
+Two people work on this repo, each with their own Claude Code. **Run
+`git config user.name` and `git config user.email` at the start of a session.**
+
+- **Domingos Costa** (`domingosc6`): the owner. "The user" everywhere in this
+  file, in `HANDOFF.md` and in the decisions files means Domingos.
+- **Anyone else is the collaborator**, a friend of Domingos who joined in
+  December 2026. Read `COLLABORATING.md` and follow its "For Claude" section
+  before doing anything. The working style in §2 applies to them too, with the
+  differences listed there.
+- **No identity set, or you cannot tell: ask.** Never set it to Domingos by default.
+
+`CLAUDE.local.md` (gitignored, loaded automatically) holds what is personal to
+one machine: who is at the keyboard, paths, spreadsheet links.
+
 ## 0. Repository layout
 
 This folder is the git repo **`domingosc6/fmpt-players-creator`** (PUBLIC since
@@ -41,10 +57,13 @@ write there; `backup/` = copies taken before a Part 2 write).
   `fm27_comparativo_rows.py`, `fm27_comparativo_reqs.py`, `xlsx_to_dump.py`,
   `pfs_to_csv.py`).
 - **Spreadsheet ids and other private data stay out of git** (public repo): they
-  live in `work/` (`work/squad_sheet_ids.json`) and in Claude's memory.
+  live in `work/` (`work/squad_sheet_ids.json`), in `CLAUDE.local.md` and in
+  Claude's memory (which is per person: the collaborator's Claude has none of it).
 
-- **Scripts run from any directory.** Each one finds the repo's data from its
-  own location (`__file__`); paths given as arguments are relative to the
+- **Scripts run from any directory, in any folder.** The FM27 and FM26 files are found
+  by `scripts/paths.py` (next to the repo, or `FM27_FILES_DIR` / `FM26_FILES_DIR`);
+  `tests/test_paths.py` fails on a personal folder in a script. Each script finds the
+  repo's data from its own location (`__file__`); paths given as arguments are relative to the
   caller's cwd. Keep it that way: never hardcode `/Users/...` or
   `~/Documents/FMPT-Legends`, and never write scratch files to a session's job
   directory - shared intermediates go in `work/` at the repo root.
@@ -60,8 +79,10 @@ write there; `backup/` = copies taken before a Part 2 write).
   creating players, commit + push after. The `Legends Creator/` package is
   retired as the place to run from (its ledger was merged into the repo on
   2026-10-23).
-- **Git:** commit as `Domingos Costa <30902660+domingosc6@users.noreply.github.com>`
-  (set in this repo's config). The global Jira-ticket commit hook is switched
+- **Git:** commit as the person at the keyboard, never as the other one. On
+  Domingos' machines that is `Domingos Costa
+  <30902660+domingosc6@users.noreply.github.com>` (set in the repo's config), and
+  the rest of this point is about those machines only. The global Jira-ticket commit hook is switched
   off here (`core.hooksPath = .git/hooks`). `git push` works as is; any `gh`
   command must run as `env -u GITHUB_TOKEN gh ...`, or it acts as the work
   account and cannot see the repo. Commit or push only when the user asks.
@@ -1083,7 +1104,7 @@ opening), and the contract start/expiry in `sync_contract_dates`.
 
 ## 5g. FM26 -> FM27 - `--offset 1 --from-season 2025` (2026-11-10)
 
-The FM26 files (`C:\DBC\FMPT\fm_26_xml_files\` on the Windows machine) are NOT
+The FM26 files (`../fm_26_xml_files/`) are NOT
 the old cumulative sources: they are the converter's own `- clean` output,
 re-saved by the FM26 editor (header build 3733), plus the user's FM26 work
 (Portugal: 89k FM26 changes). Every career was already placed on 2025/26 once,
@@ -1094,7 +1115,7 @@ FM27 is a **uniform +1**, never a re-anchoring and never a rebuild:
 py scripts/convert_edition.py IN.xml OUT.xml --offset 1 --from-season 2025 \
    --shift-staff-by-edition --flag-year-only --names --report OUT.md
 ```
-Output goes to `C:\DBC\FMPT\FM 27 converted files\`, named
+Output goes to `../FM 27 converted files/`, named
 `FMPT Legends - <Country> - target2026.*`. No `--rebuild-*` /
 `--drop-retired-adaptations` flags.
 
@@ -1298,7 +1319,7 @@ with the most league games (oldest on a tie); a YOUTH-tab listing counts only at
 home-grown club (not Jorge Silva's loan at Boavista) and is placed like a youth player. Internationals = senior OR youth caps in FM27 itself
 (`Edition.intl_caps`), placed even below the PA bar. Changes to delete in other files:
 `legends/part2_delete_later.json`. All 46 Portuguese clubs written (Porto, Benfica and
-Sporting 2026-11-16, the other 43 on 2026-11-17); the scripts are still `work/part2_*.py`
+Sporting 2026-11-16, the other 43 on 2026-11-17); the scripts were then `work/part2_*.py`, now `scripts/fm27_part2.py`
 (`part2_clubs` club list, `part2_dry` dry run + plan, `part2_write_xml`,
 `part2_cj_write` youth-tab inserts for every layout, `work/squad_sheet_ids.json` the
 spreadsheet ids).
@@ -1477,6 +1498,46 @@ has seen the probe.
   has them at (a free agent: club 0, matching none), one dry plan per file in
   `work/part2/<Country>/parked_*`.
 
+**Rules settled 2026-12-15 (user, from the probe of the 29 countries).** Applied by
+`scripts/fm27_repair.py`, which runs on the FINISHED files (Part 1 and Part 2 stay as
+they are). Scope: all 33 files, Portugal, Spain, Italy and England included.
+- *Contract after the club.* Setting a club wipes the contract dates, so every date
+  written before the last `Pcti` is lost in the editor (Tevez, Van der Sar; 429
+  legends). Joined, signed, expiry and type are written again at the very end.
+  No expiry at all, one before mid-2027 (Casco, Francescoli) or one after 2033 (drifted:
+  Simplicio, 2038): a new one, the end of
+  a season two to four years out.
+- *Contract type* (`Pces`): 1 = Full Time, 3 = Youth. Full Time for every player over
+  21 on 1 July 2026 whose club is not in the USA (Thomas Muller).
+- *No attributes anywhere* (file, FM27, FM26, FM24, FM17): every change is removed
+  (Ouaddou). NOT in Portugal: those 64 are Legends Creator skeletons the user fills by
+  hand. Where FM24 or FM17 has them: aged 21 or more they are filled from there,
+  younger ones are removed (Lars Bender, 14, against FM17's prime attributes).
+  `fm27_fix` missed these because it only asked the NEWEST release that has the person
+  (FM26 has Bender as staff).
+- *A career with no years* (rows on 1900: Poborsky, Mostovoi, Haller, 14 in all) is
+  rebuilt from the web, up to the season that matches the age in the file. Whoever is
+  not found is listed for the user.
+- *A last spell opening on 1/7/2027* on a created legend: the whole record is a season
+  ahead and moves back one year, birth date included (Bossio). One decision per player
+  (`repair_shift`): on some the birth date is already behind the career (Diouf), and
+  then only the career moves.
+- *One open spell, at his club.* A club the sheets moved him to leaves the old open
+  spell behind: one with no season in the career goes (Van der Sar's Juventus), another
+  ends when the new club's begins. Spells with a job other than player go (Simplicio's
+  manager rows, left over from FM18).
+- *Home-grown* for created legends and staff made players, who start with none: three
+  seasons aged 15-21 at a club (B team = parent) and in its nation. Where no club
+  reaches three, the club of his youth seasons (Adriano: Flamengo).
+- *Division*: a blank one takes his other rows' division at that club, else the one the
+  other legends' rows at that club use (3 or more, 60%: Bravo at Nice, River Plate).
+- *Names from the index* come glued together ("AdrianoLeite"): a space goes back in.
+- *By hand, the user does them*: Edmundo to Vasco, Kimmich, the rest of Jean Gallice.
+  Preferred moves (Tevez) cannot be read from any FM database.
+- *Open*: Sagna stays a non-player in the editor though his type change is the same as
+  Tevez's. FM27 employs him at a women's club (Banaat, UAE): a new probe has to show
+  whether writing his job as player (`PCJO` 11) and the type again after the club fixes it.
+
 **`fm27_finish.py`, the last step** (user's check of ten Spain players,
 2026-12-10). Runs after `fm27_purple.py` on every kept player:
 - *The spell wins.* Where the career is written in the file (created record, or
@@ -1574,7 +1635,7 @@ in `work/purple/<c>_skipped.md`. Only players picked in the run get creator ops.
 - Reddit URLs are not fetchable from Claude Code — ask the user to paste content.
 - Google: the Comparativo, squad sheets and players-for-script sheet are private;
   read and write them through the Sheets/Drive connectors (ids in Claude's
-  memory and `work/squad_sheet_ids.json`). A result too big for the context is
+  memory, `CLAUDE.local.md` and `work/squad_sheet_ids.json`). A result too big for the context is
   saved to a file - request a wide range on purpose to get the whole tab on disk.
 
 ## 8. Reference identifications (from test files, unverified vs a DBID map)

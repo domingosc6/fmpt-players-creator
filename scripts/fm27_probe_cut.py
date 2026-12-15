@@ -1,6 +1,7 @@
 """Cut named players' changes from the fixed country files into one probe file, in
 each file's own order. Usage: py -X utf8 scripts/fm27_probe_cut.py OUT.xml Country:Name[;Name...] ..."""
 import csv, os, sys, xml.etree.ElementTree as ET
+import paths
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out_path = sys.argv[1]
 status = list(csv.DictReader(open(os.path.join(ROOT, "legends", "fm27_status.csv"), encoding="utf-8")))
@@ -15,7 +16,7 @@ for arg in sys.argv[2:]:
             print("  not found:", country, n); continue
         for h in hit:
             uids[h["uid"]] = (n, h["status"], h["obs"][:120])
-    t = ET.parse(os.path.join(ROOT, "..", "FM 27 converted files", "FMPT Legends - %s - target2026.xml" % country))
+    t = ET.parse(paths.fm27_file(country))
     if root is None:
         root = t.getroot()
     lst = t.getroot().find('list[@id="db_changes"]')

@@ -32,9 +32,10 @@ sys.path.insert(0, os.path.join(ROOT, "creator"))
 import convert_edition as c      # noqa: E402
 import fm_names                  # noqa: E402
 import fm27_fix as F             # noqa: E402
+import paths                     # noqa: E402
 
 S = 4294967297
-OUT_DIR = r"C:\DBC\FMPT\FM 27 converted files"
+OUT_DIR = paths.fm27_dir()
 NOTE_MAX = 60
 
 

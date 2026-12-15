@@ -16,8 +16,9 @@ Usage: py -X utf8 scripts/fm27_purple.py Spain [--no-creator | --only <uid>,<uid
 import csv, json, os, re, shutil, subprocess, sys, xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts")); sys.path.insert(0, os.path.join(ROOT, "creator"))
+import paths
 country = sys.argv[1]; c = country.lower()
-FIXED = os.path.join(ROOT, "..", "FM 27 converted files", "FMPT Legends - %s - target2026.xml" % country)
+FIXED = paths.fm27_file(country)
 WD = os.path.join(ROOT, "work", "purple"); os.makedirs(WD, exist_ok=True)
 PRE, STAMP = os.path.join(WD, "%s_prepurple.xml" % c), os.path.join(WD, "%s.stamp" % c)
 OUT = os.path.join(ROOT, "creator", "out", "fm27_purple", c)
@@ -57,7 +58,7 @@ import fm27_fix as F
 eds = [F.Edition(e) for e in (27, 26, 24, 17)]
 # career or date of birth already set in FM26 (user, 2026-12-09: Patacas, Domingos):
 # fm27_fix's version stands, unless its career runs past the base season (Sergio China)
-SRC26 = os.path.join(ROOT, "..", "fm_26_xml_files", "FMPT Legends - %s - Squads.xml" % country)
+SRC26 = paths.fm26_file(country)
 cand = {x["uid"] for x in rows}
 fm26_set = set()
 if os.path.exists(SRC26):

@@ -7,7 +7,7 @@ or no longer has as a player, silently does nothing. This script finds every leg
 in a converted file that FM27 broke, fixes what can be fixed in the file itself, and
 records a status per legend.
 
-    py scripts/fm27_fix.py "C:/DBC/FMPT/FM 27 converted files/FMPT Legends - Portugal - target2026.xml"
+    py scripts/fm27_fix.py "../FM 27 converted files/FMPT Legends - Portugal - target2026.xml"
 
 The file is fixed IN PLACE (user, 2026-11-13); the unfixed one is kept as
 `old/<name> - unfixed.xml` next to it. Statuses go to legends/fm27_status.csv.
@@ -91,6 +91,7 @@ import fm26_install                  # noqa: E402
 import fm26_history                  # noqa: E402
 import fm27_membership as M          # noqa: E402
 import fm27_sheets                   # noqa: E402
+import paths                         # noqa: E402
 import fm26_people                   # noqa: E402
 import name_rebuilt_records as nrr   # noqa: E402
 import rebuild_lost_records as rlr   # noqa: E402
@@ -1362,7 +1363,7 @@ def fm26_stats(country, _cache={}):
     person edited in several (user, 2026-12-10)."""
     if country in _cache:
         return _cache[country]
-    src = os.path.join(r"C:\DBC\FMPT\fm_26_xml_files", "FMPT Legends - %s - Squads.xml" % country)
+    src = paths.fm26_file(country)
     cp = os.path.join(ROOT, "work", "fm26_stats_%s.json" % country.lower())
     got = {}
     if os.path.exists(src):
@@ -1386,7 +1387,7 @@ def fm26_edited(country, _cache={}):
     country's FM26 source file, cached in work/fm26_edited_<country>.json by mtime."""
     if country in _cache:
         return _cache[country]
-    src = os.path.join(r"C:\DBC\FMPT\fm_26_xml_files", "FMPT Legends - %s - Squads.xml" % country)
+    src = paths.fm26_file(country)
     cp = os.path.join(ROOT, "work", "fm26_edited_%s.json" % country.lower())
     got = set()
     if os.path.exists(src):
@@ -1733,7 +1734,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("file", help="the FM27 converted file; fixed in place")
     ap.add_argument("--fm26", help="the FM26 file it was converted from (default: "
-                    "C:/DBC/FMPT/fm_26_xml_files/FMPT Legends - <country> - Squads.xml)")
+                    "fm_26_xml_files/FMPT Legends - <country> - Squads.xml next to the repository)")
     ap.add_argument("--dry-run", action="store_true", help="classify and report, write nothing")
     ap.add_argument("--status-out", help="also write this run's statuses to this CSV (any mode)")
     ap.add_argument("--future-spells", type=lambda v: {norm_name(x) for x in v.split(",")},
@@ -1746,8 +1747,7 @@ def main(argv=None):
     keep = os.path.join(os.path.dirname(os.path.abspath(path)), "old",
                         os.path.basename(path)[:-4] + " - unfixed.xml")
     src = keep if os.path.exists(keep) else path
-    fm26_file = a.fm26 or os.path.join(r"C:\DBC\FMPT\fm_26_xml_files",
-                                       "FMPT Legends - %s - Squads.xml" % country)
+    fm26_file = a.fm26 or paths.fm26_file(country)
 
     tree, changes, created, recs, staff, names = scan(src, decisions(country).get("move"))
     staff -= players_typed_as_staff(changes, staff)

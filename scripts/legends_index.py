@@ -5,7 +5,7 @@ One row per (file, record id), written to legends/players_index.csv at the
 repository root (tracked: Part 2 of the FM27 work - which file's changes win for
 a player edited in several - reads it, and so will later editions).
 
-    py scripts/legends_index.py "C:/DBC/FMPT/FM 27 converted files"
+    py scripts/legends_index.py ["../FM 27 converted files"]
 
 Columns
   file        country, as in "FMPT Legends - <country> - target2026.xml"
@@ -40,6 +40,7 @@ import convert_edition as c          # noqa: E402
 import fm_db_people                  # noqa: E402
 import fm_names                      # noqa: E402
 import fm26_install                  # noqa: E402
+import paths                         # noqa: E402
 import progress                      # noqa: E402
 
 S = 4294967297
@@ -125,7 +126,7 @@ def index_file(path, types, namer):
 
 
 def main(argv=None):
-    folder = (argv or sys.argv[1:] or [r"C:\DBC\FMPT\FM 27 converted files"])[0]
+    folder = (argv or sys.argv[1:] or [paths.fm27_dir()])[0]
     files = sorted(glob.glob(os.path.join(folder, "FMPT Legends - * - target2026.xml")))
     if not files:
         raise SystemExit("no 'FMPT Legends - * - target2026.xml' in %s" % folder)

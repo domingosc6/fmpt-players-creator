@@ -45,6 +45,7 @@ import clean_import as ci            # noqa: E402
 import build                         # noqa: E402
 import fm_names                      # noqa: E402
 import fm26_install                  # noqa: E402
+import paths                         # noqa: E402
 import fm26_achievements as fa       # noqa: E402
 import name_rebuilt_records as nrr   # noqa: E402
 import progress                      # noqa: E402
@@ -154,7 +155,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     country = a.country
     lc = country.lower()
-    path = os.path.join(ROOT, "..", "FM 27 converted files", "FMPT Legends - %s - target2026.xml" % country)
+    path = paths.fm27_file(country)
     wd = os.path.join(ROOT, "work", "finish")
     os.makedirs(wd, exist_ok=True)
     pre, stamp = os.path.join(wd, "%s_prefinish.xml" % lc), os.path.join(wd, "%s.stamp" % lc)

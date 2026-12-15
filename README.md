@@ -21,8 +21,29 @@ Every command in this file can be run by hand. The [Runbook](#runbook) at the
 end walks through every job the project has done, in order, with the exact
 commands.
 
+**Working on the project with someone else, or for the first time?** Start with
+[`COLLABORATING.md`](COLLABORATING.md): setup, the files to ask for, and the
+rules that keep two people from overwriting each other.
+
+## Current status
+
+As of 2026-12-15:
+
+| Stage | Done | Open |
+|---|---|---|
+| FM26 to FM27 conversion | all 33 country files | |
+| Part 1, database fix | run on all 33 files; Portugal checked in the editor | editor check of Spain, Italy and England; probe check of the other 29 |
+| Comparativo, Players tab | Portugal, Spain, Italy, England | the other 29, after their probe check |
+| Comparativo, Staff tab | Portugal | Spain, Italy and England; the other 29 not started |
+| Part 2, squads at the legendary clubs | every country (Bulgaria, China, Japan, Mexico and USA had nothing to change) | |
+| Changes to delete in other files | listed: 830 entries in `legends/part2_delete_later.json` | the run that applies them |
+| Players-for-script rows | written to the sheet for every country | the creator run that builds the players |
+
+The details per country, and the open questions, are in [`HANDOFF.md`](HANDOFF.md).
+
 ## Contents
 
+- [Current status](#current-status)
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Data that is not in the repository](#data-that-is-not-in-the-repository)
@@ -39,13 +60,14 @@ commands.
 
 ## Requirements
 
-- **Python 3.10 or newer**, standard library only, except `scripts/pfs_to_csv.py`,
-  which needs `openpyxl` (`py -m pip install openpyxl`).
+- **Python 3.10 or newer**, standard library only, except `scripts/pfs_to_csv.py`
+  and `scripts/fm27_comparativo_xlsx.py`, which need `openpyxl`, and the tests,
+  which need `pytest` (`py -m pip install openpyxl pytest`).
   **Python 3.14** is recommended. It is required to rebuild the database
   extracts, unless the `zstd` command-line tool is installed.
 - **Football Manager Editor**: FM26 and FM27 for the scripts that read the
   release database. They are found automatically in any Steam library on macOS
-  or Windows; set `FM26_EDITOR_DIR` to use another location. FM24 and FM17 are
+  or Windows; set `FM26_EDITOR_DIR` / `FM27_EDITOR_DIR` to use another location. FM24 and FM17 are
   read from their game folders when a recreation needs them. Without an editor,
   copy a populated `creator/cache/` from a machine that has it.
 - **Internet access**, for the FM search index and the Legends Creator's web
@@ -107,9 +129,9 @@ Copy them into a fresh clone as needed:
 | `placements/xlsx/` | old copies of the squad spreadsheets | Placements |
 | `work/` | shared intermediates: squad sheet exports (`work/squad_sheets/`), Comparativo dumps (`players_now.json`, `staff_now.json`), per-country extracts, Part 2 plans (`work/part2/<Country>/`), purple runs (`work/purple/`) | the FM27 scripts |
 
-Two folder names are fixed relative to the repository: the FM27 files are read
-from `FM27_FILES_DIR` when it is set, else from `FM 27 converted files` next to
-the repository; the FM26 files from `fm_26_xml_files` next to it.
+The two sibling folders are found next to the repository, wherever it is on the
+disk (`scripts/paths.py`): no script names anybody's folder. If yours are somewhere
+else, set `FM27_FILES_DIR` and `FM26_FILES_DIR`.
 
 ### The id ledger
 
@@ -127,9 +149,28 @@ commit and push `creator/ids.json` immediately afterwards.
 | `fm27_status.csv` | one row per legend per file: status colour (green, orange, yellow, red, blue, purple, pink, dropped) and the reason. Written by `fm27_fix.py` |
 | `players_index.csv` | every record every FM27 file changes. Written by `legends_index.py` |
 | `part2_delete_later.json` | changes Part 2 found in OTHER countries' files that must go once those files are fixed |
-| `<country>_decisions.json` | the user's own decisions for a file (`"remove": {uid: why}`), applied whatever the rules say |
+| `<country>_decisions.json` | the user's own decisions for a file, applied whatever the rules say (keys [below](#decisions-files)) |
 | `<country>_name_aliases.json` | sheet name to record name, where the two spellings never match |
-| `club_aliases.json` | clubs with no shared name word (AVS Futebol SAD = Desp. Aves) |
+| `club_aliases.json` | clubs the name test gets wrong: pairs that are one club (AVS Futebol SAD = Desp. Aves), `{"sheet", "club", "why"}` for a sheet name it misses, `{"sheet", "not", "why"}` for a sheet name it wrongly takes for that club (FC Yerevan is not BKMA Yerevan) |
+
+### Decisions files
+
+Every key is optional. Record ids are strings, and each entry says who decided
+and when.
+
+| Key | Effect |
+|---|---|
+| `remove` | `{uid: why}`: drop every change on the record |
+| `not_twin` | `{uid: why}`: keep a real record that the old-twin rule would drop |
+| `same_player` | `{uid: why}`: a squad-sheet listing is this player, whatever its nationality or position says |
+| `set` | `{uid: {"row": 930, "pa": -8}}`: pair the record with a Comparativo row and/or set its PA |
+| `staff_row` | pair a staff record with a row of the Staff tab |
+| `move` | hand changes that landed on another person's record back to their owner |
+| `shift` | `{uid: {"years": -1}}`: move a legend built a season or two ahead (applied by `fm27_finish.py`) |
+| `dob` | `{uid: {"date": "28/3/1996"}}`: set a date of birth (applied by `fm27_finish.py`) |
+| `repair_shift` | `{uid: {"years": -1, "dob": true / false / "28/3/1996"}}`: move a career, with the birth date, without it, or to a given one (applied by `fm27_repair.py`) |
+| `career` | `{uid: {"rows": [[year, club id, division id or null, apps, goals, youth 0/1, loan 0/1]]}}`: a career typed in full; the spells are derived from it (`fm27_repair.py`) |
+| `repeat_type` | `{uid: why}`: the change to player written again after the club (`fm27_repair.py`) |
 
 ## Edition converter
 
@@ -217,6 +258,7 @@ in this order:
 | 5 | `fm27_fix.py` | the file fixed in place (unfixed copy in `old/`), `legends/fm27_status.csv`, `work/<country>_membership.json` |
 | 6 | `fm27_purple.py` | purple (pre-FM24) profiles rebuilt by the creator in fix mode and merged into the file |
 | 6b | `fm27_finish.py` | the finishing pass on the file: row dates from the spells, loans, B-team dates, days at club and nation, date moved to the nation, second names, youth international data, achievements; report `work/finish/<country>_finish.md` |
+| 6c | `fm27_repair.py` | the repairs of 2026-12-15, on a FINISHED file (after Part 2): contract after the club and Full Time, home-grown, divisions, one open spell at his club, glued names, legends with no attributes; `--dry-run`, or `--out X.xml` for a trial copy; report `work/repair/<country>_repair.md` |
 | 7 | `fm27_comparativo.py`, `fm27_comparativo_append.py --all`, `fm27_comparativo_rows.py`, then `fm27_comparativo_reqs.py` or `fm27_comparativo_xlsx.py` | the Comparativo statuses and the rows to append |
 | 8 | `legends_index.py` | `legends/players_index.csv` |
 
@@ -257,6 +299,18 @@ py -X utf8 scripts/fm27_part2.py pfs     Spain             # players-for-script 
 py -X utf8 scripts/fm27_part2.py written Spain             # mark the plan as written
 py -X utf8 scripts/fm27_part2.py parked                    # every file, or: parked Spain
 ```
+
+Part 2 has been written for every country. Do not run `plan` or `xml` again on
+these files: the saved plans carry fixes made by hand, and `xml` would apply
+them a second time.
+
+Three helpers go with it:
+
+| Script | Purpose |
+|---|---|
+| `part2_drop_written.py <Country> ...` | takes out of a plan every player another written plan already handled (the old plan is kept as `plan_full.json`) |
+| `part2_merge_plans.py <Name> <Country> ...` | merges several countries' plans into `work/part2/<Name>/plan.json`, so the Google sheets are written once for all of them |
+| `part2_compact_youth.py <Country>` | shrinks the youth-tab requests for sending |
 
 `parked` finds the current players our files once parked at a dummy club because
 their club became a legend club (Sporting Clube de Arcozelo, 8877820, and 2000005223,
@@ -484,6 +538,14 @@ Rerun the conversion before `fm27_fix.py` on any file converted before
 
 ### 7. FM27 Part 1 for one country
 
+**Every country now has its Part 2 written, so do not rerun these steps on the
+current files as they are.** `fm27_fix.py` starts again from the unfixed copy and
+loses the Part 2 changes. `fm27_purple.py` and `fm27_finish.py` recognise a rerun
+by the size and time of the file they last wrote; Part 2 has changed the file
+since, so they would treat it as new and apply their work a second time. The
+steps below are for a new country file, or for a rerun planned together with
+putting Part 2 back.
+
 Squad sheets: in Google Drive, download each country's squad spreadsheet as
 `.xlsx` into `work/squad_sheets/`, named after the spreadsheet. Then:
 
@@ -545,8 +607,7 @@ row dates, loans, B-team dates and days at club it writes. A rerun of
 `fm27_fix.py` is followed by `fm27_purple.py --no-creator`, then `fm27_finish.py`.
 
 Your own verdicts for a country go in `legends/<country>_decisions.json`
-(`remove` drops a record, `not_twin` keeps a real record that the old-twin rule
-would drop, `set` pairs a record with a Comparativo row and sets its PA), and names a legend also goes by in
+(every key is listed under [Decisions files](#decisions-files)), and names a legend also goes by in
 `legends/<country>_name_aliases.json`.
 
 Index every record of every FM27 file:
@@ -620,7 +681,25 @@ py -X utf8 scripts/fm27_part2.py parked [<Country>]      # the parked players, d
 ```
 
 Part 2 needs Part 1 first (`work/<country>_membership.json`) and the squad
-sheet exports.
+sheet exports. Export the squad sheets again just before `youth`, so the rows go
+in at the right place, and read every tab back after writing it.
+
+Several countries at once, as the last 19 were done: plan each one, take out the
+players already written, write each XML, then write the sheets once from a
+merged plan:
+
+```powershell
+py -X utf8 scripts/part2_drop_written.py <Country A> <Country B>
+py -X utf8 scripts/fm27_part2.py xml <Country A>
+py -X utf8 scripts/fm27_part2.py xml <Country B>
+py -X utf8 scripts/part2_merge_plans.py "<Name>" <Country A> <Country B>
+py -X utf8 scripts/fm27_part2.py youth "<Name>"
+py -X utf8 scripts/part2_compact_youth.py "<Name>"
+py -X utf8 scripts/fm27_part2.py pfs "<Name>"
+```
+
+Finish with `written` for each country and for the merged name. The XML and the
+delete-later entries always come from each country's own plan.
 
 ### 10. Legends Creator: create, fix, retire
 
@@ -657,12 +736,15 @@ See [Placements](#placements): run the eight steps in order after refreshing
 py -3.14 -X utf8 comparativo/club_fields.py comparativo/club_fields.json
 ```
 
-### 13. Still to do (as of 2026-12-10)
+### 13. Still to do (as of 2026-12-15)
 
-- Part 1 and Part 2 for the other countries, biggest first: Germany, Argentina,
-  Brazil, France, Netherlands, then the rest.
-- The delete-later run (`legends/part2_delete_later.json`) once every file is
-  fixed, then the creator on all the Part 2 players-for-script rows.
+1. Check the probe of the 29 other countries in the FM27 editor and settle its
+   list of doubts, then write their Comparativo rows (section 8).
+2. Check Spain, Italy and England in the FM27 editor.
+3. The delete-later run (`legends/part2_delete_later.json`), now that every
+   file is written. There is no script for it yet.
+4. The creator on all the Part 2 players-for-script rows (section 10).
+5. The Staff tab of the Comparativo for Spain, Italy and England.
 
 ## Repository layout
 
@@ -679,6 +761,8 @@ legends/            FM27 statuses, players index, per-country decisions (tracked
 tests/              the test suite (rules, data, slow layers)
 placements/         squad placement research
 comparativo/        club fields for the Comparativo sheet
+COLLABORATING.md    setup and working rules for a second person
+CLAUDE.local.example.md  template for each person's own Claude notes
 CLAUDE.md           changeset format notes, converter and FM27 rules
 HANDOFF.md          where the project stands and what comes next
 HANDOFF-*.md        older working notes
@@ -686,6 +770,7 @@ HANDOFF-*.md        older working notes
 
 ## Further documentation
 
+- `COLLABORATING.md`: joining the project, on a new machine or as a second person.
 - `HANDOFF.md`: the current state, the next steps and the open questions.
 - `CLAUDE.md`: the changeset format, the FM data model and every rule the
   converter and the FM27 scripts apply. Read it before changing a script.
@@ -693,4 +778,5 @@ HANDOFF-*.md        older working notes
 - `placements/RULES.md`: the placement rules.
 - `HANDOFF-resume.md`: the FM26 decision log, including known pitfalls.
 - `HANDOFF-extractor.md`: `extract_squad.py`.
+- `HANDOFF-save-check.md`: the planned check of an FM27 save (not built yet).
 - `HANDOFF-players-to-check.md`: the backlog of records flagged for review.
