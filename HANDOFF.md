@@ -366,9 +366,9 @@ were rerun after the fix and are all written: do not rerun them.)
 
 ## Next steps, in order
 
-1. **The user checks the probe of the 29 countries** and the doubt list in
-   `creator/out/fm27_probe/probe_other_countries.md`; ask about each doubt before
-   changing anything. Then the Comparativo rows for those countries.
+1. **The repairs from the probe** (the probe itself was checked 2026-12-15): the four
+   steps under "Repairs from the probe, ready to run", ending with the Comparativo
+   rows of the 29 countries. Ask about each doubt before changing anything.
 2. **The user checks Spain, Italy and England in the FM27 editor.**
 3. **Part 2 is done for every country** (2026-12-15). Do not rerun `plan` or `xml`.
 4. Now open, since every country is written: the delete-later run (`legends/part2_delete_later.json`)

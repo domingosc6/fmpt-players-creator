@@ -32,8 +32,9 @@ As of 2026-12-15:
 | Stage | Done | Open |
 |---|---|---|
 | FM26 to FM27 conversion | all 33 country files | |
-| Part 1, database fix | run on all 33 files; Portugal checked in the editor | editor check of Spain, Italy and England; probe check of the other 29 |
-| Comparativo, Players tab | Portugal, Spain, Italy, England | the other 29, after their probe check |
+| Part 1, database fix | run on all 33 files; Portugal checked in the editor, and the probe of the 29 other countries | editor check of Spain, Italy and England |
+| Repairs from that probe (`fm27_repair.py`) | script written and tried on copies of 8 countries | editor check of the trial, a few decisions per country, then the run on all 33 files |
+| Comparativo, Players tab | Portugal, Spain, Italy, England | the other 29, after the repairs |
 | Comparativo, Staff tab | Portugal | Spain, Italy and England; the other 29 not started |
 | Part 2, squads at the legendary clubs | every country (Bulgaria, China, Japan, Mexico and USA had nothing to change) | |
 | Changes to delete in other files | listed: 830 entries in `legends/part2_delete_later.json` | the run that applies them |
@@ -738,13 +739,16 @@ py -3.14 -X utf8 comparativo/club_fields.py comparativo/club_fields.json
 
 ### 13. Still to do (as of 2026-12-15)
 
-1. Check the probe of the 29 other countries in the FM27 editor and settle its
-   list of doubts, then write their Comparativo rows (section 8).
-2. Check Spain, Italy and England in the FM27 editor.
-3. The delete-later run (`legends/part2_delete_later.json`), now that every
+1. The repairs from the probe of the 29 countries: check the trial players in
+   the FM27 editor, write the missing decisions (careers with no years, legends
+   a season ahead), then run `fm27_repair.py` on each country, one at a time.
+   `HANDOFF.md` has the names.
+2. The Comparativo rows of the 29 countries, from the repaired files (section 8).
+3. Check Spain, Italy and England in the FM27 editor.
+4. The delete-later run (`legends/part2_delete_later.json`), now that every
    file is written. There is no script for it yet.
-4. The creator on all the Part 2 players-for-script rows (section 10).
-5. The Staff tab of the Comparativo for Spain, Italy and England.
+5. The creator on all the Part 2 players-for-script rows (section 10).
+6. The Staff tab of the Comparativo for Spain, Italy and England.
 
 ## Repository layout
 

@@ -1348,7 +1348,7 @@ Facts learned on the way (2026-11-16/17):
 
 Part 1 and Part 2 are done for every country (Part 2 finished 2026-12-15). The
 Comparativo is written for Portugal, Spain, Italy and England; the other 29 wait
-for the user's check of their probe. Where the work stopped is in
+for the repairs their probe asked for (`fm27_repair.py`). Where the work stopped is in
 `HANDOFF.md`. Commands for each step are in `README.md` (Runbook §7-§9).
 
 **Order for one country.** (1) squad sheets exported to `work/squad_sheets/`

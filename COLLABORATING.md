@@ -136,10 +136,14 @@ ledger, so those need an agreement between the two of you.
 
 These need no risky writes:
 
-- **Check the probe of the 29 countries.** Ask Domingos for
-  `probe_other_countries.xml` and `.md` from `creator/out/fm27_probe/`, import the
-  XML in the FM27 editor, and note what is right and wrong for each player. The
-  Comparativo rows of 29 countries wait for this.
+- **Look up real careers and birth years.** `HANDOFF.md`, "Repairs from the
+  probe", names 14 legends whose career has no years, and about 44 more who may be
+  a season ahead. Find each one's seasons, clubs, games and goals, or his real
+  birth year, with the source. The repairs wait for this. Agree with Domingos
+  first who takes which names.
+- **Check the repair trial in the FM27 editor.** Ask Domingos whether
+  `probe_repairs_2026-12-15.xml` (11 players) is still to be checked. `HANDOFF.md`
+  says what to look at for each player.
 - **Check Spain, Italy and England in the FM27 editor**, a few players of each
   status.
 - **Settle purple and orange legends by hand.** `legends/fm27_status.csv` lists
@@ -192,7 +196,7 @@ Stop and get a clear yes from the user, saying exactly what will change:
 
 | Write | Check first |
 |---|---|
-| a country file (`fm27_fix.py`, `fm27_purple.py`, `fm27_finish.py`, `fm27_part2.py xml`) | the user holds that country now, and a copy of the file exists |
+| a country file (`fm27_fix.py`, `fm27_purple.py`, `fm27_finish.py`, `fm27_repair.py`, `fm27_part2.py xml`) | the user holds that country now, and a copy of the file exists |
 | a Google sheet | nobody else is writing to it; read it fresh, then read back every cell written |
 | `creator/ids.json` (the creator, `fm27_fix.py` recreations, `fm27_purple.py`) | `git pull` just done, nobody else is creating players; commit and push right after |
 | `legends/*_decisions.json` | the decision is Domingos', or Domingos agreed to it |
@@ -222,7 +226,7 @@ Never:
 | "which file changes this player?" | `legends/players_index.csv` |
 | "I checked these players in the editor" | note per player what is right and wrong; ask about every doubtful case; write it up for Domingos before changing a file |
 | "create / fix these players" | `README.md`, Legends Creator and Runbook §10 |
-| "convert / fix a country" | stop: every country is done, and a rerun loses work (see "Never"). Find out what is wrong and write it up for Domingos |
+| "convert / fix a country" | stop: every country is done, and a rerun loses work (see "Never"). Find out what is wrong and write it up for Domingos. New fixes go through `fm27_repair.py`, which works on the finished files |
 | "change this script" | read the script's docstring and its rules in `CLAUDE.md`; add or change the test in the same commit; run the rules tests; open a pull request |
 
 ### End of a session that changed something
