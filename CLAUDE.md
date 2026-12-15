@@ -1325,9 +1325,9 @@ Facts learned on the way (2026-11-16/17):
 
 ## 5j. FM27 per country - the full run, and the rules settled on the way (2026-12-10)
 
-Done: Portugal (Part 1 + Part 2), Spain (Part 1 + Part 2), Italy and England
-(Part 1, Comparativo written 2026-12-10; Part 2 not yet). The other 29: Part 1
-run 2026-12-11/12, probe built, no Comparativo yet. Where the work stopped is in
+Part 1 and Part 2 are done for every country (Part 2 finished 2026-12-15). The
+Comparativo is written for Portugal, Spain, Italy and England; the other 29 wait
+for the user's check of their probe. Where the work stopped is in
 `HANDOFF.md`. Commands for each step are in `README.md` (Runbook §7-§9).
 
 **Order for one country.** (1) squad sheets exported to `work/squad_sheets/`

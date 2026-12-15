@@ -121,5 +121,25 @@
     "sheet": "FC Yerevan",
     "not": 59136074,
     "why": "FC Yerevan is not Ararat-Armenia Yerevan (shared city word only)"
+  },
+  {
+    "sheet": "LDU Quito",
+    "not": 5270423,
+    "why": "LDU Quito is not Universidad Catolica del Ecuador (Cifuentes, 2026-12-14)"
+  },
+  {
+    "sheet": "Paris FC",
+    "not": 868,
+    "why": "Paris FC is not Paris Saint-Germain; the name index reads it as PSG (Gassama, 2026-12-14)"
+  },
+  {
+    "sheet": "Fluminense",
+    "not": 319158,
+    "why": "Fluminense is the Rio club, not Fluminense (PI) (David Ricardo, 2026-12-15)"
+  },
+  {
+    "sheet": "FC Moskva",
+    "not": 477560,
+    "why": "FC Moskva is not Chertanovo Moscow (shared city word only; Prutsev, 2026-12-15)"
   }
 ]

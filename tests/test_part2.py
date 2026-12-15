@@ -269,4 +269,43 @@ def test_a_youth_block_takes_the_youth_tabs_own_spelling_first():
     # "FC Koln" (2026-12-14)
     import inspect
     src = inspect.getsource(P.Planner.placement)
-    assert "youth_tab" in src and "self.spelling(cand(youth), c) or" in src
+    assert "youth_tab" in src and "self.spelling(cand(youth), cid, True) or" in src
+
+
+def test_a_futures_side_is_a_reserve_side():
+    # RSC Anderlecht Futures follows RSC Anderlecht (2026-12-14)
+    assert P.SUFFIX.search("RSC Anderlecht Futures")
+    assert P.SUFFIX.sub("", "RSC Anderlecht Futures") == "RSC Anderlecht"
+
+
+def test_spelling_prefers_an_exact_name_before_a_loose_youth_tab_one():
+    # "AC Milan" (youth tab, loose) took Inter's player while the youth tab's own
+    # "Internazionale" sat there too (2026-12-14)
+    import inspect
+    src = inspect.getsource(P.Planner.spelling)
+    assert "exact_only" in src and "short(x) <= set(n.split())" in src
+
+
+def test_not_that_club_beats_the_exact_name_test():
+    # Fluminense (PI) answers to "fluminense ec" in the index, so the sheet's
+    # "Fluminense" (Rio) passed as its exact name (David Ricardo, 2026-12-15)
+    import fm27_membership as M
+
+    class Namer:
+        def fetch(self, xs):
+            pass
+
+        def entry(self, kind, c):
+            return {"n": "Fluminense Esporte Clube (PI)", "t": ["fluminense ec"], "na": "Brazil"}
+
+    class Clubs:
+        def same(self, *a):
+            return True
+
+        def resolve(self, *a):
+            return 323
+    pl = P.Planner.__new__(P.Planner)
+    pl.namer, pl.clubs, pl.fam = Namer(), Clubs(), lambda a, b: False
+    assert (M.fold("Fluminense"), M.as_id(319158)) in M.SHEET_CLUB_NOT
+    assert pl.spelling([("Fluminense", "Brazil")], 319158, True) == ""
+    assert (M.fold("FC Moskva"), M.as_id(477560)) in M.SHEET_CLUB_NOT

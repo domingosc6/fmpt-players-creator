@@ -139,7 +139,17 @@ NO_NATION = {"Grupo Desportivo de Ribeirão": "Portugal", "B-SAD": "Portugal", "
              "Nogoom El Mostakbal": "Egypt", "Tallinna JK Puuma": "Estonia", "Banants Yerevan": "Armenia",
              "Saburtalo Tbilisi": "Georgia", "Chamois Niortais FC": "France",
              # Denmark Part 2 (2026-12-14)
-             "SuperSport United Football Club": "South Africa"}
+             "SuperSport United Football Club": "South Africa", "Osvaldo Cruz Futebol Clube": "Brazil",
+             "Centre de Formation Guidars FC": "Mali", "Fussballclub Admira Wacker Mödling": "Austria",
+             "Spielgem. FC RB Salzburg Amateure/USK Anif": "Austria",
+             # the last 19 countries (2026-12-15)
+             "Clube Desportivo das Aves 1930": "Portugal", "Union Fußball Putzleinsdorf": "Austria",
+             "Superstars Academy": "The Gambia", "NK Inter Zaprešić": "Croatia", "SC Besa 1923": "Kosovo",
+             "FC Stumbras": "Lithuania", "FC Dnipro": "Ukraine", "FC Metalurh Zaporizhzhia": "Ukraine",
+             "FC Karpaty Lviv": "Ukraine", "Pogoń Zduńska Wola": "Poland",
+             "Lyon-Duchère Association Sportive": "France", "AFC Câmpulung - Muscel 2022": "Romania",
+             "ACSM Politehnica Iaşi": "Romania", "Abuja F.C. (EXT)": "Nigeria", "Wolviston": "England",
+             "Shenzhen FC": "China PR"}
 _AF = ("Cape Verde", "Côte d'Ivoire", "Mozambique", "Cameroon", "The Gambia", "Nigeria", "Guinea-Bissau", "Equatorial Guinea",
        "Angola", "São Tomé & Príncipe", "Cape Verde Islands", "Senegal", "Ghana", "Mali", "Guinea", "Morocco",
        "Algeria", "Tunisia", "Egypt", "South Africa", "DR Congo", "Congo", "Gabon", "Burkina Faso", "Togo",
@@ -148,7 +158,7 @@ _SA = ("Colombia", "Peru", "Chile", "Uruguay", "Paraguay", "Ecuador", "Bolivia",
 _EU = ("Bosnia and Herzegovina", "Slovenia", "Montenegro", "North Macedonia", "Albania", "Kosovo", "Belarus",
        "Lithuania", "Latvia", "Estonia", "Finland", "Iceland", "Republic of Ireland", "The Republic of Ireland", "Northern Ireland", "Wales",
        "Cyprus", "Israel", "Georgia", "Armenia", "Azerbaijan", "Moldova", "Luxembourg", "Malta", "Andorra")
-_AS = ("New Zealand", "Australia", "Korea Republic", "South Korea", "Kyrgyzstan", "The United Arab Emirates",
+_AS = ("New Zealand", "Australia", "Korea Republic", "South Korea", "The Republic of Korea", "Kyrgyzstan", "The United Arab Emirates",
        "United Arab Emirates")
 _NA = ("The Dominican Republic", "Dominican Republic", "Canada", "Costa Rica", "Honduras", "Panama", "Jamaica", "Haiti", "El Salvador", "Guatemala")
 CONTINENT = {**{n: "África" for n in _AF}, **{n: "América do Sul" for n in _SA},
@@ -156,7 +166,7 @@ CONTINENT = {**{n: "África" for n in _AF}, **{n: "América do Sul" for n in _SA
              **{n: "Ásia e Oceânia" for n in _AS}}
 # Portuguese country names as the sheets write them (players-for-script tabs,
 # Avulsos "Pais do Clube", every "Pais" column)
-PT_COUNTRY = {"Bolivia": "Bolívia", "Armenia": "Arménia", "Azerbaijan": "Azerbaijão", "Kosovo": "Kosovo",
+PT_COUNTRY = {"Benin": "Benim", "Bolivia": "Bolívia", "Armenia": "Arménia", "Azerbaijan": "Azerbaijão", "Kosovo": "Kosovo",
               "Algeria": "Argélia", "Liberia": "Libéria", "North Macedonia": "Macedónia do Norte", "Kyrgyzstan": "Quirguistão", "Niger": "Níger",
               "Central African Republic": "República Centro-Africana", "The United Arab Emirates": "Emirados Árabes Unidos",
               "United Arab Emirates": "Emirados Árabes Unidos", "Guinea": "Guiné", "Estonia": "Estónia", "Luxembourg": "Luxemburgo", "Latvia": "Letónia", "Mali": "Mali", "Georgia": "Geórgia", "The Dominican Republic": "República Dominicana", "Peru": "Perú", "Australia": "Austrália", "Colombia": "Colômbia", "Côte d'Ivoire": "Costa do Marfim",
@@ -208,7 +218,11 @@ PT_NATION = {"EST": "Estónia", "GUI": "Guiné", "KEN": "Quénia", "CUB": "Cuba"
              "TCA": "Ilhas Turcas e Caicos", "LCA": "Santa Lúcia", "FIJ": "Fiji", "NAM": "Namíbia",
              "CHN": "China",
              # France Part 2 (2026-12-12)
-             "MAY": "Maiote", "MLT": "Malta", "GAB": "Gabão", "IDN": "Indonésia"}
+             "MAY": "Maiote", "MLT": "Malta", "GAB": "Gabão", "IDN": "Indonésia",
+             # the last 19 countries (2026-12-15)
+             "MKD": "Macedónia do Norte", "CRC": "Costa Rica", "TOG": "Togo", "MAD": "Madagáscar", "KOS": "Kosovo",
+             "UGA": "Uganda", "HON": "Honduras", "IRN": "Irão", "RWA": "Ruanda", "LTU": "Lituânia", "LVA": "Letónia",
+             "AZE": "Azerbaijão", "MDA": "Moldávia"}
 # youth tabs this project created, as the squad-sheet export may predate them
 NEW_TABS = {"Noruega": "Noruega - Camadas Jovens", "Polónia": "Polónia - Camadas Jovens",
             "Croácia": "Croácia - Camadas Jovens", "Grécia": "Grécia - Camadas Jovens",
@@ -218,7 +232,7 @@ NEW_TABS = {"Noruega": "Noruega - Camadas Jovens", "Polónia": "Polónia - Camad
 NAMED = {19342677: "Athletic Club (MG)", 5290566: "César Vallejo"}    # clubs outside the structure (user)
 PT = {"Pgoa": "GR", "Pdrs": "DD", "Pwbr": "DD", "Pdce": "DC", "Pdls": "DE", "Pwbl": "DE", "Pdmc": "Mdef",
       "Pmce": "MC", "Pamc": "MAC", "Pmrs": "ED", "Pamr": "ED", "Pmls": "EE", "Paml": "EE", "Pace": "PL"}
-SUFFIX = re.compile(r"\s+(\(npl\)|b|ii|c|2|u-?1[6-9]|u-?2[0-3]|sub-?2[0-3]|sub-?1[79]|reservas|reserves|juniors?)$", re.I)
+SUFFIX = re.compile(r"\s+(\(npl\)|b|ii|c|2|u-?1[6-9]|u-?2[0-3]|sub-?2[0-3]|sub-?1[79]|reservas|reserves|juniors?|futures)$", re.I)   # RSC Anderlecht Futures (2026-12-14)
 PREFIX = re.compile(r"^jong\s+", re.I)    # Dutch and Belgian reserve sides: Jong Ajax, Jong PSV
 DASH2 = re.compile(r"-2\b")                # Sheriff Tiraspol-2, Ararat-Armenia-2 Yerevan (2026-12-14)
 
@@ -580,7 +594,7 @@ class Planner:
                 out.append((t, x))
         return out
 
-    def spelling(self, texts, c):
+    def spelling(self, texts, c, exact_only=False):
         """The squad sheet's spelling of club c, from (text, nation) pairs. The word
         test alone took a text that is ANOTHER club's own name: Partizan's youth
         player went to OFK Beograd's block, Espanyol's to Barcelona's, USV Hercules'
@@ -591,11 +605,30 @@ class Planner:
         import fm27_membership as M
 
         own, loose = club_names(self.namer, c), ""
+        key = lambda x: "".join(M.club_words(x))
+        short = lambda x: {w for w in re.split(r"[\s.\-/()'#]+", M.fold(x)) if w and len(w) <= 3}
+
+        def exact(x):
+            # exact, or exact once the short words go, where those words are the
+            # name's own ("FC Koln" is 1. FC Koln; "Paris FC" is not PSG's "Paris")
+            fx = M.fold(x)
+            if fx in own:
+                return True
+            return bool(key(x)) and any(key(n) == key(x) and short(x) <= set(n.split()) for n in own)
         for t, na in texts:
+            if (M.fold(t), M.as_id(c)) in M.SHEET_CLUB_NOT:
+                # before the exact test: "Fluminense" read as Fluminense EC, the
+                # Piaui club (David Ricardo, 2026-12-15)
+                continue
             alts = [x.strip() for x in re.split(r"[\[\]]", t) if x.strip()] or [t]
-            if any(M.fold(x) in own for x in alts):
+            if any(exact(x) for x in alts):
                 return t
-            if loose or (M.fold(t), M.as_id(c)) in M.SHEET_CLUB_NOT or not self.clubs.same(t, na, c, self.fam):
+            if exact_only and any(
+                    self.clubs.resolve(x, na) == c for x in alts):
+                # the name index reads the text as this very club (the youth tab's
+                # "Gimnasia La Plata" for Gimnasia y Esgrima La Plata)
+                return t
+            if exact_only or loose or not self.clubs.same(t, na, c, self.fam):
                 continue
             if (M.fold(t), M.as_id(c)) in M.SHEET_CLUB_ALIASES:
                 loose = t
@@ -634,7 +667,18 @@ class Planner:
                 texts[x["club"]] = x
         cand = lambda xs: [(t, self.F.SHEET_NATION.get(x["sheet"])) for t, x in xs]
         youth = [(t, x) for t, x in texts.items() if self.sheets.youth_tab(x["tab"])]
-        spelled = self.spelling(cand(youth), c) or self.spelling(cand(texts.items()), c)
+        # an exact name before a loose one, and within each the youth tab first: a
+        # loose youth-tab text beat the exact senior one and put Inter's player under
+        # "AC Milan", Crvena zvezda's under "Rad Belgrade" (2026-12-14)
+        def best(cid):
+            return (self.spelling(cand(youth), cid, True) or self.spelling(cand(texts.items()), cid, True)
+                    or self.spelling(cand(youth), cid) or self.spelling(cand(texts.items()), cid))
+        spelled = best(c)
+        pc = self.parent_club(c)
+        if not spelled and pc != c:
+            # a reserve side the sheet does not list goes in its parent's block
+            # (RSC Anderlecht Futures -> RSC Anderlecht, 2026-12-14)
+            spelled = best(pc)
         where = texts[spelled]["sheet"] if spelled else (sh or "Avulsos (%s)" % na)
         cj = sorted({x["tab"] for x in self.sheet if x["sheet"] == where and self.sheets.youth_tab(x["tab"])})
         self.struct[c] = (where, cj[0] if cj else "no youth tab", spelled)
@@ -957,7 +1001,8 @@ EN_EXTRA = {"Irlanda do Norte": "Northern Ireland", "Maurícia": "Mauritius", "I
             "Ilhas Turcas e Caicos": "Turks and Caicos Islands", "Santa Lúcia": "Saint Lucia", "Namíbia": "Namibia",
             "Argélia": "Algeria", "Curaçau": "Curaçao", "Canadá": "Canada", "Estados Unidos": "United States",
             "Jordânia": "Jordan", "Comores": "Comoros", "Benim": "Benin", "Serra Leoa": "Sierra Leone",
-            "RD Congo": "DR Congo", "Indonésia": "Indonesia", "Gabão": "Gabon", "Moldávia": "Moldova"}
+            "RD Congo": "DR Congo", "Indonésia": "Indonesia", "Gabão": "Gabon", "Moldávia": "Moldova",
+            "Madagáscar": "Madagascar", "Irão": "Iran", "Ruanda": "Rwanda"}
 
 
 def en_nat(nat):
