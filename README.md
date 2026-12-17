@@ -33,12 +33,12 @@ As of 2026-12-15:
 |---|---|---|
 | FM26 to FM27 conversion | all 33 country files | |
 | Part 1, database fix | run on all 33 files; Portugal checked in the editor, and the probe of the 29 other countries | editor check of Spain, Italy and England |
-| Repairs from that probe (`fm27_repair.py`) | script written and tried on copies of 8 countries | editor check of the trial, a few decisions per country, then the run on all 33 files |
+| Repairs from that probe (`fm27_repair.py`) | run on all 33 files 2026-12-17 | a few records by hand (`HANDOFF.md`) |
 | Comparativo, Players tab | Portugal, Spain, Italy, England | the other 29, after the repairs |
 | Comparativo, Staff tab | Portugal | Spain, Italy and England; the other 29 not started |
 | Part 2, squads at the legendary clubs | every country (Bulgaria, China, Japan, Mexico and USA had nothing to change) | |
-| Changes to delete in other files | listed: 830 entries in `legends/part2_delete_later.json` | the run that applies them |
-| Players-for-script rows | written to the sheet for every country | the creator run that builds the players |
+| Changes to delete in other files | done 2026-12-17: 821 players, 1,456 changes out of 27 files (`fm27_delete_later.py`) | six legends with 6 to 10 changes in another file; about 2,900 records no file keeps, changed in several |
+| Players-for-script rows | written to the sheet for every country; the creator ran for about 1,080 players (Portugal and Spain batches, December 8 and 9) | the creator run for the rest |
 
 The details per country, and the open questions, are in [`HANDOFF.md`](HANDOFF.md).
 
@@ -149,7 +149,7 @@ commit and push `creator/ids.json` immediately afterwards.
 |---|---|
 | `fm27_status.csv` | one row per legend per file: status colour (green, orange, yellow, red, blue, purple, pink, dropped) and the reason. Written by `fm27_fix.py` |
 | `players_index.csv` | every record every FM27 file changes. Written by `legends_index.py` |
-| `part2_delete_later.json` | changes Part 2 found in OTHER countries' files that must go once those files are fixed |
+| `part2_delete_later.json` | applied by `fm27_delete_later.py`: changes Part 2 found in OTHER countries' files that must go once those files are fixed |
 | `<country>_decisions.json` | the user's own decisions for a file, applied whatever the rules say (keys [below](#decisions-files)) |
 | `<country>_name_aliases.json` | sheet name to record name, where the two spellings never match |
 | `club_aliases.json` | clubs the name test gets wrong: pairs that are one club (AVS Futebol SAD = Desp. Aves), `{"sheet", "club", "why"}` for a sheet name it misses, `{"sheet", "not", "why"}` for a sheet name it wrongly takes for that club (FC Yerevan is not BKMA Yerevan) |
@@ -161,7 +161,7 @@ and when.
 
 | Key | Effect |
 |---|---|
-| `remove` | `{uid: why}`: drop every change on the record |
+| `remove` | `{uid: why}`: drop every change on the record (on a finished file: `fm27_delete_later.py --decisions`) |
 | `not_twin` | `{uid: why}`: keep a real record that the old-twin rule would drop |
 | `same_player` | `{uid: why}`: a squad-sheet listing is this player, whatever its nationality or position says |
 | `set` | `{uid: {"row": 930, "pa": -8}}`: pair the record with a Comparativo row and/or set its PA |
@@ -736,16 +736,14 @@ See [Placements](#placements): run the eight steps in order after refreshing
 py -3.14 -X utf8 comparativo/club_fields.py comparativo/club_fields.json
 ```
 
-### 13. Still to do (as of 2026-12-15)
+### 13. Still to do (as of 2026-12-17)
 
-1. The repairs from the probe of the 29 countries: check the trial players in
-   the FM27 editor, write the missing decisions (careers with no years, legends
-   a season ahead), then run `fm27_repair.py` on each country, one at a time.
-   `HANDOFF.md` has the names.
+1. Done 2026-12-17: the repairs from the probe of the 29 countries, on all 33 files
+   (`fm27_repair.py`). `HANDOFF.md` has the few records left for a hand fix.
 2. The Comparativo rows of the 29 countries, from the repaired files (section 8).
 3. Check Spain, Italy and England in the FM27 editor.
-4. The delete-later run (`legends/part2_delete_later.json`), now that every
-   file is written. There is no script for it yet.
+4. Done 2026-12-17: the delete-later run (`py -X utf8 scripts/fm27_delete_later.py`,
+   `--dry-run` to look first; safe to run again).
 5. The creator on all the Part 2 players-for-script rows (section 10).
 6. The Staff tab of the Comparativo for Spain, Italy and England.
 

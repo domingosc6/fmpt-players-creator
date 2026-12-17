@@ -75,6 +75,15 @@ By hand, or waiting for data from the user (do not look players up without askin
 - Club spells with no dates in the author's own files: Andre Cruz, Carlos Magalhaes, Jose Tavares, Jaime
   Magalhaes (Portugal), Karl Odermatt (Switzerland).
 
+The 20 legends kept in two files are settled (user, 2026-12-17): the second copy is out of the file and
+recorded as "remove" in the decisions (`fm27_delete_later.py --decisions`). Onazi stays in Denmark (as
+many changes in both, fuller career there). Mascarell stays in England: his Comparativo row (Spain's, at
+Laguna, CA 62) must become England's (Real Madrid, CA 85).
+A kept legend is now changed by his own file alone: 1,786 small changes on 1,116 legends (94 were retired
+by another file) are out of 26 files (user, 2026-12-17; `fm27_delete_later.py --kept-elsewhere`). Six have
+6 to 10 changes in another file and were left for the user: Landry Dimata, Stipe Perica, Jadon Sancho,
+Javairo Dilrosun, Unai Emery, Neymar. About 2,900 records no file keeps are still changed in several.
+
 Next: Comparativo rows for the 29, from the repaired files, and the statuses of the 68 removed ones for
 Spain, Italy and England.
 
@@ -363,8 +372,13 @@ were rerun after the fix and are all written: do not rerun them.)
    rows of the 29 countries. Ask about each doubt before changing anything.
 2. **The user checks Spain, Italy and England in the FM27 editor.**
 3. **Part 2 is done for every country** (2026-12-15). Do not rerun `plan` or `xml`.
-4. Now open, since every country is written: the delete-later run (`legends/part2_delete_later.json`)
-   and the creator on all the Part 2 players-for-script rows.
+4. The creator on the Part 2 players-for-script rows. Already run, as separate files never merged into the
+   country files: 409 players on 2026-12-08 (`creator/out/fm27/`) and 670 of Spain's on 2026-12-09
+   (`creator/out/fm27_spain/`). Not run: every row written since (about 3,200), and the rows that failed
+   then. Whether the old outputs still match the sheet and today's creator was not checked. (The delete-later run is done, 2026-12-17:
+   `fm27_delete_later.py`, 821 players and 1,456 changes out of 27 files, each checked against its copy
+   in `backup/`, "before delete-later". `fm27_repair.py` now refuses to rerun on those files: its saved
+   copy is from before this.)
 5. The Staff tab of the Comparativo for Spain, Italy and England.
 
 ## Open questions and doubts to raise with the user
