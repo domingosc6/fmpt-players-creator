@@ -1,0 +1,27 @@
+{
+ "career": {
+  "124538342593698918": {
+   "why": "Kristján Örn Sigurðsson: Volsungur 1996, KA 1997, Stoke 1997-2001, KA 2001-02, KR 2003-04, then Brann - 2026-12-17",
+   "columns": "year, club, division, apps, goals, youth, loan",
+   "rows": [
+    [2017, 7840131, null, 15, 0, 0, 0],
+    [2018, 4300030, null, 15, 0, 0, 0],
+    [2018, 721, null, 0, 0, 0, 0],
+    [2019, 721, null, 0, 0, 0, 0],
+    [2020, 721, null, 0, 0, 0, 0],
+    [2021, 721, null, 0, 0, 0, 0],
+    [2022, 4300030, null, null, null, 0, 0],
+    [2023, 4300030, null, null, null, 0, 0],
+    [2024, 1076, null, null, null, 0, 0],
+    [2025, 1076, null, null, null, 0, 0]
+   ]
+  }
+ },
+ "repair_shift": {
+  "124538342593698918": {
+   "years": 0,
+   "dob": "7/10/2001",
+   "why": "Kristján Örn Sigurðsson: his record had no career years, so no conversion ever moved it; birth date moved with the rebuilt career - 2026-12-17"
+  }
+ }
+}

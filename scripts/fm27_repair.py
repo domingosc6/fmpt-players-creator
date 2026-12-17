@@ -10,8 +10,8 @@ The rules are in CLAUDE.md 5j, "Rules settled 2026-12-15". What each kept player
   1. the user's decisions (legends/<country>_decisions.json): "remove" drops every
      change; "repair_shift" {uid: {years, dob}} moves the career, spells and contract,
      and the birth date too unless "dob" is false or the date to set; "career"
-     {uid: {rows}} replaces his playing history and derives his spells; "repeat_type"
-     writes the type change again after the club
+     {uid: {rows, now}} replaces his playing history and derives his spells; "now" is
+     the day he joined the club he is at, where his rows do not tell
   2. no attributes: filled from the newest FM that has them when he is 21 or more,
      else all his changes out (Portugal's empty skeletons stay)
   3. club spells: manager rows out, one open spell and at his club
@@ -19,6 +19,9 @@ The rules are in CLAUDE.md 5j, "Rules settled 2026-12-15". What each kept player
   5. home-grown club and nation, for records that start with none
   6. glued names split
   7. the contract written last, after every club change, and Full Time
+  8. a legend FM27 employs at a women's team: his club first, then the change to
+     player, then everything else (Sagna) - else the editor refuses the change and
+     every attribute after it
 The file as it was found stays in work/repair/<c>_prerepair.xml, and a second run
 starts from that copy, so a repair is never applied twice. Statuses of removed players
 change in legends/fm27_status.csv. Report: work/repair/<c>_repair.md
@@ -34,6 +37,7 @@ import random
 import re
 import shutil
 import sys
+import urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 
@@ -122,7 +126,9 @@ def one_open_spell(spells, rows, club, same, cal):
         return (1, 1, min(y, SEASON)) if cal(s["club"]) else (1, 7, min(y, SEASON))
 
     for s in sp:
-        if s["left"] is None and D(s["join"]) > dt.date(SEASON + 1, 1, 31):
+        # a January move belongs to a European season, not to a calendar-year one (Bria)
+        if s["left"] is None and D(s["join"]) > (dt.date(SEASON, 12, 31) if cal(s["club"])
+                                                 else dt.date(SEASON + 1, 1, 31)):
             s["join"] = opening(s)
             notes.append((s["club"], "opened after the season being played, now %d" % s["join"][2]))
     sp.sort(key=lambda s: D(s["join"]))
@@ -152,6 +158,15 @@ def one_open_spell(spells, rows, club, same, cal):
             s["left"] = later[0]["join"]
             notes.append((s["club"], "closed when the next begins"))
     return sp, notes
+
+
+def club_before_type(rs):
+    """[his last club change, his change to player], to go ahead of everything else; []
+    where the file lacks either. The editor refuses to make a man on a women's team's
+    staff a player while he is still there."""
+    club = [r for r in rs if prop(r) == "Pcti"]
+    made = [r for r in rs if prop(r) == "Ptyp" and int_of(r.find('*[@id="new_value"]')) == 2]
+    return [club[-1], made[0]] if club and made and ref_id(club[-1].find('*[@id="new_value"]')) else []
 
 
 def usual_division(votes, club):
@@ -302,6 +317,30 @@ def ref_el(name, key, dbid):
     return r
 
 
+def at_womens_teams(dbids):
+    """Those of `dbids` whose club in FM27 is a women's team, by the name index. No
+    answer stops the run: a missed one loses all his attributes."""
+    team = {}
+    for d, doc in F.index_docs(sorted(dbids)).items():
+        t = (doc.get("team") or {}).get("fm_id")
+        if t:
+            team[int(d)] = int(t)
+    womens, ids = set(), sorted(set(team.values()))
+    for i in range(0, len(ids), fm_names.BATCH):
+        body = {"searches": [{"collection": "detailed_game_items", "q": "*", "query_by": "",
+                              "filter_by": "type_id:=team && gender:=womens && fm_id:=%d" % t}
+                             for t in ids[i:i + fm_names.BATCH]]}
+        req = urllib.request.Request(fm_names.HOST + "/multi_search?x-typesense-api-key=" + fm_names.KEY,
+                                     data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json", "User-Agent": "fmpt-legends/1.0"})
+        for t, res in zip(ids[i:], json.load(urllib.request.urlopen(req, timeout=30))["results"]):
+            if "hits" not in res:
+                raise SystemExit("the name index did not answer for club %d" % t)
+            if res["hits"]:
+                womens.add(t)
+    return {d for d, t in team.items() if t in womens}
+
+
 # ------------------------------------------------------------------ the run
 
 class Repair:
@@ -316,6 +355,7 @@ class Repair:
         self.remove, self.gone, self.put, self.tail = set(), {}, {}, []
         self.log, self.count, self.hand = defaultdict(list), Counter(), []
         self._eds, self._cal, self._same = {}, {}, {}
+        self.womens = set()                                    # DBIDs, filled by main
 
     def ed(self, n):
         if n not in self._eds:
@@ -420,14 +460,21 @@ class Repair:
         rows_new = spells_new = False
         car = self.dec.get("career", {}).get(u)
         if car:
+            was = {key(r): r["divi"] for r in rows or [] if r["divi"] is not None}
             rows = []
             for y, k, comp, apps, gols, yt, *ln in car["rows"]:
                 comp = comp or usual_division(self.votes, k)
                 r = ci.new_row()
                 r.update(year=y, apps=apps, gols=gols, ytht=bool(yt), onln=bool(ln and ln[0]),
-                         club=ref_el("team", "Ttea", k), divi=ref_el("divi", "competition", comp) if comp else None)
+                         club=ref_el("team", "Ttea", k),
+                         divi=ref_el("divi", "competition", comp) if comp else was.get(k))
                 rows.append(r)
             spells = spells_of([(x[0], x[1], len(x) > 6 and x[6]) for x in car["rows"]], self.cal)
+            if car.get("now"):                                 # the day he joined the club he is at
+                now = tuple(int(x) for x in car["now"].split("/"))
+                for s in spells:
+                    s["left"] = s["left"] or now
+                spells.append({"club": club, "join": now, "left": None})
             rows_new = spells_new = True
             self.count["careers written from the decisions"] += 1
             log.append("career from the decisions file")
@@ -451,7 +498,8 @@ class Repair:
                     out.append(s)
                 spells = out
         if new and spells and rows and max(r["year"] or 0 for r in rows) == SEASON and any(
-                s["left"] is None and s["join"][2] == SEASON + 1 for s in spells):
+                s["left"] is None and s["join"][2] == SEASON + 1
+                and not any(r["year"] == SEASON and key(r) == s["club"] for r in rows) for s in spells):
             self.hand.append((name, u, "a season ahead (joins his last club in %d): needs a repair_shift "
                                        "decision, with his real birth date checked" % (SEASON + 1)))
         if spells and club and not ref_id(last_val(rs, "PLcl")):
@@ -594,9 +642,15 @@ class Repair:
             club = next((s["club"] for s in spells or [] if s["left"] is None), None)
         if club and (sets_club or made):
             mine += self.contract(u, name, rs, club, spells, spells_new)
-        if u in self.dec.get("repeat_type", {}):
-            mine += [rlr.type_change(int(u), self.rng), build.int_op(u, "PCJO", 11, self.rng)]
-            self.log[u].append("type change and job as player repeated after the club")
+        if d in self.womens and not new:
+            head = club_before_type(rs)
+            if head:
+                self.remove |= {id(r) for r in rs if prop(r) in ("Pcti", "Ptyp")}
+                self.put.setdefault(id(rs[0]), [])[:0] = head
+                self.count["club set before the change to player"] += 1
+                self.log[u].append("at a women's team in FM27: club set before the change to player")
+            else:
+                self.hand.append((name, u, "at a women's team in FM27 and the file sets no club: he stays a non-player"))
         if club:
             country = self.namer.nation(club)
         else:                                                   # FM27's own club: the index files him under its nation
@@ -657,6 +711,8 @@ def main(argv=None):
               # a player an earlier run of this script removed is judged again, from the copy
               and (r["status"] != "dropped" or r["obs"].startswith(MARK))]
     w = Repair(a.country, src)
+    w.womens = at_womens_teams({int(r["dbid"]) for r in people if r["dbid"] and w.ed(27).has(int(r["dbid"]))
+                                and w.ed(27).type(int(r["dbid"])) == 1})
     for k, st in enumerate(people, 1):
         progress.say("(%d/%d) repairing %s", k, len(people), st["name"] or st["uid"])
         w.player(st)

@@ -1,0 +1,18 @@
+{
+ "career": {
+  "4211911830230695042": {
+   "why": "John Mensah: Bellinzona from 2000 - 2026-12-17",
+   "columns": "year, club, division, apps, goals, youth, loan",
+   "rows": [
+    [2025, 1101431, null, null, null, 1, 0]
+   ]
+  }
+ },
+ "repair_shift": {
+  "4211911830230695042": {
+   "years": 0,
+   "dob": "29/11/2007",
+   "why": "John Mensah: his record had no career years, so no conversion ever moved it; birth date moved with the rebuilt career - 2026-12-17"
+  }
+ }
+}

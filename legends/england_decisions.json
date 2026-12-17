@@ -9,5 +9,54 @@
     "236583029400175363": "Diogo Jota (recreated): Portugal's record is kept - user, 2026-12-11 (Comparativo duplicate cleanup)",
     "476093853998563197": "Brede Hangeland (created, Fulham): the real record is kept - user, 2026-12-11 (Comparativo duplicate cleanup)",
     "696295014701628806": "Michael Alfred Bailey (created, FM19): the other created record (FM24, more changes) is kept - user, 2026-12-11 (Comparativo duplicate cleanup)"
+  },
+  "repair_shift": {
+    "1839879917536968095": {
+      "years": -1,
+      "why": "Albert Johanneson: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+    },
+    "801873209282166353": {
+      "years": -1,
+      "why": "Edward Bell: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+    },
+    "1075546274907078535": {
+      "years": -1,
+      "why": "Gilbert Saint Elmo Heron: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+    },
+    "3768985777278188942": {
+      "years": 0,
+      "dob": "13/9/2001",
+      "why": "Malachy Martin Donaghy: his record had no career years, so no conversion ever moved it; birth date moved with the rebuilt career - 2026-12-17"
+    }
+  },
+  "career": {
+    "3768985777278188942": {
+      "why": "Malachy Martin Donaghy: Cromac Albion 1976/77, Larne 1977/78, Luton 1978/79 to 1981/82 (Sporting Heroes order) - 2026-12-17",
+      "columns": "year, club, division, apps, goals, youth, loan",
+      "rows": [
+        [2020, 417348, null, null, null, 1, 0],
+        [2021, 1283, null, 20, 0, 0, 0],
+        [2022, 677, null, 40, 0, 0, 0],
+        [2023, 677, null, 42, 1, 0, 0],
+        [2024, 677, null, 42, 0, 0, 0],
+        [2025, 677, null, 42, 9, 0, 0]
+      ]
+    },
+    "1925180042504731641": {
+      "why": "El-Hadji Ousseynou Diouf: seasons were right, spells a year late, and the last row was at Liverpool of Montevideo; Bolton for good from 2005 - 2026-12-17",
+      "columns": "year, club, division, apps, goals, youth, loan",
+      "rows": [
+        [2017, 2009, 16, null, null, 1, 0],
+        [2018, 2009, 16, null, null, 1, 0],
+        [2019, 2009, 16, 16, 0, 0, 0],
+        [2020, 884, 16, 28, 1, 0, 0],
+        [2021, 871, 16, 28, 8, 0, 0],
+        [2022, 871, 16, 26, 10, 0, 0],
+        [2023, 676, 11, 29, 3, 0, 0],
+        [2024, 676, 11, 26, 0, 0, 0],
+        [2025, 614, 11, 27, 9, 0, 1]
+      ],
+      "now": "1/7/2026"
+    }
   }
 }

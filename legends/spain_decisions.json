@@ -98,5 +98,64 @@
   },
   "same_player": {
     "1838096161263609103": "Sergio Fernández González is from Deportivo: the sheet's Sergio at Deportivo is him - user, 2026-12-10"
+  },
+  "repair_shift": {
+    "2756757174971169967": {
+      "years": -1,
+      "why": "Jorge González: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+    },
+    "1900780955545658695": {
+      "years": -1,
+      "why": "Miguel Ángel González: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+    },
+    "1284785429235268940": {
+      "years": -1,
+      "dob": "24/8/2005",
+      "why": "Denílson de Oliveira: a season ahead, joined his last club in 2027; career back a year and the birth date set to fit it - user, 2026-12-17"
+    },
+    "2242214908884843845": {
+      "years": -1,
+      "dob": false,
+      "why": "Edgar Patrício Carvalho: a season ahead, joined his last club in 2027; the birth date is already behind the career, so only the career moves - 2026-12-17"
+    },
+    "3120389270601229590": {
+      "years": 0,
+      "dob": "22/8/1998",
+      "why": "Aleksandr Mostovoi: his record had no career years, so no conversion ever moved it; birth date moved with the rebuilt career - 2026-12-17"
+    }
+  },
+  "career": {
+    "3120389270601229590": {
+      "why": "Aleksandr Mostovoi: Krasnaya Presnya 1985-86, Spartak to 1991, Benfica, Caen on loan, Strasbourg 1994-96, then Celta - 2026-12-17",
+      "columns": "year, club, division, apps, goals, youth, loan",
+      "rows": [
+        [2015, 477672, null, null, null, 1, 0],
+        [2016, 477672, null, null, null, 1, 0],
+        [2017, 1529, null, null, null, 0, 0],
+        [2018, 1529, null, null, null, 0, 0],
+        [2019, 1529, null, null, null, 0, 0],
+        [2020, 1529, null, null, null, 0, 0],
+        [2021, 1529, null, null, null, 0, 0],
+        [2022, 1487, null, 9, 0, 0, 0],
+        [2023, 877, null, 15, 3, 0, 1],
+        [2024, 872, null, null, null, 0, 0],
+        [2025, 872, null, null, null, 0, 0]
+      ]
+    },
+    "3064742227431030206": {
+      "why": "Oleg Salenko: the file's own career, first youth season on its year; Logrones from January 1993 - 2026-12-17",
+      "columns": "year, club, division, apps, goals, youth, loan",
+      "rows": [
+        [2018, 1301108, null, null, null, 1, 0],
+        [2019, 1301108, 8055768, 11, 3, 0, 0],
+        [2020, 1301108, 8055768, 10, 0, 0, 0],
+        [2021, 1301108, 8055768, 26, 7, 0, 0],
+        [2022, 1885, 8055768, 26, 3, 0, 0],
+        [2023, 1885, 8055768, 21, 4, 0, 0],
+        [2024, 1885, 8055768, 28, 14, 0, 0],
+        [2025, 1885, 5314301, 16, 7, 0, 0]
+      ],
+      "now": "1/1/2026"
+    }
   }
 }

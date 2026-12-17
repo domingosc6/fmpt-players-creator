@@ -1,0 +1,17 @@
+{
+ "repair_shift": {
+  "977420101901515841": {
+   "years": -1,
+   "why": "Leen Vente: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "3764331901040098370": {
+   "years": -1,
+   "why": "Mika Nurmela: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "3260005506725084092": {
+   "years": -1,
+   "dob": false,
+   "why": "Kees Van Ierssel: a season ahead, joined his last club in 2027; the birth date is already behind the career, so only the career moves - 2026-12-17"
+  }
+ }
+}

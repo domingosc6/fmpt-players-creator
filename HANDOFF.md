@@ -1,4 +1,4 @@
-# Handoff - FM27 conversion of FMPT Legends (2026-12-15)
+# Handoff - FM27 conversion of FMPT Legends (2026-12-17)
 
 Read this first, then `CLAUDE.md` (§2 for how the user wants the work done, §5g
 to §5j for the FM27 rules) and `README.md` (every command). If you are not
@@ -54,37 +54,29 @@ uniform +1 year, `convert_edition.py --offset 1 --from-season 2025`) into
 | Ukraine | Part 1 run 2026-12-11 | - | done 2026-12-15 (XML, 98 retirements; sheets written with the other 18) |
 | Bulgaria, China, Japan, Mexico, USA | Part 1 run 2026-12-11 | - | nothing to do (empty plans) |
 
-The user checked the probe of the 29 countries on 2026-12-15. The repairs it asked for are written
-(`scripts/fm27_repair.py`) but NOT yet run on any country file: see the next section. None of the 29
-has Comparativo rows.
+The user checked the probes of 2026-12-15 and 2026-12-17, and the repairs they asked for are in all 33
+country files (next section). None of the 29 has Comparativo rows yet: that is the next step.
 
-## Repairs from the probe, ready to run (2026-12-15)
+## Repairs run on all 33 files (2026-12-17)
 
-Rules: CLAUDE.md §5j, "Rules settled 2026-12-15". The user wants them in all 33 files, but asked
-not to run them that day. Tried on copies of Argentina, Brazil, France, Germany, Netherlands, Czech,
-Italy and Serbia: nobody who is not a kept legend changed, and no club is written after the contract
-end any more. Not seen in the editor yet.
+`scripts/fm27_repair.py`, rules in CLAUDE.md §5j ("Rules settled 2026-12-15"). The files as they were
+are in `work/repair/<c>_prerepair.xml`, one report per country in `work/repair/<c>_repair.md`. Running
+it again for a country starts from that copy; it refuses if the country file was changed since.
 
-1. The user checks `creator/out/fm27_probe/probe_repairs_2026-12-15.xml` (11 players cut from the
-   copies): contract end and Full Time (Tevez, Francescoli, Casco, Thomas Muller), home-grown (Tevez,
-   Adriano), career (Beckenbauer, Bossio), spells (Van der Sar, Simplicio, Henri Michel), and whether
-   Sagna is a player now. If he is, make his fix (`repeat_type`) a rule; if not, drop it.
-2. Decisions still to write, before running their country:
-   - **Careers with no years**, from the web, as `career` (the user's choice): Paulo Isidoro
-     (Brazil), Poborsky (Czech), Donaghy (England), Haller (Germany), Dacroce (Greece), Khouma
-     Babacar (Italy, one row), Kristjan Orn Sigurdsson (Norway), Spiteri-Gonzi, Trabelsi, Mera Vergara,
-     Kim Seung-gyu (Other Nations), Mostovoi, Salenko (one row) (Spain), John Mensah (Switzerland).
-   - **A season ahead**: about 44 created legends join their last club on 1/7/2027 like Bossio. The
-     script lists them under "For the user" and needs a `repair_shift` for each. Check the real birth
-     year first: for some the file's birth date is already a year or two behind the career (Diouf), and
-     then only the career moves (`"dob": false`).
-3. `py -X utf8 scripts/fm27_repair.py <Country>` for each country, one at a time (seconds to a minute
-   each). It keeps `work/repair/<c>_prerepair.xml` and can be run again safely. Then the slow tests
-   and `legends_index.py`.
-4. Comparativo for the 29, from the repaired files.
+- Checked against the copies: only kept legends changed, no club is written after the contract end, and
+  no contract ends before June 2027.
+- 68 legends removed (39 in Other Nations), mostly for having no attributes in the file or in any FM.
+- 57 legends a season ahead moved back (37 with the birth date, 12 the career alone, 8 with a birth date
+  set to fit the career), 13 careers with no years rebuilt, Diouf's and Beckenbauer's rewritten.
+- 11 legends at a women's team in FM27 get their club before the change to player (Sagna).
 
-Removed by the rules when they run: 58 legends with no attributes anywhere (39 in Other Nations) and,
-of the 20 whose attributes only an older FM has, those under 21.
+By hand, or waiting for data from the user (do not look players up without asking first):
+- Dacroce (Greece, Kalamata): no career years found, birth date 1988 in the file.
+- Club spells with no dates in the author's own files: Andre Cruz, Carlos Magalhaes, Jose Tavares, Jaime
+  Magalhaes (Portugal), Karl Odermatt (Switzerland).
+
+Next: Comparativo rows for the 29, from the repaired files, and the statuses of the 68 removed ones for
+Spain, Italy and England.
 
 The Staff tab was not redone for Spain, Italy or England.
 

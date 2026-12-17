@@ -112,8 +112,7 @@ def test_kept_legends_still_have_their_changes():
         assert len(changes(country).get(uid, [])) > 10, (country, uid)
 
 
-SHIFTED = [("France", "82578210937987186", "Jorge, CRB 2024 / Remo 2025"),
-           ("France", "2955651952279862657", "Daniel Bravo, Nice 1980-1983"),
+SHIFTED = [("France", "2955651952279862657", "Daniel Bravo, Nice 1980-1983"),
            ("Italy", "2709784036777819071", "Klas Ingesson, Bari to 1996/97"),
            ("Italy", "2162718452965080162", "Fabio Simplicio, Palermo to 2007/08")]
 
@@ -128,10 +127,24 @@ def test_built_ahead_moved_back(country, uid, who):
     assert max(r["year"] for r in rows) <= 2026 and max(played) <= 2025
 
 
-def test_dob_decision_jorge():
-    """The user's "dob" decision (2026-12-11): Jorge's 2007 did not fit a career with
-    youth seasons from 2009; every Pdob change now reads his real 28/3/1996."""
-    dobs = [r.find('*[@id="new_value"]') for p, r in changes("France")["82578210937987186"]
-            if p == "Pdob"]
-    assert dobs and all((d.get("day"), d.get("month"), d.get("year")) == ("28", "3", "1996")
-                        for d in dobs)
+@pytest.mark.parametrize("country,uid", [("France", "82578210937987186"), ("France", "15047031377982770"),
+                                         ("Germany", "3865474343678354062")],
+                         ids=["Jorge", "Ouaddou", "Lars Bender"])
+def test_removed_by_the_repair(country, uid):
+    """The user's decision of 2026-12-15: every change out. It replaces the 2026-12-11
+    decision that had moved Jorge's career and birth date."""
+    assert uid not in changes(country)
+
+
+@pytest.mark.parametrize("country,uid", [("France", "36206703162728910"), ("England", "21939109564903809")],
+                         ids=["Sagna", "Tyrone Mears"])
+def test_womens_team_staff_get_the_club_first(country, uid):
+    """Checked in the editor by the user, 2026-12-17: club, then player, then the rest."""
+    props = [p for p, r in changes(country)[uid]]
+    assert props[:2] == ["Pcti", "Ptyp"] and props.count("Pcti") == props.count("Ptyp") == 1
+
+
+def test_denilson_birth_date_fits_his_career():
+    """Betis at 20, as in 1998 (user, 2026-12-17)."""
+    dobs = [X.dates(r, "new_value")[0] for p, r in changes("Spain")["1284785429235268940"] if p == "Pdob"]
+    assert dobs and set(dobs) == {(24, 8, 2005)}

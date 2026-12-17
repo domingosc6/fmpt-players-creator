@@ -145,6 +145,9 @@ record preserved for future editions. Report any person with a `PErt` addition.
   AskUserQuestion, always leaving room for "something else / more info") before
   writing to a file or a sheet. Never decide a borderline pairing, drop or move
   alone.
+- **Never check players on Wikidata, and ask before looking up a player's original data**
+  (real birth date, real career) in any outside source (user, 2026-12-17): list who and
+  what is missing, and wait for the answer.
 - **Doubtful records are held, never removed or moved**: status orange, listed
   per country in the report.
 - **Histories are REBUILT, never patched** (build in memory from the changes and
@@ -1347,8 +1350,8 @@ Facts learned on the way (2026-11-16/17):
 ## 5j. FM27 per country - the full run, and the rules settled on the way (2026-12-10)
 
 Part 1 and Part 2 are done for every country (Part 2 finished 2026-12-15). The
-Comparativo is written for Portugal, Spain, Italy and England; the other 29 wait
-for the repairs their probe asked for (`fm27_repair.py`). Where the work stopped is in
+Comparativo is written for Portugal, Spain, Italy and England; the other 29 are
+next, now that `fm27_repair.py` has run on all 33 files (2026-12-17). Where the work stopped is in
 `HANDOFF.md`. Commands for each step are in `README.md` (Runbook §7-§9).
 
 **Order for one country.** (1) squad sheets exported to `work/squad_sheets/`
@@ -1516,8 +1519,9 @@ they are). Scope: all 33 files, Portugal, Spain, Italy and England included.
   `fm27_fix` missed these because it only asked the NEWEST release that has the person
   (FM26 has Bender as staff).
 - *A career with no years* (rows on 1900: Poborsky, Mostovoi, Haller, 14 in all) is
-  rebuilt from the web, up to the season that matches the age in the file. Whoever is
-  not found is listed for the user.
+  rebuilt (`career`), ending in 2025. The first conversion had no year to anchor them on
+  and skipped them, so the birth date in the file is too old and moves with the career
+  (Mostovoi read 39). Whoever is not found is listed for the user (Dacroce).
 - *A last spell opening on 1/7/2027* on a created legend: the whole record is a season
   ahead and moves back one year, birth date included (Bossio). One decision per player
   (`repair_shift`): on some the birth date is already behind the career (Diouf), and
@@ -1534,9 +1538,14 @@ they are). Scope: all 33 files, Portugal, Spain, Italy and England included.
 - *Names from the index* come glued together ("AdrianoLeite"): a space goes back in.
 - *By hand, the user does them*: Edmundo to Vasco, Kimmich, the rest of Jean Gallice.
   Preferred moves (Tevez) cannot be read from any FM database.
-- *Open*: Sagna stays a non-player in the editor though his type change is the same as
-  Tevez's. FM27 employs him at a women's club (Banaat, UAE): a new probe has to show
-  whether writing his job as player (`PCJO` 11) and the type again after the club fixes it.
+- *Club before the type change* (2026-12-17). FM27 employs Sagna at a women's team
+  (Banaat, UAE), and the editor refuses to make a man on a women's team's staff a player:
+  the change at the head failed, with it every attribute, and only one written after his
+  club took. `fm27_repair.py` asks the name index which clubs are women's teams and, for
+  the legends at one (11: Sagna, Tyrone Mears, Zenoni, Viviani, Andriuskevicius, Steinar
+  Pedersen, Morkore, Zigajevs, Roland Nilsson, Giles Barnes, Shutkov), writes his club
+  first, the change to player second, everything else after. The creator has done the same
+  since Vellisca (2026-10-09).
 
 **`fm27_finish.py`, the last step** (user's check of ten Spain players,
 2026-12-10). Runs after `fm27_purple.py` on every kept player:

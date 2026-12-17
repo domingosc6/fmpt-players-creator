@@ -170,8 +170,7 @@ and when.
 | `shift` | `{uid: {"years": -1}}`: move a legend built a season or two ahead (applied by `fm27_finish.py`) |
 | `dob` | `{uid: {"date": "28/3/1996"}}`: set a date of birth (applied by `fm27_finish.py`) |
 | `repair_shift` | `{uid: {"years": -1, "dob": true / false / "28/3/1996"}}`: move a career, with the birth date, without it, or to a given one (applied by `fm27_repair.py`) |
-| `career` | `{uid: {"rows": [[year, club id, division id or null, apps, goals, youth 0/1, loan 0/1]]}}`: a career typed in full; the spells are derived from it (`fm27_repair.py`) |
-| `repeat_type` | `{uid: why}`: the change to player written again after the club (`fm27_repair.py`) |
+| `career` | `{uid: {"rows": [[year, club id, division id or null, apps, goals, youth 0/1, loan 0/1]]}}`: a career typed in full; the spells are derived from it, and `"now": "1/7/2026"` gives the day he joined his current club (`fm27_repair.py`) |
 
 ## Edition converter
 

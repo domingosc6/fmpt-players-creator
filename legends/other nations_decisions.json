@@ -1,0 +1,140 @@
+{
+ "repair_shift": {
+  "1930152012610698573": {
+   "years": -1,
+   "why": "Abraham Løkin: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "3085424307437468698": {
+   "years": -1,
+   "why": "Alberto Spencer: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "2368633813793930534": {
+   "years": -1,
+   "why": "Aslan Kerimov: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "2042098368170597752": {
+   "years": -1,
+   "why": "Benjaminas Zelkevičius: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "265142132912070123": {
+   "years": -1,
+   "why": "Kossi Agassa: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "982912256971537485": {
+   "years": -1,
+   "dob": "28/6/2002",
+   "why": "Leo Turunen: a season ahead, joined his last club in 2027; career back a year and the birth date set to fit it - user, 2026-12-17"
+  },
+  "1872529979748285511": {
+   "years": -1,
+   "why": "Max Viinioksa: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "1349151097707994604": {
+   "years": -1,
+   "why": "Ouro-Nimini Tchagnirou: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "130813294023441768": {
+   "years": -1,
+   "why": "Ruggieru Friggieri: a season ahead, joined his last club in 2027; career and birth date back a year (real move date not found) - 2026-12-17"
+  },
+  "4234039677918027078": {
+   "years": -1,
+   "why": "Sergio Castillo: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "2630785904438574155": {
+   "years": -1,
+   "dob": "3/2/2000",
+   "why": "Tommy Lindholm: a season ahead, joined his last club in 2027; career back a year and the birth date set to fit it - user, 2026-12-17"
+  },
+  "2850379335945845836": {
+   "years": -1,
+   "why": "Verner Eklöf: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "3950215693398875672": {
+   "years": -1,
+   "why": "Zachariah Simukonda: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "3751547930883554651": {
+   "years": -1,
+   "dob": "2/4/2005",
+   "why": "Dan Collette: a season ahead, joined his last club in 2027; career back a year and the birth date set to fit it - user, 2026-12-17"
+  },
+  "3122951154774220245": {
+   "years": -1,
+   "dob": false,
+   "why": "Eugénio Bila: a season ahead, joined his last club in 2027; the birth date is already behind the career, so only the career moves - 2026-12-17"
+  },
+  "1873136351905750476": {
+   "years": -1,
+   "dob": false,
+   "why": "Ali Al-Baski: a season ahead, joined his last club in 2027; the birth date is already behind the career, so only the career moves - 2026-12-17"
+  },
+  "1783513260665502762": {
+   "years": -1,
+   "dob": false,
+   "why": "Vasily Khomutovskyi: a season ahead, joined his last club in 2027; the birth date is already behind the career, so only the career moves - 2026-12-17"
+  },
+  "4022515910054673774": {
+   "years": 0,
+   "dob": "21/10/2002",
+   "why": "Ernest Spiteri-Gonzi: his record had no career years, so no conversion ever moved it; birth date moved with the rebuilt career - 2026-12-17"
+  },
+  "2120425179856927990": {
+   "years": 0,
+   "dob": "25/1/2004",
+   "why": "Hatem Trabelsi: his record had no career years, so no conversion ever moved it; birth date moved with the rebuilt career - 2026-12-17"
+  },
+  "891945691540528463": {
+   "years": 0,
+   "dob": "11/3/2003",
+   "why": "José Hermes Mera Vergara: his record had no career years, so no conversion ever moved it; birth date moved with the rebuilt career - 2026-12-17"
+  }
+ },
+ "career": {
+  "4022515910054673774": {
+   "why": "Ernest Spiteri-Gonzi: Hibernians from 1972 - 2026-12-17",
+   "columns": "year, club, division, apps, goals, youth, loan",
+   "rows": [
+    [2019, 1243, null, null, null, 1, 0],
+    [2020, 1243, null, null, null, 1, 0],
+    [2021, 1243, null, null, null, 1, 0],
+    [2022, 1243, null, null, null, 0, 0],
+    [2023, 1243, null, null, null, 0, 0],
+    [2024, 1243, null, null, null, 0, 0],
+    [2025, 1243, null, null, null, 0, 0]
+   ]
+  },
+  "2120425179856927990": {
+   "why": "Hatem Trabelsi: Sfaxien from 1997, the two seasons the file has - 2026-12-17",
+   "columns": "year, club, division, apps, goals, youth, loan",
+   "rows": [
+    [2024, 106857, null, null, null, 0, 0],
+    [2025, 106857, null, null, null, 0, 0]
+   ]
+  },
+  "891945691540528463": {
+   "why": "José Hermes Mera Vergara: Quindio 1999, Medellin 2000, Cali 2001 - 2026-12-17",
+   "columns": "year, club, division, apps, goals, youth, loan",
+   "rows": [
+    [2023, 130803, null, 28, 2, 0, 0],
+    [2024, 425, null, 38, 0, 0, 0],
+    [2025, 421, null, 25, 2, 0, 0]
+   ]
+  },
+  "3980128895076973951": {
+   "why": "Kim Seung-gyu: Ulsan 2008-2015, Vissel Kobe from 2016, birth date already fits - 2026-12-17",
+   "columns": "year, club, division, apps, goals, youth, loan",
+   "rows": [
+    [2017, 106808, null, null, null, 1, 0],
+    [2018, 106808, null, null, null, 1, 0],
+    [2019, 106808, null, null, null, 0, 0],
+    [2020, 106808, null, null, null, 0, 0],
+    [2021, 106808, null, null, null, 0, 0],
+    [2022, 106808, null, null, null, 0, 0],
+    [2023, 106808, null, null, null, 0, 0],
+    [2024, 106808, null, null, null, 0, 0],
+    [2025, 106844, null, null, null, 0, 0]
+   ]
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "repair_shift": {
+  "2139679844662410389": {
+   "years": -1,
+   "dob": "22/12/1999",
+   "why": "Martin Unger: a season ahead, joined his last club in 2027; career back a year and the birth date set to fit it - user, 2026-12-17"
+  },
+  "4202522258627525557": {
+   "years": -1,
+   "why": "Peter Platzer: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "1106229555542784954": {
+   "years": -1,
+   "dob": false,
+   "why": "Eduard Krieger: a season ahead, joined his last club in 2027; the birth date is already behind the career, so only the career moves - 2026-12-17"
+  }
+ }
+}

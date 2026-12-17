@@ -104,3 +104,39 @@ def test_spells_of_a_typed_career():
         {"club": 1, "join": (1, 7, 2018), "left": (1, 7, 2022)},
         {"club": 2, "join": (1, 7, 2020), "left": (30, 6, 2021)},
         {"club": 3, "join": (1, 7, 2022), "left": None}]
+
+
+def test_club_goes_before_the_type_change():
+    """Sagna: on a women's team's staff in FM27, so the editor refused to make him a
+    player until his club was set, and dropped every attribute (user, 2026-12-17)."""
+    rng = random.Random(1)
+    uid = "36206703162728910"
+
+    def club(k):
+        return R.build.ref_op(uid, "Pcti", R.build.team_ref(k), "Ttea", rng)
+    made, pace = R.rlr.type_change(int(uid), rng), R.build.int_op(uid, "PDpc", 15, rng)
+    first, last = club(769), club(824)
+    assert R.club_before_type([made, pace, first, last]) == [last, made]
+    assert R.club_before_type([made, pace]) == []
+    assert R.club_before_type([pace, last]) == []
+
+
+def test_calendar_year_club_cannot_be_joined_next_january():
+    """Modesto Bria: his 2026 row is at Flamengo, the spell there opened on 1/1/2027. A
+    January move still belongs to the season being played at a European club."""
+    spells = [{"club": LEEDS, "join": (1, 1, 2023), "left": (31, 12, 2025)},
+              {"club": UNITED, "join": (1, 1, 2027), "left": None}]
+    rows = [(2025, LEEDS), (2026, UNITED)]
+    assert R.one_open_spell(spells, rows, UNITED, SAME, CAL)[0][-1]["join"] == (1, 1, 2026)
+    assert R.one_open_spell(spells, rows, UNITED, SAME, EURO)[0][-1]["join"] == (1, 1, 2027)
+
+
+def test_career_decisions_end_with_the_last_season_played():
+    import glob
+    import json
+    for p in glob.glob(R.os.path.join(R.ROOT, "legends", "*_decisions.json")):
+        with open(p, encoding="utf-8") as fh:
+            dec = json.load(fh)
+        for u, car in dec.get("career", {}).items():
+            years = [r[0] for r in car["rows"]]
+            assert years == sorted(years) and years[-1] == R.SEASON - 1, (p, u)

@@ -1,0 +1,23 @@
+{
+ "career": {
+  "3338418329595845735": {
+   "why": "Karel Poborsky: Ceske Budejovice to 1994 (82/15), Zizkov 1994/95 (28/10) - 2026-12-17",
+   "columns": "year, club, division, apps, goals, youth, loan",
+   "rows": [
+    [2020, 470, null, 0, 0, 1, 0],
+    [2021, 470, null, 0, 0, 1, 0],
+    [2022, 470, null, 26, 0, 0, 0],
+    [2023, 470, null, 29, 7, 0, 0],
+    [2024, 470, null, 27, 8, 0, 0],
+    [2025, 478, null, 28, 10, 0, 0]
+   ]
+  }
+ },
+ "repair_shift": {
+  "3338418329595845735": {
+   "years": 0,
+   "dob": "30/3/2003",
+   "why": "Karel Poborsky: his record had no career years, so no conversion ever moved it; birth date moved with the rebuilt career - 2026-12-17"
+  }
+ }
+}

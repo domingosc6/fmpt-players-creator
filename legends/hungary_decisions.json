@@ -1,0 +1,17 @@
+{
+ "repair_shift": {
+  "2838849689513262023": {
+   "years": -1,
+   "why": "István Tóth-Potya: a season ahead, joined his last club in 2027; career and birth date back a year (real move date not found) - 2026-12-17"
+  },
+  "1793248280783256513": {
+   "years": -1,
+   "why": "Mihai Tänzer: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "1065247372741344184": {
+   "years": -1,
+   "dob": false,
+   "why": "Dezső Novák: a season ahead, joined his last club in 2027; the birth date is already behind the career, so only the career moves - 2026-12-17"
+  }
+ }
+}

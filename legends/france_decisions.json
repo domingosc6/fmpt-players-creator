@@ -19,7 +19,45 @@
   "82578210937987186": "Jorge: his Flamengo youth career is broken, all changes out - user, 2026-12-15",
   "15047031377982770": "Abdeslam Ouaddou: no height and no attributes in any FM - user, 2026-12-15"
  },
- "repeat_type": {
-  "36206703162728910": "Bacary Sagna stays a non-player in the editor: trial of the type change and job written again after the club - 2026-12-15"
+ "repair_shift": {
+  "2190403455672810562": {
+   "years": -1,
+   "why": "Alex Thépot: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "967658108868388014": {
+   "years": -1,
+   "why": "André Kana-Biyik: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "61556259267329608": {
+   "years": -1,
+   "why": "Gustave Kemp: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "135089286153927785": {
+   "years": -1,
+   "why": "Kuzman Sotirović: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "3865474622851228367": {
+   "years": -1,
+   "why": "Rafael: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "3049546165073002066": {
+   "years": -1,
+   "why": "Stéphane N'Guéma: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "3399972099990387786": {
+   "years": -1,
+   "dob": false,
+   "why": "Bolek Tempowski: a season ahead, joined his last club in 2027; the birth date is already behind the career, so only the career moves - 2026-12-17"
+  },
+  "3081409659771976938": {
+   "years": -1,
+   "dob": "22/6/2001",
+   "why": "Carlos Henrique Dias: a season ahead, joined his last club in 2027; career back a year and the birth date set to fit it - user, 2026-12-17"
+  },
+  "904467672902302946": {
+   "years": -1,
+   "dob": "10/5/2002",
+   "why": "Henri Camara: a season ahead, joined his last club in 2027; career back a year and the birth date set to fit it - user, 2026-12-17"
+  }
  }
 }

@@ -1,0 +1,37 @@
+{
+ "repair_shift": {
+  "673931755646516363": {
+   "years": -1,
+   "why": "Marlon Roniel Brandão: a season ahead, joined his last club in 2027; career and birth date back a year - 2026-12-17"
+  },
+  "362454839027088834": {
+   "years": -1,
+   "dob": false,
+   "why": "Daniel Sabino Martins: a season ahead, joined his last club in 2027; the birth date is already behind the career, so only the career moves - 2026-12-17"
+  },
+  "392980112110943159": {
+   "years": -1,
+   "dob": false,
+   "why": "Waldyr Pereira: a season ahead, joined his last club in 2027; the birth date is already behind the career, so only the career moves - 2026-12-17"
+  },
+  "3299604916300323954": {
+   "years": 0,
+   "dob": "3/8/1999",
+   "why": "Paulo Isidoro de Jesus: his record had no career years, so no conversion ever moved it; birth date moved with the rebuilt career - 2026-12-17"
+  }
+ },
+ "career": {
+  "3299604916300323954": {
+   "why": "Paulo Isidoro de Jesus: Nacional AM 1974, Atletico Mineiro 1975-1979 (136/23 to 1980 on Wikidata), the file's own figures - 2026-12-17",
+   "columns": "year, club, division, apps, goals, youth, loan",
+   "rows": [
+    [2020, 301108, null, null, null, 0, 0],
+    [2021, 314, null, 17, 1, 0, 0],
+    [2022, 314, null, 19, 3, 0, 0],
+    [2023, 314, null, 19, 6, 0, 0],
+    [2024, 314, null, 22, 8, 0, 0],
+    [2025, 314, null, 18, 5, 0, 0]
+   ]
+  }
+ }
+}
