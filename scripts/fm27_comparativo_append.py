@@ -182,7 +182,9 @@ def main():
     path = paths.fm27_file(country)
     tree, changes, created, recs, staff, names = F.scan(path)
     status = {r["uid"]: r for r in csv.DictReader(open(F.STATUS, encoding="utf-8")) if r["file"] == country}
-    miss = json.load(open(os.path.join(ROOT, "work", "comparativo_%s_missing.json" % country.lower()), encoding="utf-8"))
+    # the names the sheet's own formulas did not find: Portugal's first pass only
+    mp = os.path.join(ROOT, "work", "comparativo_%s_missing.json" % country.lower())
+    miss = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else []
     people = {q["uid"]: q for q in json.load(open(os.path.join(ROOT, "work", "comparativo_%s.json" % country.lower()), encoding="utf-8"))["people"]}
     # the current statuses: a legend the fix no longer carries (an old twin) drops out
     miss = [people[p["uid"]] for p in miss if p["uid"] in people]
@@ -291,7 +293,9 @@ def main():
             team, league = hit, nation_name(e.get("na") or namer.nation(club) or club_country(club, namer))
         # the squad sheet's own name for him at that club (Pedro Barbosa for
         # Pedro Alexandre Santos Barbosa): every word of it one of his
-        disp = p["name"]
+        db = next((n for ed in (ed27, ed26, ed24, ed17) if d and st["kind"] == "real" and ed.has(d)
+                   for n in [ed.names(d)] if n), None)
+        disp = F.shown_name(rs, p["name"], db)          # when the sheet does not name him
         m = sq.get(p["uid"]) or {}
         if m.get("sheet_name"):
             disp = " ".join(_re.sub(r"\((C|VC)\)", " ", m["sheet_name"], flags=_re.I).split())

@@ -622,6 +622,13 @@ Check a few players in the editor:
 py -X utf8 scripts/fm27_probe_cut.py creator/out/fm27_probe/probe.xml "<Country>:Name One;Name Two"
 ```
 
+Gaps in a finished file (main position, nationality, first or second name, date of birth)
+go under `"fill"` in the country's decisions file, then:
+
+```powershell
+py -X utf8 scripts/fm27_fill.py <Country>
+```
+
 ### 8. FM27 statuses into the Comparativo
 
 ```powershell

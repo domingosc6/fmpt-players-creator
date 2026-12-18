@@ -20,7 +20,14 @@
   "15047031377982770": "Abdeslam Ouaddou: no height and no attributes in any FM - user, 2026-12-15",
   "146031765726088990": "Bakary Sako: kept in two files, England's is the one (newest work, then most changes) - user, 2026-12-17",
   "3865473377310712237": "Giannelli Imbula: kept in two files, England's is the one (newest work, then most changes) - user, 2026-12-17",
-  "365326052812252700": "Giannelli Imbula (the record before it was recreated): kept in two files, England's is the one (newest work, then most changes) - user, 2026-12-17"
+  "365326052812252700": "Giannelli Imbula (the record before it was recreated): kept in two files, England's is the one (newest work, then most changes) - user, 2026-12-17",
+  "795629881611942838": "Jean Tigana (created): FM's own record, with the newest work, is kept (1730764446508575) - user, 2026-12-17",
+  "489178862100440240": "Frank Leboeuf 135/147: the 139/150 record is kept (2482544283062658035) - user, 2026-12-17",
+  "3942247402701172": "Sigamary Diarra (FM's own): the created one is kept (1717353670423920213) - user, 2026-12-17",
+  "1046739839058492799": "Tony Sylva at Monaco: the Lille record is kept, where the squad sheet has him (1731421576505016) - user, 2026-12-17",
+  "1904153987157490775": "Jean-Claude Osman with almost no attributes: the complete record is kept (2293966060756040789) - user, 2026-12-17",
+  "142062868051309933": "Teemu Tainio: England's record is kept (3865473218396922248) - user, 2026-12-17",
+  "845891478782000719": "Didier Ovono, no career: Belgium's record is kept (1278254557884226659) - user, 2026-12-17"
  },
  "repair_shift": {
   "2190403455672810562": {
@@ -61,6 +68,70 @@
    "years": -1,
    "dob": "10/5/2002",
    "why": "Henri Camara: a season ahead, joined his last club in 2027; career back a year and the birth date set to fit it - user, 2026-12-17"
+  }
+ },
+ "fill": {
+  "1730781626377763": {
+   "why": "Jean-Luc Ettori: missing in the file - approved by the user, 2026-12-17",
+   "position": "Pgoa"
+  },
+  "3969667823536077796": {
+   "why": "Marcel Artelesa: missing in the file - approved by the user, 2026-12-17",
+   "position": "Pdce"
+  },
+  "2182232250327399397": {
+   "why": "Mustapha Zitouni: missing in the file - approved by the user, 2026-12-17",
+   "position": "Pdce"
+  },
+  "778677340231197874": {
+   "why": "Philippe Christanval: missing in the file - approved by the user, 2026-12-17",
+   "position": "Pdce"
+  },
+  "14178528860987212": {
+   "why": "Cris: missing in the file - approved by the user, 2026-12-17",
+   "position": "Pdce"
+  },
+  "1634030961197480896": {
+   "why": "Patrick Müller: missing in the file - approved by the user, 2026-12-17",
+   "position": "Pdce"
+  },
+  "2174186934768401359": {
+   "why": "Jules Zvunka: missing in the file - approved by the user, 2026-12-17",
+   "position": "Pdce"
+  },
+  "16327159265755511": {
+   "why": "Zoumana Camara: missing in the file - approved by the user, 2026-12-17",
+   "position": "Pdce"
+  },
+  "3865474738815345386": {
+   "why": "Achille Emaná: missing in the file - approved by the user, 2026-12-17",
+   "position": "Pamc",
+   "nation": 11
+  },
+  "3865474571311620803": {
+   "why": "Taribo West: missing in the file - approved by the user, 2026-12-17",
+   "nation": 38
+  },
+  "3865474846189527811": {
+   "why": "Youssouf Fofana: missing in the file - approved by the user, 2026-12-17",
+   "nation": 24
+  },
+  "3865474605671359179": {
+   "why": "Eric Pécout: missing in the file - approved by the user, 2026-12-17",
+   "nation": 769
+  },
+  "3865474790354952950": {
+   "why": "Salif Keïta: missing in the file - approved by the user, 2026-12-17",
+   "nation": 31
+  },
+  "3865474824714691326": {
+   "why": "Fernando: missing in the file - approved by the user, 2026-12-17",
+   "nation": 1651
+  },
+  "2293966060756040789": {
+   "why": "Jean-Claude Osman: missing in the file - approved by the user, 2026-12-17",
+   "position": "Pdrs",
+   "club": 846
   }
  }
 }

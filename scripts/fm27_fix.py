@@ -1445,6 +1445,19 @@ def norm_name(s):
     return " ".join(s.split())
 
 
+def shown_name(rs, fallback, db=None):
+    """The name the game shows: common name, else first + second, never the full one
+    (user, 2026-12-17: Ronaldinho's row read Ronaldo de Assis Moreira). db: the names
+    FM holds for a real record, under the ones the file changes - the file often
+    changes one half alone (Steve Bould's first name)."""
+    got = dict(db or {})
+    for r in rs:
+        e, p = r.find('*[@id="new_value"]'), c.rec_prop(r)
+        if p in ("Pcna", "Pfna", "Psna", "Pfln") and e is not None:
+            got[p] = (e.get("value") or "").strip()
+    return M.rule_name(got, fallback)
+
+
 def name_parts(rs):
     """(full names, short names) the file gives him: Pfln; Pcna and first + second."""
     got = {}

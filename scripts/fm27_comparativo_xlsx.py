@@ -75,6 +75,11 @@ for o in ops:
                                 "textFormat": {"bold": True, "foregroundColor":
                                                {"red": R2 / 255, "green": G2 / 255, "blue": B2 / 255}}}
 
+# a country with no row yet has no Editor File cell to copy: its League cells give the look
+own = next((fmt[(i, 8)] for i, r in enumerate(app) if len(r) > 8 and r[8] == country and (i, 8) in fmt), None)
+if own and not any((i, 9) in fmt for i in range(N)):
+    fmt.update({(i, 9): own for i in range(N)})
+
 wb = openpyxl.Workbook()
 ws = wb.active
 for i, a in enumerate(app, start=1):

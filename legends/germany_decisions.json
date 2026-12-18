@@ -2,7 +2,13 @@
  "_": "the user's own verdicts for fm27_fix",
  "remove": {
   "3865474343678354062": "Lars Bender (recreated): 14 years old, no attributes in the file - user, 2026-12-15",
-  "77668517856669467": "Dodi Lukébakio: kept in two files, Portugal's is the one (newest work, then most changes) - user, 2026-12-17"
+  "77668517856669467": "Dodi Lukébakio: kept in two files, Portugal's is the one (newest work, then most changes) - user, 2026-12-17",
+  "3865474201944433261": "Bixente Lizarazu (recreated): France's created record 905498551037369581 is kept - user, 2026-12-17",
+  "3663607104341": "Bixente Lizarazu (the record before it was recreated): France's created one is kept - user, 2026-12-17",
+  "15466379099959959": "Sebastian Kehl: the created record 1615900937873423308 is kept - user, 2026-12-17",
+  "3865474232009204340": "Paul Breitner (recreated): the created record 641840872492014794 is kept - user, 2026-12-17",
+  "15463235183898555": "Paul Breitner (the record before it was recreated): the created one is kept - user, 2026-12-17",
+  "1680544241624071719": "Heinrich Schmidtgal (created, no career): 3865474494002209457 is kept, with this one's date of birth - user, 2026-12-17"
  },
  "career": {
   "889921915835555016": {
@@ -40,6 +46,63 @@
    "years": 0,
    "dob": "21/7/2004",
    "why": "Helmut Haller: his record had no career years, so no conversion ever moved it; birth date moved with the rebuilt career - 2026-12-17"
+  }
+ },
+ "fill": {
+  "245138833747377092": {
+   "why": "Sepp Maier: no main position in the file - approved by the user, 2026-12-17",
+   "position": "Pgoa"
+  },
+  "1790427015550762085": {
+   "why": "Özgan Arkoç: no main position in the file - approved by the user, 2026-12-17",
+   "position": "Pgoa"
+  },
+  "1475478700117621728": {
+   "why": "Klaus-Dieter Sieloff: no main position in the file - approved by the user, 2026-12-17",
+   "position": "Pdce"
+  },
+  "15470120016475646": {
+   "why": "Nico-Jan Hoogma: no main position in the file - approved by the user, 2026-12-17",
+   "position": "Pdce"
+  },
+  "2544971427072343126": {
+   "why": "Marino Biliškov: no main position in the file - approved by the user, 2026-12-17",
+   "position": "Pdce"
+  },
+  "84193017458228168": {
+   "why": "Owen Hargreaves: no nationality - approved by the user, 2026-12-17",
+   "nation": 765
+  },
+  "1035013212538838234": {
+   "why": "Wilfried Sanou: no nationality - approved by the user, 2026-12-17",
+   "nation": 9
+  },
+  "3865474176174629479": {
+   "why": "Thomas Berthold: no nationality - approved by the user, 2026-12-17",
+   "nation": 771
+  },
+  "3865474158994760291": {
+   "why": "Frank Greiner: no nationality - approved by the user, 2026-12-17",
+   "nation": 771
+  },
+  "3865474141814891103": {
+   "why": "recreated with half his name - approved by the user, 2026-12-17",
+   "first": "Tomasz",
+   "second": "Zdebel"
+  },
+  "3865474463937438378": {
+   "why": "recreated with half his name - approved by the user, 2026-12-17",
+   "first": "Mariusz",
+   "second": "Kukiełka"
+  },
+  "3865474489707242160": {
+   "why": "recreated with half his name (Čeči) - approved by the user, 2026-12-17",
+   "first": "Srećko",
+   "second": "Bogdan"
+  },
+  "3865474494002209457": {
+   "why": "Heinrich Schmidtgal: no date of birth, taken from the record removed - approved by the user, 2026-12-17",
+   "dob": "20/11/1995"
   }
  }
 }

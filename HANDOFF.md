@@ -84,7 +84,23 @@ by another file) are out of 26 files (user, 2026-12-17; `fm27_delete_later.py --
 6 to 10 changes in another file and were left for the user: Landry Dimata, Stipe Perica, Jadon Sancho,
 Javairo Dilrosun, Unai Emery, Neymar. About 2,900 records no file keeps are still changed in several.
 
-Next: Comparativo rows for the 29, from the repaired files, and the statuses of the 68 removed ones for
+Comparativo names (2026-12-17): the rows we add now carry the name the game shows (`fm27_fix.shown_name`),
+and 533 rows already written were corrected. Three legends had two rows (Heighway, Grobbelaar, Rivaldo):
+one row each now, and the second Grobbelaar (England) and Rivaldo (Spain) records are out of the files.
+
+Germany's 538 rows are in the Comparativo (rows 4612-5149, 2026-12-17). Before that: five legends with a
+record in two places kept one (Lizarazu in France; Schweinsteiger, Baya, Kehl, Breitner in Germany), Schmidtgal
+kept the recreated one, and 13 gaps were filled (`"fill"` decisions, `scripts/fm27_fill.py`). Germany's staff are
+not in the Staff tab yet. Per country from here: `work/twins_all.py` + `work/twins_list.py` list the legends that
+appear twice in all 33 files, and the recreated records with half a name (both gitignored, one-off so far).
+Open: Rafinha in Spain (Rafael Alcantara, row 2686), put at Schalke by mistake - the user says where he goes.
+
+France is in the Comparativo too (2026-12-17): 479 new rows (5150-5628) and 4 statuses on existing rows. Eight
+repeated legends settled (Tigana, Leboeuf, Diarra, Sylva, Osman in France; Tainio kept in England, Moravcik in France,
+Ovono in Belgium), 15 gaps filled. Positions and nationalities for gaps come from the squad sheets
+(`work/all_sheet_players.json`). France's staff are not in the Staff tab yet.
+
+Next: Comparativo rows for the other 27, from the repaired files, and the statuses of the 68 removed ones for
 Spain, Italy and England.
 
 The Staff tab was not redone for Spain, Italy or England.
