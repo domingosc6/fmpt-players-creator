@@ -31,5 +31,12 @@ def fm27_file(country):
     return os.path.join(fm27_dir(), "FMPT Legends - %s - target2026.xml" % country)
 
 
+def fm27_countries():
+    """Every country with an FM27 file, from the file names."""
+    import re
+    return sorted(m.group(1) for f in os.listdir(fm27_dir())
+                  for m in [re.match(r"FMPT Legends - (.+) - target2026\.xml$", f)] if m)
+
+
 def fm26_file(country):
     return os.path.join(fm26_dir(), "FMPT Legends - %s - Squads.xml" % country)

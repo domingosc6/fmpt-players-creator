@@ -84,7 +84,9 @@ NATION = {"The Islamic Republic of Iran": "Iran", "The Democratic Republic of th
 def nation_name(n):
     n = n or ""
     n = NATION.get(n, n)
-    return n[4:] if n.startswith("The ") else n
+    n = n[4:] if n.startswith("The ") else n
+    # looked up again once "The " is gone: the index writes "The Republic of Korea"
+    return NATION.get(n, n)
 
 
 _CLUB_NATION = {}
@@ -109,14 +111,48 @@ def club_country(cid, namer):
             pickle.dump(secs, open(cache, "wb"))
         rows = rows_by_dbid(secs[3], index_map(secs[3]))
         idx = {d: struct.unpack_from("<I", r, 1)[0] for d, r in rows.items() if len(r) > 5}
-        votes = collections.defaultdict(collections.Counter)
-        for d, i in idx.items():
-            na = (namer.entry("team", d) or {}).get("na")
-            if na:
-                votes[i][na] += 1
-        names = {i: v.most_common(1)[0][0] for i, v in votes.items()}
-        _CLUB_NATION.update({d: names.get(i, "") for d, i in idx.items()})
+        _CLUB_NATION.update(F.vote_nations(idx, lambda d: (namer.entry("team", d) or {}).get("na")))
     return _CLUB_NATION.get(cid) or ""
+
+
+TEAMS = F.teams_tab_clubs()
+_COMP = {}
+
+
+def comp_nation(cid, namer):
+    """The nation of an extinct club from the competitions on career rows at that
+    club, over every FM27 country file (F.competition_nations). The pairs are read
+    once and kept in work/fm27_club_competitions.json; delete it to read again."""
+    if not _COMP:
+        import clean_import as ci
+        from fm27_repair import read, prop, whole_list
+        cache = os.path.join(ROOT, "work", "fm27_club_competitions.json")
+        if os.path.exists(cache):
+            pairs = json.load(open(cache, encoding="utf-8"))
+        else:
+            pairs = []
+            for f in paths.fm27_countries():
+                progress.say("reading the career rows of %s", f)
+                for rs in read(paths.fm27_file(f))[3].values():
+                    g = [r for r in rs if prop(r) == "Plhs"]
+                    if not g or whole_list(g):
+                        continue
+                    for row in ci.replay(g):
+                        club, div = ci.club_key(row), row.get("divi")
+                        comp = None
+                        if div is not None:
+                            for ch in div:
+                                if ch.get("id") in ("competition", "DBID") and ch.get("value"):
+                                    comp = F.as_dbid(int(ch.get("value")))
+                                    break
+                        if club and comp:
+                            pairs.append([F.as_dbid(int(club)), comp])
+            json.dump(pairs, open(cache, "w", encoding="utf-8"))
+        namer.fetch([("competition", c) for c in {c for _, c in pairs}])
+        _COMP.update(F.competition_nations(
+            [tuple(p) for p in pairs], lambda c: (namer.entry("competition", c) or {}).get("na")))
+        _COMP.setdefault(None, "")
+    return _COMP.get(cid) or ""
 
 
 _KIT = {}
@@ -252,10 +288,13 @@ def main():
             club = int(doc["team"]["fm_id"])
         namer.fetch([("nation", nat), ("team", club)])
         team, league = "", ""
-        if club:
+        if club and club in TEAMS:
+            # the Teams tab's own name and country (2026-12-18: "Newc", "Juve", "W Ham")
+            team, league = TEAMS[club]
+        elif club:
             e = namer.entry("team", club) or {}
             cands = [e.get("n")] + list(e.get("t") or [])
-            hit = next((t for t in cands if t in sheet_set), None)
+            hit = next((t for t in cands if t in sheet_set and t in (e.get("n"), F.short_club_name(e))), None)
             if not hit:
                 # a sheet name of two or more words that abbreviates this club
                 # ("Vit. Guimaraes" for Vitoria Sport Clube, known as Vitoria Guimaraes)
@@ -270,14 +309,7 @@ def main():
             if not hit:
                 # FM's short name: a term whose every word starts a word of the
                 # full name ("Estrela Amadora", "Vit. Setúbal"), not a nickname
-                import unicodedata
-                def w(x):
-                    x = unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().lower()
-                    return [t for t in x.replace(".", " ").split() if t]
-                full = w(e.get("n") or "")
-                short = [t for t in (e.get("t") or []) if t and t[0].isupper() and not t.isupper()
-                         and t != e.get("n") and w(t) and all(any(f.startswith(x) for f in full) for x in w(t))]
-                hit = min(short, key=len) if short else e.get("n") or ""
+                hit = F.short_club_name(e)
             # the club's distinctive word when the sheet knows it by that alone
             # ("Boavista Futebol Clube - SAD" is "Boavista"), and a few by hand
             GENERIC = {"sport", "clube", "club", "futebol", "fc", "sad", "de", "do", "da", "dos", "e",
@@ -290,7 +322,8 @@ def main():
             # an extinct club carries no nation in the index: its country from the
             # competitions it played in (fm_names.nation), as the league (user,
             # 2026-11-14: "use that country as the league")
-            team, league = hit, nation_name(e.get("na") or namer.nation(club) or club_country(club, namer))
+            team, league = hit, nation_name(e.get("na") or namer.nation(club) or club_country(club, namer)
+                                            or comp_nation(club, namer))
         # the squad sheet's own name for him at that club (Pedro Barbosa for
         # Pedro Alexandre Santos Barbosa): every word of it one of his
         db = next((n for ed in (ed27, ed26, ed24, ed17) if d and st["kind"] == "real" and ed.has(d)

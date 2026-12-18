@@ -100,8 +100,31 @@ repeated legends settled (Tigana, Leboeuf, Diarra, Sylva, Osman in France; Taini
 Ovono in Belgium), 15 gaps filled. Positions and nationalities for gaps come from the squad sheets
 (`work/all_sheet_players.json`). France's staff are not in the Staff tab yet.
 
-Next: Comparativo rows for the other 27, from the repaired files, and the statuses of the 68 removed ones for
-Spain, Italy and England.
+Other Nations is in the Comparativo (2026-12-18): 1,059 new rows (5629-6687), read back with 0 differences.
+Seven repeated legends settled (Bedi Mbenza, Hamza Idriss, Manucharyan's created twin and the older Hatunic out of
+Other Nations; Matsunaga kept in Japan, Movsisyan in Denmark; Ghodhbane kept here, Turkey's record out). 30 gaps
+filled from the squad sheets (22 nationalities, 4 positions, 4 half names, and the nameless Khimki record is Artak
+Aleksanyan). Montenegro/Burkina Faso real records got their country in the sheet only. Still blank: Gerster's
+position, Ounajem's country, Team for 9 orange free agents, League for clubs extinct in FM27.
+Two append-script faults fixed with tests (`fm27_fix.short_club_name`, `fm27_fix.vote_nations`): club names cut
+to a search prefix ("Anorth", "Prish"), and League "Portugal" for every club FM27 gives no nation (its nation row
+ffffffff). 51 rows written earlier for Spain/Italy/England/Germany/France had that "Portugal"; their League cells
+are now blank.
+Team and League fixed on our added rows the same evening (all seven countries written so far): 1,797 rows, only H and
+I, read back with 0 differences. Team = the Teams tab's own name for the club id (`fm27_fix.teams_tab_clubs`, from
+`comparativo/fm_ids.json`), else a short name that keeps one word of its own (`short_club_name` with `CLUB_WORDS`: no
+more "City", "Inter", "Rovers"). League = the Teams tab's country, else the index nation, else the competitions
+on career rows at the club (`competition_nations`, cached in `work/fm27_club_competitions.json`). Left as found: the
+Union Brescia row (the Teams tab calls it "Brescia", a different club from our old Brescia 1113), 92 rows whose name
+no rebuilt row carries, 39 names that appear twice, and 26 rows with no League (clubs with no nation and no
+competition rows: Ajax Cape Town (ABC), FC Dnipro, Tecos, Royal Engineers..., and 10 free agents). Daugava Riga got
+"Soviet Union" from its competitions (Anashkin, row 6613). Plan script: `work/teamfix_plan.py`.
+The Players tab is edited by others too (owner and other writers): on 2026-12-18 it had been sorted by CA and 22
+rows deleted or emptied (9 rows keep only the name). Not ours, left as found; always re-read the tab and match by
+content, never by yesterday's row numbers. `work/players_now_20261217.json` is the copy from before that.
+
+Next: Comparativo rows for the other 26 (Netherlands next), from the repaired files, and the statuses of the 68
+removed ones for Spain, Italy and England.
 
 The Staff tab was not redone for Spain, Italy or England.
 

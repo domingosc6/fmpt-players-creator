@@ -1458,6 +1458,94 @@ def shown_name(rs, fallback, db=None):
     return M.rule_name(got, fallback)
 
 
+def short_club_name(entry):
+    """FM's short name for a club, from its name-index entry (n: full name, t: search
+    terms): a term whose every word starts a word of the full name ("Estrela Amadora",
+    "Vit. Setubal"), each word whole or cut with a dot. The index also holds bare
+    prefixes, which are not names ("Anorth" for Anorthosis, "Prish"): 2026-12-18."""
+    import unicodedata
+
+    def w(x):
+        x = unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().lower()
+        return [t for t in x.replace(".", " ").split() if t]
+    name = entry.get("n") or ""
+    full = w(name)
+    # a name made only of generic words is not the club: "City" is not Leicester
+    # City, "Town" not Huddersfield Town, "Liga" not Liga Deportiva Alajuelense
+    # (2026-12-18). Any word of its own will do ("Blooming", "Sundowns").
+    short = [t for t in (entry.get("t") or []) if t and t[0].isupper() and not t.isupper()
+             and t != name and w(t) and all(any(f.startswith(x) for f in full) for x in w(t))
+             and all(p.endswith(".") or (w(p) and all(x in full for x in w(p))) for p in t.split())
+             and any(x not in CLUB_WORDS and not x.isdigit() for x in w(t))]
+    return min(short, key=len) if short else name
+
+
+# words a club name shares with many others, never a club's own name on their own
+CLUB_WORDS = {
+    "a", "ac", "ad", "afc", "as", "asd", "athletic", "atletico", "atlético", "association", "associacao",
+    "associazione", "atletica", "calcio", "cd", "cf", "city", "club", "clube", "club", "county", "csd",
+    "cs", "de", "del", "della", "des", "deportivo", "desportivo", "di", "do", "da", "dos", "du", "e", "el",
+    "f", "fc", "fk", "football", "futbol", "futebol", "fussballclub", "i", "il", "la", "le", "liga", "los",
+    "real", "rovers", "s", "sad", "sc", "sd", "sociedade", "societa", "sport", "sporting", "sportiva",
+    "sportclub", "ss", "sv", "the", "town", "uniao", "union", "unione", "united", "us", "wanderers",
+    "albion", "athletico", "f.c.", "spa", "srl", "sa", "ud", "cp", "ca", "ec", "se", "ge", "aa",
+    "deportiva", "desportiva", "sociedad", "asociacion", "recreativo", "recreativa", "esporte", "esportiva",
+    "west", "east", "north", "south", "central", "inter", "dynamo", "dinamo", "futboll", "klub", "social",
+    "cultural", "y", "profesional", "civil", "grupo", "desportos", "sportif", "sportive", "nk", "fk", "sk",
+}
+
+
+def teams_tab_clubs(path=None):
+    """{club DBID: (team, country)} from the Comparativo's own Teams tab, as
+    comparativo/fm_ids.json maps it ("Team|Country" -> DBID). The names the sheet's
+    authors use, and the club's country for the League column. An id two names
+    claim is left out (America-RJ / America-RN): 2026-12-18."""
+    import collections
+    path = path or os.path.join(ROOT, "comparativo", "fm_ids.json")
+    names = collections.defaultdict(list)
+    for key, d in json.load(open(path, encoding="utf-8")).items():
+        if str(d).isdigit() and "|" in key:
+            team, country = key.rsplit("|", 1)
+            names[int(d)].append((team, country))
+    return {d: v[0] for d, v in names.items() if len(v) == 1}
+
+
+def competition_nations(careers, nation_of_competition):
+    """{club DBID: nation} for clubs FM gives no nation, from the competitions on
+    the career rows at that club: a Skonto season names the Latvian league. careers:
+    (club DBID, competition DBID) pairs; the majority nation wins, a tie names none -
+    the converter's own reading of an extinct club (EXTINCT_FROM_COMPETITION)."""
+    import collections
+    votes = collections.defaultdict(collections.Counter)
+    for club, comp in careers:
+        na = nation_of_competition(comp) if comp else None
+        if club and na:
+            votes[club][na] += 1
+    out = {}
+    for club, v in votes.items():
+        top = v.most_common(2)
+        if len(top) == 1 or top[0][1] > top[1][1]:
+            out[club] = top[0][0]
+    return out
+
+
+NO_NATION = 0xFFFFFFFF
+
+
+def vote_nations(idx, nation_of):
+    """{club: nation} from {club: nation row} and the nations the index knows. Row
+    ffffffff is "no nation", shared by every extinct club: voting on it named Skonto,
+    Khimki and Pasching "Portugal" (2026-12-18), so it names nobody."""
+    import collections
+    votes = collections.defaultdict(collections.Counter)
+    for d, i in idx.items():
+        na = nation_of(d)
+        if na and i != NO_NATION:
+            votes[i][na] += 1
+    names = {i: v.most_common(1)[0][0] for i, v in votes.items()}
+    return {d: names.get(i, "") for d, i in idx.items()}
+
+
 def name_parts(rs):
     """(full names, short names) the file gives him: Pfln; Pcna and first + second."""
     got = {}

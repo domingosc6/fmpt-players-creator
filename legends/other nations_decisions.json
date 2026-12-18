@@ -140,6 +140,136 @@
  "remove": {
   "448205607245732": "Geremi: kept in two files, Turkey's is the one (newest work, then most changes) - user, 2026-12-17",
   "7096819277969029": "Robert Arzumanyan: kept in two files, Spain's is the one (newest work, then most changes) - user, 2026-12-17",
-  "2148338346992103": "Zoubeir Baya: Germany's created record 233698904973295141 is kept - user, 2026-12-17"
+  "2148338346992103": "Zoubeir Baya: Germany's created record 233698904973295141 is kept - user, 2026-12-17",
+  "2215844054585220655": "Bedi Mbenza: second record, the one with the FM24 career (703561) stays - user, 2026-12-18",
+  "353275243993398531": "Hamza Idriss: second record of Hamzah Idriss (811831, FM24) - user, 2026-12-18",
+  "87322137441246556": "Edgar Manucharyan: created twin of his real record, which stays - user, 2026-12-18",
+  "6445180163619951": "Jusuf Hatunic: second record, the newer one (108277, FM24) stays - user, 2026-12-18",
+  "2953766568924445736": "Shigetatsu Matsunaga: kept in Japan (more work) - user, 2026-12-18",
+  "3865473592059077087": "Yura Movsisyan: kept in Denmark (more work) - user, 2026-12-18"
+ },
+ "fill": {
+  "1791705116298354219": {
+   "why": "Abel Muteji: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 55
+  },
+  "938524852383817162": {
+   "why": "Ahmed Al-Ahwal: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 28
+  },
+  "3865473699433259512": {
+   "why": "Aleksandre Chivadze: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 770
+  },
+  "3865473763857768967": {
+   "why": "Arminas Narbekovas: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 779
+  },
+  "3865474055915545163": {
+   "why": "Brima Bangura: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 43
+  },
+  "3865473970016199223": {
+   "why": "Damiano Vannucci: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 792
+  },
+  "3865473914181624362": {
+   "why": "Daniel Kaufmann: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 778
+  },
+  "2238723487020252489": {
+   "why": "Jon Roi Jacobsen: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 767
+  },
+  "3865474017260839490": {
+   "why": "Karolis Chvedukas: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 779
+  },
+  "720091714796813657": {
+   "why": "Marcel Bossi: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 780
+  },
+  "3865473927066526253": {
+   "why": "Martin Buchel: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 778
+  },
+  "3865473939951428144": {
+   "why": "Mathias Christen: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 778
+  },
+  "3865474081685348945": {
+   "why": "Milton Melgar: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 1650
+  },
+  "3865473695138292215": {
+   "why": "Otari Gabeliya: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 770
+  },
+  "3865473583469142493": {
+   "why": "Perlat Musta: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 752
+  },
+  "3865473755267834373": {
+   "why": "Preiksaitis: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 779,
+   "first": "Aidas"
+  },
+  "3865474120340054618": {
+   "why": "Raul Toro Julio: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 1652
+  },
+  "3865473879821885986": {
+   "why": "Risto Kallaste: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 766
+  },
+  "3865473961426264629": {
+   "why": "Stasys Baranauskas: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 779
+  },
+  "1792146707571178865": {
+   "why": "Tony Nicholl: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 782
+  },
+  "3865473690843324918": {
+   "why": "Urmas Kirs: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 766
+  },
+  "4127407214895209900": {
+   "why": "Varmah Kpoto: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "nation": 27
+  },
+  "3793887160141773849": {
+   "why": "Gabriel Badilla: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "position": "Pdce"
+  },
+  "3865474077390381648": {
+   "why": "Lorgio Alvarez: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "position": "Pdls"
+  },
+  "296375622783791119": {
+   "why": "David Hasler: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "position": "Pace"
+  },
+  "51601605416932195": {
+   "why": "William Njobvu: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "position": "Pamc"
+  },
+  "3865473854052082204": {
+   "why": "Anton Shokh: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "second": "Shokh"
+  },
+  "3865473746677899779": {
+   "why": "Andrejus Tereskinas: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "first": "Andrejus"
+  },
+  "3865473759562801670": {
+   "why": "Raimondas Zutautas: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
+   "first": "Raimondas"
+  },
+  "3865473587764109790": {
+   "why": "Artak Aleksanyan: no name in the file (row read 31/8/2017) - user, 2026-12-18",
+   "first": "Artak",
+   "second": "Aleksanyan"
+  }
  }
 }
