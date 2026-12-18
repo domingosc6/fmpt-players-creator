@@ -90,6 +90,8 @@ def main():
     ap.add_argument("country")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    import writer_lock
+    writer_lock.hold('fm27_fill')
     wanted = F.decisions(a.country).get("fill", {})
     path = paths.fm27_file(a.country)
     tree = ET.parse(path)

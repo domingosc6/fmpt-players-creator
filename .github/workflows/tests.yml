@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2   # the id ledger is compared with the commit before (test_repo_hygiene)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"

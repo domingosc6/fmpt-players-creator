@@ -1,0 +1,6 @@
+#!/bin/sh
+# Refuses a commit message with emojis (CLAUDE.md §2: plain prose, no emojis).
+# Install: cp scripts/commit-msg .git/hooks/commit-msg   (core.hooksPath is .git/hooks)
+cd "$(git rev-parse --show-toplevel)" || exit 1
+if command -v py >/dev/null 2>&1; then PY="py"; else PY="python3"; fi
+$PY -X utf8 scripts/commit_msg_check.py "$1"

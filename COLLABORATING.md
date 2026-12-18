@@ -72,11 +72,21 @@ The repository is public, and so is the email on every commit. GitHub's private
 address (Settings, Emails, ends in `@users.noreply.github.com`) avoids showing
 your real one.
 
-### 5. Install the pre-commit tests
+### 5. Install the git hooks
+
+The tests before every commit, and a check that a commit message has no emojis:
 
 ```powershell
 Copy-Item scripts/pre-commit .git/hooks/pre-commit
 ```
+
+```powershell
+Copy-Item scripts/commit-msg .git/hooks/commit-msg
+```
+
+Claude Code also runs the project's own hooks (`.claude/settings.json`): they stop
+or ask before the risky actions listed in `CLAUDE.md`, "Hard rules and what enforces
+them". When one stops Claude, that is the rule working.
 
 ### 6. Copy the data
 

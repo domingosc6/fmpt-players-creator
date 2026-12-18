@@ -163,6 +163,8 @@ def main():
     ap.add_argument("--kept-elsewhere", action="store_true", help="drop small changes on legends another file keeps")
     ap.add_argument("--skip", default=[], type=lambda v: v.split(","), help="record ids to leave alone (--kept-elsewhere)")
     a = ap.parse_args()
+    import writer_lock
+    writer_lock.hold('fm27_delete_later')
     if a.kept_elsewhere:
         return apply_kept_elsewhere(a.countries, a.dry_run, a.skip)
     if a.decisions:

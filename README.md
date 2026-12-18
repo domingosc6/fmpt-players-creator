@@ -461,7 +461,19 @@ py -X utf8 -m pytest                              # everything, a few minutes
 
 The rules layer runs before every commit (`cp scripts/pre-commit .git/hooks/pre-commit`
 once per clone) and on GitHub for every push (`.github/workflows/tests.yml`). Run the
-`slow` layer after a country run, never while a writer is still running.
+`slow` layer after a country run, never while a writer is still running: the writers
+hold `work/.writer.lock` (`scripts/writer_lock.py`), a second writer stops at once, and
+the slow tests skip while the lock is held. `scripts/commit-msg` refuses emojis in a
+commit message (`cp scripts/commit-msg .git/hooks/commit-msg`).
+
+`tests/test_repo_hygiene.py` keeps the public repository clean: no spreadsheet or
+Drive ids, no emails but GitHub noreply addresses, no FM data or `work/` files, and a
+`creator/ids.json` that only ever grows. `tests/test_guards.py` covers the guards.
+
+Claude Code sessions in this folder also run `.claude/hooks/guard.py` (wired in
+`.claude/settings.json`): it refuses or asks before the actions `CLAUDE.md` lists under
+"Hard rules and what enforces them", and runs the rules tests after every edit to a
+script.
 
 Fixtures are built in code by `tests/xmlkit.py` (`Changes().row(...)` writes a grid row
 the way the editor does: an insert, then one cell at a time), so no FM data is in the

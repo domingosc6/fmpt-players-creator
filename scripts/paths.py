@@ -19,6 +19,14 @@ def fm26_dir():
     return os.environ.get("FM26_FILES_DIR") or os.path.join(os.path.dirname(ROOT), "fm_26_xml_files")
 
 
+def refuse_old(path):
+    """Stop a script given a file inside the FM27 old/ folder: those are the unfixed
+    copies, never written (CLAUDE.md §0)."""
+    old = os.path.normcase(os.path.join(os.path.abspath(fm27_dir()), "old")) + os.sep
+    if os.path.normcase(os.path.abspath(path)).startswith(old):
+        raise SystemExit("refusing %s: the files in old/ are the unfixed copies and are never written" % path)
+
+
 def fm27_file(country):
     return os.path.join(fm27_dir(), "FMPT Legends - %s - target2026.xml" % country)
 

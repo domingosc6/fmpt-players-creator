@@ -1,0 +1,65 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(scripts/archive/**)",
+      "Edit(creator/ids.json)",
+      "Edit(legends/fm27_status.csv)",
+      "Edit(legends/players_index.csv)",
+      "WebFetch(domain:wikidata.org)",
+      "WebFetch(domain:www.wikidata.org)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(git push *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/run.sh\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Edit|Write|MultiEdit|NotebookEdit|WebFetch|mcp__.*__update_spreadsheet|mcp__.*__batch_update|mcp__.*__navigate",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/run.sh\"",
+            "timeout": 40
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/run.sh\"",
+            "timeout": 180,
+            "statusMessage": "Running the rules tests"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/run.sh\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

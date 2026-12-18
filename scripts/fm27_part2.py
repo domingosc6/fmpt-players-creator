@@ -14,6 +14,9 @@ retired, or sent to his youth club as a youth player.
     py scripts/fm27_part2.py written Spain           # mark the plan as written
     py scripts/fm27_part2.py parked [Spain]          # players our files parked at Arcozelo / Unknown Club (Portugal)
 
+`plan` and `xml` refuse to run without --rerun: Part 2 is written for every
+country and the plans carry fixes made by hand (CLAUDE.md §5i).
+
 `plan` writes work/part2/<Country>/dry.json (every player and his case),
 plan.json (what the write steps do) and plan.txt (the same, to read). It needs
 Part 1 first: work/<country>_membership.json (fm27_fix) and the squad-sheet
@@ -1332,7 +1335,15 @@ def main():
             p.add_argument("--only", help="club DBIDs, comma-separated")
         if name in ("xml", "youth", "pfs", "written"):
             p.add_argument("--plan", help="default work/part2/<Country>/plan.json")
+        if name in ("plan", "xml"):
+            p.add_argument("--rerun", action="store_true",
+                           help="run it although Part 2 is written for every country (Domingos' call)")
     a = ap.parse_args()
+    if a.cmd in ("plan", "xml") and not a.rerun:
+        sys.exit("Part 2 is written for every country (2026-12-15) and the plans carry hand fixes: "
+                 "`%s` is not run again. If Domingos decided a rerun, add --rerun." % a.cmd)
+    import writer_lock
+    writer_lock.hold("fm27_part2 " + a.cmd)
     a.fn(a)
 
 

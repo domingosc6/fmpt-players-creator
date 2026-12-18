@@ -688,6 +688,8 @@ def main(argv=None):
     ap.add_argument("--out", help="write a copy here; the country file and the statuses stay untouched")
     ap.add_argument("--only", type=lambda v: set(v.split(",")), help="these record ids alone (with --out or --dry-run)")
     a = ap.parse_args(argv)
+    import writer_lock
+    writer_lock.hold('fm27_repair')
     if a.only and not (a.out or a.dry_run):
         ap.error("--only needs --out or --dry-run: a partial repair of the country file would mark it done")
     trial = bool(a.dry_run or a.out)

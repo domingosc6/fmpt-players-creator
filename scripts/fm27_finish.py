@@ -153,6 +153,8 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--only", type=lambda v: set(v.split(",")))
     a = ap.parse_args(argv)
+    import writer_lock
+    writer_lock.hold('fm27_finish')
     country = a.country
     lc = country.lower()
     path = paths.fm27_file(country)

@@ -313,4 +313,6 @@ def main():
           "no team", sum(1 for r in rows if not r["team"]), "no country", sum(1 for r in rows if not r["country"]))
 
 
+import writer_lock  # noqa: E402
+writer_lock.hold("fm27_comparativo_append")
 main()

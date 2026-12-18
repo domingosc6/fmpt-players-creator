@@ -24,3 +24,16 @@ def need(path):
     if not os.path.exists(path):
         pytest.skip("not on this machine: %s" % os.path.basename(path))
     return path
+
+
+def pytest_collection_modifyitems(config, items):
+    """The slow layer reads whole country files: never while a writer is running
+    (CLAUDE.md §2). The writers hold work/.writer.lock (scripts/writer_lock.py)."""
+    import writer_lock
+    other = writer_lock.holder()
+    if not other:
+        return
+    why = pytest.mark.skip(reason="a writer is running: %s (pid %s)" % (other.get("name"), other.get("pid")))
+    for item in items:
+        if "slow" in item.keywords:
+            item.add_marker(why)

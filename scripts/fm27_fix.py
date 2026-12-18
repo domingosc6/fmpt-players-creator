@@ -1753,6 +1753,9 @@ def main(argv=None):
     ap.add_argument("--future-spells", type=lambda v: {norm_name(x) for x in v.split(",")},
                     help="only move these players' future club spells (comma-separated names); default all")
     a = ap.parse_args(argv)
+    paths.refuse_old(a.file)
+    import writer_lock
+    writer_lock.hold('fm27_fix')
     path = a.file
     country = re.sub(r"^FMPT Legends - (.*) - target\d+.*$", r"\1", os.path.basename(path)[:-4])
     rng = random.Random(zlib.crc32(country.encode()) ^ 20261113)

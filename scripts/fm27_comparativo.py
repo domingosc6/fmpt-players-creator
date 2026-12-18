@@ -164,4 +164,6 @@ def main(country):
 
 
 if __name__ == "__main__":
+    import writer_lock
+    writer_lock.hold("fm27_comparativo")
     main(sys.argv[1])

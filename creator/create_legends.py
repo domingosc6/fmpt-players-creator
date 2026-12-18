@@ -265,6 +265,8 @@ def main():
     ap.add_argument("--target-season", type=int, default=2025,
                     help="season the legends are moved to (2025 = 2025/26, FM26)")
     a = ap.parse_args()
+    import writer_lock
+    writer_lock.hold('the creator')
 
     # one folder per sheet, or every sheet's files pile up together in out/
     a.out_dir = a.out_dir or os.path.join(HERE, "out", os.path.splitext(os.path.basename(a.csv_path))[0])

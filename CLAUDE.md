@@ -175,6 +175,45 @@ record preserved for future editions. Report any person with a `PErt` addition.
 - DBIDs are **not** names — never claim a club/nation name from an ID; it comes
   from a user mapping or is labelled inference.
 
+### Hard rules and what enforces them
+
+These rules are checked by the machine as well as written here. A block or a
+question from one of them is the rule working: say which rule stopped you, and
+never look for a way round it. Hooks live in `.claude/hooks/guard.py` (wired in
+`.claude/settings.json`); the tests run in the pre-commit hook and in CI.
+
+- Never skip the pre-commit tests with `--no-verify` (hook).
+- Commit or push only when the user asked (asks first: permission rule and hook).
+- Commit as the person at the keyboard, and never set Domingos' identity on someone
+  else's machine (session-start hook shows the identity; changing it asks first).
+- On Domingos' machines `gh` runs as `env -u GITHUB_TOKEN gh` (hook).
+- Nothing private in git: no spreadsheet or Drive ids, emails, FM data or `work/`
+  files (`tests/test_repo_hygiene.py`).
+- `creator/ids.json` only grows and is never edited by hand; `legends/fm27_status.csv`
+  and `legends/players_index.csv` are generated and never edited by hand (permission
+  deny rules; the ledger test in `tests/test_repo_hygiene.py`).
+- Pull before a run that can mint ids, and push `creator/ids.json` right after (hook
+  asks when behind `origin`; the stop hook warns when the ledger is not pushed).
+- Never write into `FM 27 converted files/old` (hook; `paths.refuse_old` in `fm27_fix`).
+- Never edit the frozen converters in `scripts/archive/` (permission deny rule).
+- One writer of the shared state at a time, and no slow tests while one runs (each
+  writer takes `scripts/writer_lock.py`; the slow tests skip while it is held).
+- Never rerun `fm27_part2.py plan` or `xml` (the script refuses without `--rerun`,
+  and the hook asks).
+- Never rerun `fm27_fix.py`, `fm27_purple.py` or `fm27_finish.py` on a country unless
+  asked (hook asks).
+- Always ask before `--shift-staff` (hook asks).
+- Never send a basic filter with `sortSpecs`, and never copy-paste into the
+  Comparativo Staff tab (hook; the Staff tab id is in `work/claude_guards.json`).
+- Never check players on Wikidata (permission deny rule and hook).
+- Browser work goes through Claude in Chrome, never the built-in pane (deny rule in
+  `.claude/settings.local.json`, Domingos' machines).
+- Run the rules tests after changing a script, and report a failing test instead of
+  relaxing it (hook runs them after every edit under `scripts/`, `creator/`, `tests/`).
+- No emojis in commit messages (`scripts/commit-msg` hook).
+- No hardcoded Steam path or Homebrew Python outside `creator/fm26_install.py`
+  (`tests/test_repo_hygiene.py`).
+
 ## 3. The converter — `scripts/convert_edition.py`
 
 Frozen copies live in `scripts/archive/` (on disk, not in git); the latest is

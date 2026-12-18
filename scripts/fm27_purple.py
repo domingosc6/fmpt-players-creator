@@ -16,8 +16,9 @@ Usage: py -X utf8 scripts/fm27_purple.py Spain [--no-creator | --only <uid>,<uid
 import csv, json, os, re, shutil, subprocess, sys, xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts")); sys.path.insert(0, os.path.join(ROOT, "creator"))
-import paths
+import paths, writer_lock
 country = sys.argv[1]; c = country.lower()
+writer_lock.hold("fm27_purple")
 FIXED = paths.fm27_file(country)
 WD = os.path.join(ROOT, "work", "purple"); os.makedirs(WD, exist_ok=True)
 PRE, STAMP = os.path.join(WD, "%s_prepurple.xml" % c), os.path.join(WD, "%s.stamp" % c)
