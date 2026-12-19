@@ -143,8 +143,23 @@ The Players tab is edited by others too (owner and other writers): on 2026-12-18
 rows deleted or emptied (9 rows keep only the name). Not ours, left as found; always re-read the tab and match by
 content, never by yesterday's row numbers. `work/players_now_20261217.json` is the copy from before that.
 
-Next: Comparativo rows for the other 26 (Netherlands next), from the repaired files, and the statuses of the 68
-removed ones for Spain, Italy and England.
+Done 2026-12-19: the rows of legends the repairs removed now read "dropped" (7 rows: Coleing 4487, Scoular 4584,
+Lupatelli 4582, Alonso Alvarez 4579, Vila 4539, Herrera 4577, Sergio Fernandez Gonzalez 4580; the other removed legends
+had no row), and Mascarell's row 4550 is England's (Real Madrid, CA 85), read back with 0 differences.
+Next (planned 2026-12-19, to run on 2026-12-20 - the user said not to start it before): the creator on the
+players-for-script rows. Sheet downloaded 2026-12-19 to `work/pfs2/` (xlsx + one CSV per tab, `pfs_to_csv.py`):
+4,281 rows on 103 tabs. User's decisions:
+- Run ONLY the rows with a negative PA (the players going to a youth team): 4,068 of the 4,232 Part 2 rows.
+  Not run: 135 with a positive PA, 29 with a blank PA (Argentina: Vidalle, Ojeda, Pontiroli...).
+- Run them all with today's creator, the 1,071 that passed on 2026-12-08/09 included: those runs predate
+  the youth-tick rule (no youth tick on a season at 19+). The old `creator/out/fm27*` outputs are superseded.
+- Leave out the Livorno and Salamanca tabs (49 rows, no CA/PA; not Part 2).
+- The changes go INTO the FM27 country file whose Part 2 put the player on the sheet
+  (`work/part2/<Country>/pfs.json` maps file -> tab rows), after a backup, so each country stays one file.
+  Ids can be minted (49 create rows): pull before, push `creator/ids.json` after.
+Also seen: Fullkrug is on the Alemanha tab twice (same row); 22 rows failed in December (missing source, a
+crash on a None) - expect some again. About 1.5-2 hours in the background with FMPT_QUIET=1.
+The Staff tab later.
 
 The Staff tab was not redone for Spain, Italy or England.
 
