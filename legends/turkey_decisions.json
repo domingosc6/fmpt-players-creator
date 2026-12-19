@@ -9,5 +9,12 @@
   "9059305800085348": "Mariano (the record before it was recreated): kept in two files, Spain's is the one (newest work, then most changes) - user, 2026-12-17",
   "51694329465907128": "Ogenyi Onazi: kept in two files with as many changes, Denmark's has the fuller career - user, 2026-12-17",
   "1594690645695708578": "Kaies Ghodhbane: kept in Other Nations (newer work) - user, 2026-12-18"
+ },
+ "fill": {
+  "3386870628671454212": {"why": "Bekir İrtegün: position missing in the file, from the Turquia squad sheet (DC at Fenerbahçe) - approved by the user, 2026-12-19", "position": "Pdce"},
+  "3865475383060439936": {"why": "Cüneyt Tanman: nationality missing in the file, from the Turquia squad sheet (TUR at Galatasaray) - approved by the user, 2026-12-19", "nation": 799},
+  "518724675295175": {"why": "Radoslav Batak: nationality missing in the file, from the Turquia squad sheet (Montenegro at Osmanlıspor) - approved by the user, 2026-12-19", "nation": 62002127},
+  "3172565792259210374": {"why": "Sergen Yalçin: nationality missing in the file, from the Turquia squad sheet (TUR at Besiktas) - approved by the user, 2026-12-19", "nation": 799},
+  "15464858681536821": {"why": "Gintaras Staučė: position missing in the file, from the Turquia squad sheet (GR at Karsiyaka) - approved by the user, 2026-12-19", "position": "Pgoa"}
  }
 }

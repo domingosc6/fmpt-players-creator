@@ -1,0 +1,16 @@
+{
+ "fill": {
+  "2446878252387171336": {
+   "why": "Jerzy Dudek: position missing in the file, from the Polónia squad sheet (GR at Concordia Knurów) - approved by the user, 2026-12-19",
+   "position": "Pgoa"
+  },
+  "24775926874637715": {
+   "why": "Marko Vešović: nationality missing in the file, from the Croácia squad sheet (MNE at NK Rijeka) - approved by the user, 2026-12-19",
+   "nation": 62002127
+  },
+  "3865476405262656622": {
+   "why": "Žvirgždauskas: position missing in the file, from the Polónia squad sheet (DC at Polonia Warsaw) - approved by the user, 2026-12-19",
+   "position": "Pdce"
+  }
+ }
+}

@@ -21,7 +21,11 @@
   }
  },
  "remove": {
+  "2815429413236800625": "Svatopluk Pluskal: twice in the file, the FM24 record is the one (newer) - user, 2026-12-19",
   "3865476345133114464": "Jozef Chovanec: kept in two files, Slovakia's is the one (newest work, then most changes) - user, 2026-12-17",
   "570732434294548": "Jozef Chovanec (the record before it was recreated): kept in two files, Slovakia's is the one (newest work, then most changes) - user, 2026-12-17"
+ },
+ "fill": {
+  "1176272311702682632": {"why": "Július Bielik: position missing in the file, from the Chéquia squad sheet (DC at Sparta Praga) - approved by the user, 2026-12-19", "position": "Pdce"}
  }
 }

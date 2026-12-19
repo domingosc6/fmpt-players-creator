@@ -23,5 +23,15 @@
    "dob": "7/10/2001",
    "why": "Kristján Örn Sigurðsson: his record had no career years, so no conversion ever moved it; birth date moved with the rebuilt career - 2026-12-17"
   }
+ },
+ "remove": {
+  "1385110208884555175": "Alo Bärengrub: twice in the file, the real record is kept over the created one - user, 2026-12-19",
+  "2802770778815888405": "Einar Gundersen: twice in the file, the FM24 record is the one (newer) - user, 2026-12-19",
+  "3922702433463729169": "Roald Jensen: kept in two files, Scotland's is the one (newest work) - user, 2026-12-19"
+ },
+ "fill": {
+  "3905649523512999043": {"why": "Claus Eftevaag: position missing in the file, from the Noruega squad sheet (DD at Start) - approved by the user, 2026-12-19", "position": "Pdrs"},
+  "52647709126626": {"why": "Roar Strand: position missing in the file, from the Noruega squad sheet (Mdef at Rosenborg) - approved by the user, 2026-12-19", "position": "Pdmc"},
+  "3865475949996123140": {"why": "Ríkharður Daðason: nationality missing in the file, from the Noruega squad sheet (ISL at Viking) - approved by the user, 2026-12-19", "nation": 774}
  }
 }

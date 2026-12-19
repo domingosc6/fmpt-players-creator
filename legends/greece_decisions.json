@@ -1,0 +1,10 @@
+{
+ "remove": {
+  "1290599045427526769": "Michalis Kapsis: twice in the file, the FM24 record is the one (newer) - user, 2026-12-19"
+ },
+ "fill": {
+  "3865475520499393440": {"why": "Antonis Antoniadis: nationality missing in the file, from the Grécia squad sheet (GRE at Panathinaikos) - approved by the user, 2026-12-19", "nation": 772},
+  "3865475572039001004": {"why": "Antonis Minou: nationality missing in the file, from the Grécia squad sheet (GRE at AEK) - approved by the user, 2026-12-19", "nation": 772},
+  "3865475580628935598": {"why": "Thodoris Zagorakis: nationality missing in the file, from the Grécia squad sheet (GRE at AEK) - approved by the user, 2026-12-19", "nation": 772}
+ }
+}

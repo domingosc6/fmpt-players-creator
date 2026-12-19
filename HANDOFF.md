@@ -124,6 +124,17 @@ existing row was a Netherlands legend. Romario stays in the Netherlands (Brazil'
 Hofland and Brandts got D C, Jongbloed Netherlands, Vonk South Africa (`fill`), all from the squad sheet; Behich reads
 Melbourne Heart / Australia and Sainsbury's League China (sheet only). The grid is now 7,500 rows and the eight colour
 rules cover rows 2-7500. Staff (Co Adriaanse, Jacques Ruts) not in the Staff tab yet. 25 countries left.
+The last 25 countries are in the Comparativo (2026-12-19), written as one block: 2,183 new rows (6948-9130) and two
+existing rows claimed (Witsel 566, Bayindir 3745), read back with 0 differences. The Players tab now has every country.
+Settled with the user first: second copies out (`remove`) - Adriano and Luis
+Fabiano out of Brazil (Italy's and Spain's kept), Bernardello out of USA (Spain), Roald Jensen out of Norway (Scotland);
+same legend twice in one file: Starostin, Barengrub (real kept), Einar Gundersen, Krankl, Hao Haidong, Turkyilmaz,
+Kapsis, Pluskal, Djurovski (FM24 kept). Different people, all kept: Brazil's Pedrinho, the two Manuel Fernandes, the two
+Henning Jensens, the two Patsy Gallachers, Berezutskiy, Vujovic, the two Roberts. 46 positions/nationalities filled from
+the squad sheets (`fill`), 9 blank Leagues set to the club's country. Still blank: Shesternyov's position, Volgin's and
+Pedrinho's country, CA/PA of 8 legends with none in the file (Riquelme, Bonner, Dikan', Sergen, Sukru, Pavlovic, Gogh,
+Ogris' PA), 3 China free agents. Grid 9,500 rows, colour rules to 9500. Builder: `work/batch25/build_all.py`.
+Not done: the Staff tab for every country but Portugal.
 The Players tab is edited by others too (owner and other writers): on 2026-12-18 it had been sorted by CA and 22
 rows deleted or emptied (9 rows keep only the name). Not ours, left as found; always re-read the tab and match by
 content, never by yesterday's row numbers. `work/players_now_20261217.json` is the copy from before that.

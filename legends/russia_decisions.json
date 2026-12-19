@@ -9,5 +9,12 @@
    "dob": "12/10/2003",
    "why": "Nikita Simonyan: a season ahead, joined his last club in 2027; career back a year and the birth date set to fit it - user, 2026-12-17"
   }
+ },
+ "remove": {
+  "2604544753771641877": "Andrey Starostin: twice in the file, the FM24 record is the one (newer) - user, 2026-12-19"
+ },
+ "fill": {
+  "24671078132983351": {"why": "Mitar Novaković: nationality missing in the file, from the Rússia squad sheet (MNE at Amkar Perm) - approved by the user, 2026-12-19", "nation": 62002127},
+  "3865475116772467522": {"why": "Vladislav Ignatjev: nationality missing in the file, from the Rússia squad sheet (RUS at Kuban Krasnodar) - approved by the user, 2026-12-19", "nation": 791}
  }
 }

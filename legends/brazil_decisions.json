@@ -35,10 +35,17 @@
   }
  },
  "remove": {
+  "3865475267096322917": "Adriano: kept in two files, Italy's is the one (newest work, then most changes) - user, 2026-12-19",
+  "3865475301456061293": "Luís Fabiano: kept in two files, Spain's is the one (newest work, then most changes) - user, 2026-12-19",
   "1787763345553259455": "Romário: kept in two files, the Netherlands' is the one (newest work, then most changes) - user, 2026-12-19",
   "3865473531929534929": "Fredy Guarín: kept in two files, Italy's is the one (newest work, then most changes) - user, 2026-12-17",
   "22600908190796648": "Fredy Guarín (the record before it was recreated): kept in two files, Italy's is the one (newest work, then most changes) - user, 2026-12-17",
   "3865474897729135375": "Ricardo Gomes: kept in two files, France's is the one (newest work, then most changes) - user, 2026-12-17",
   "1720778647543050": "Ricardo Gomes (the record before it was recreated): kept in two files, France's is the one (newest work, then most changes) - user, 2026-12-17"
+ },
+ "fill": {
+  "781395213323386310": {"why": "Carlos Alberto Torres: nationality missing in the file, from the Brasil squad sheet (BRA at Santos) - approved by the user, 2026-12-19", "nation": 1651},
+  "1950869238334520433": {"why": "Domingos da Guia: position missing in the file, from the Brasil squad sheet (DC/MDef at Flamengo) - approved by the user, 2026-12-19", "position": "Pdce"},
+  "3865475344405734263": {"why": "Kléber Pereira: nationality missing in the file, from the Brasil squad sheet (BRA at Athletico Paranaense) - approved by the user, 2026-12-19", "nation": 1651}
  }
 }

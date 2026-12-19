@@ -14,5 +14,11 @@
    "dob": "29/11/2007",
    "why": "John Mensah: his record had no career years, so no conversion ever moved it; birth date moved with the rebuilt career - 2026-12-17"
   }
+ },
+ "remove": {
+  "958816713136577625": "Kubilay Türkyılmaz: twice in the file, the other record is the one (more changes) - user, 2026-12-19"
+ },
+ "fill": {
+  "3865476289298539603": {"why": "Marco Streller: nationality missing in the file, from the Suíça squad sheet (SWI at FC Basel) - approved by the user, 2026-12-19", "nation": 798}
  }
 }

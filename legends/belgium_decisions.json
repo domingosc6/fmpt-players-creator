@@ -15,5 +15,10 @@
  },
  "remove": {
   "77540094039521870": "Michy Batshuayi: kept in two files, England's is the one (newest work, then most changes) - user, 2026-12-17"
+ },
+ "fill": {
+  "77760318487675545": {"why": "Edon Zhegrova: nationality missing in the file, from the Bélgica squad sheet (Kosovo at KRC Genk) - approved by the user, 2026-12-19", "nation": 217945},
+  "32560821388422629": {"why": "Zlatan Ljubijankič: position missing in the file, from the Bélgica squad sheet (PL at KAA Gent) - approved by the user, 2026-12-19", "position": "Pace"},
+  "266525707443823544": {"why": "Žarko Tomašević: nationality missing in the file, from the Bélgica squad sheet (MNE at KV Kortrijk) - approved by the user, 2026-12-19", "nation": 62002127}
  }
 }

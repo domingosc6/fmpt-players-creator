@@ -9,5 +9,13 @@
    "dob": false,
    "why": "Miroslav Pavlovic: a season ahead, joined his last club in 2027; the birth date is already behind the career, so only the career moves - 2026-12-17"
   }
+ },
+ "remove": {
+  "3865476130384749614": "Milko Djurovski: twice in the file, the FM24 record is the one - user, 2026-12-19"
+ },
+ "fill": {
+  "1732083001468754": {"why": "Damir Čakar: nationality missing in the file, from the Sérvia squad sheet (MNE at Borac Cacak) - approved by the user, 2026-12-19", "nation": 62002127},
+  "568688029861176": {"why": "Milan Jovanović: nationality missing in the file, from the Sérvia squad sheet (MNE at Radnicki Nis) - approved by the user, 2026-12-19", "nation": 62002127},
+  "266519600000327210": {"why": "Slobodan Marović: nationality missing in the file, from the Sérvia squad sheet (MNE at Red Star Belgrade) - approved by the user, 2026-12-19", "nation": 62002127}
  }
 }

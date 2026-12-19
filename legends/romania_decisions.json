@@ -3,5 +3,9 @@
  "remove": {
   "3865471350086148053": "Fernando Varela: kept in two files, Portugal's is the one (newest work, then most changes) - user, 2026-12-17",
   "236247025518596459": "Fernando Varela (the record before it was recreated): kept in two files, Portugal's is the one (newest work, then most changes) - user, 2026-12-17"
+ },
+ "fill": {
+  "803381253904169910": {"why": "Alexandru Apolzan: position missing in the file, from the Roménia squad sheet (DC at Steaua Bucuresti) - approved by the user, 2026-12-19", "position": "Pdce"},
+  "24690250866997159": {"why": "Vladimir Božović: nationality missing in the file, from the Roménia squad sheet (MNE at Rapid Bucuresti) - approved by the user, 2026-12-19", "nation": 62002127}
  }
 }

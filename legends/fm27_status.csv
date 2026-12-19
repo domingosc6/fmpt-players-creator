@@ -114,7 +114,7 @@ Austria,3952288564790328431,,Friedrich Koncilia,created,player,green,the squad s
 Austria,658555953115462577,,Gerhard Hanappi,created,player,green,
 Austria,542570333728119,126327,Goce Sedloski,real,player,purple,profile from FM18 - redo by hand
 Austria,3865475773902463963,5602750,György Garics,recreated,player,purple,"recreated as new player 3865475773902463963 (already missing in FM26); from FM17: height 183, nationality, birth city, personality, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM19 - redo by hand"
-Austria,3865475748132660181,128735,Hans Krankl,recreated,player,purple,"recreated as new player 3865475748132660181; from FM26: nationality, birth city, personality, skin tone, 2 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM16 - redo by hand; not in the squad sheet - club left as FM27 has it; no club in the file; set to Sportklub Rapid, where the squad sheets list him (Áustria / Bundesliga - Atual: Hans Krankl), FM27 had no club"
+Austria,3865475748132660181,128735,Hans Krankl,recreated,player,dropped,"Hans Krankl: twice in the file, the FM21 record is the one (newer, career) - user, 2026-12-19"
 Austria,24054097490834707,5600531,Hans-Peter Berger,real,player,purple,born 28/9/2002: FM26's date moved by the career's +21; profile from FM19 - redo by hand; club set to Sportvereinigung Ried (his open club spell)
 Austria,43267500549978,10074,Harald Cerny,real,player,purple,profile from FM19 - redo by hand
 Austria,66387309509729,15457,Heimo Pfeifenberger,real,player,purple,profile from FM19 - redo by hand
@@ -330,7 +330,7 @@ Belgium,266525707443823544,62055352,Žarko Tomašević,real,player,green,born 22
 Brazil,2594096077593017485,,Ademir Alcântara,created,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 Brazil,3674897792740523021,,Ademir de Guia,created,player,green,the squad sheet spells him Ademir da Guia
 Brazil,556301139890716089,,Ademir Marques de Menezes,created,player,green,
-Brazil,3865475267096322917,2001403,Adriano,recreated,player,purple,"recreated as new player 3865475267096322917 (already missing in FM26); from FM17: height 190, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM15 - redo by hand; PA 165 -> -85"
+Brazil,3865475267096322917,2001403,Adriano,recreated,player,dropped,"Adriano: kept in two files, Italy's is the one (newest work, then most changes) - user, 2026-12-19"
 Brazil,81830916693080265,19052745,Alan Ruschel,real,player,yellow,"club set to Sport Club Internacional (his open club spell); club set to Associação Chapecoense de Futebol, where his own country's squad sheet lists him (Brasil / Brasileirão Série A - Atual: Alan Ruschel); the file had Sport Club Internacional"
 Brazil,4146035011009228,965324,Alejandro Martinuccio,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 Brazil,3720365501946952850,,Alessandro Lori Nunes,created,player,orange,the squad sheets list him at another club (Brasil / Brasileirão Série A - Atual: Alessandro at Athletico Paranaense) - kept until you decide
@@ -431,7 +431,7 @@ Brazil,82676535624317407,19249631,Lucas Veríssimo,real,player,green,"empty care
 Brazil,82474118110577094,19202502,Luciano,real,player,green,club set to Atlético Clube Goianiense SAF (his open club spell)
 Brazil,2235423075320896622,,Luiz Carlos Ferreira,created,player,green,"the squad sheet spells him Luiz Carlos ""Luizinho"""
 Brazil,3960297428961885207,,Luís Edmundo Pereira,created,player,green,
-Brazil,3865475301456061293,6900134,Luís Fabiano,recreated,player,purple,"recreated as new player 3865475301456061293 (already missing in FM26); from FM24: nationality, birth city, personality, ethnicity, skin tone, 2 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM16 - redo by hand"
+Brazil,3865475301456061293,6900134,Luís Fabiano,recreated,player,dropped,"Luís Fabiano: kept in two files, Spain's is the one (newest work, then most changes) - user, 2026-12-19"
 Brazil,276685410965414905,,"Manuel Francisco ""Mané"" dos Santos",created,player,green,
 Brazil,2414630972208872590,,Marcelo Pereira Surcin,created,player,orange,"career reads season 2025, not 2026"
 Brazil,4211539886147542131,,Marcos Roberto Silveira Reis,created,player,green,
@@ -540,7 +540,7 @@ China,116071426776915545,27024985,Eddi Gomes,real,player,orange,club set to Hena
 China,3865476486867035265,4000905,Fan Zhiyi,recreated,player,dropped,removed by the 2026-12-15 repair: no attributes in the file or in any FM
 China,3865476482572067968,2000095715,Fang Zhiyi,recreated,player,purple,"recreated as new player 3865476482572067968 (already missing in FM26); from FM24: home-grown 0 club(s), 1 nation(s), nationality, personality, ethnicity; hair colour, hair length and preferred moves not copied yet; his move opened on 1/7/2027: career read a year late, moved into 2026/2027; profile from FM21 - redo by hand; the squad sheet spells him Fan Zhiyi"
 China,1418640567592861061,,Hao Haidong,created,player,green,
-China,3865476469687166077,128073,Hao Haidong,recreated,player,purple,"recreated as new player 3865476469687166077 (already missing in FM26); hair colour, hair length and preferred moves not copied yet; profile from FM20 - redo by hand"
+China,3865476469687166077,128073,Hao Haidong,recreated,player,dropped,"Hao Haidong: twice in the file, the other record is the one (more changes) - user, 2026-12-19"
 China,24169365823151593,5627369,Hao Junmin,real,player,blue,"staff in FM27: made a player first, retirements cleared, 32 attribute(s) and positions from FM24; from FM26: height 181 (FM24); body type not copied yet; profile from FM21, its empty attributes filled from FM24 - check it; club set to Shandong Taishan (his open club spell)"
 China,34941382021135745,,Jia Xiuquan,created,player,orange,the squad sheets list him at another club (Avulsos - Ásia e Oceânia / Jogadores livres: Jia Xiuquan at ) - kept until you decide
 China,679710393711771007,,Jiang Jin,created,player,green,
@@ -716,7 +716,7 @@ Czech,266878337143809135,62137455,Srđan Plavšić,real,player,green,
 Czech,3865476353723049058,7560195,Stanislav Griga,recreated,player,purple,"recreated as new player 3865476353723049058; from FM26: body type, birth city, personality, skin tone, 4 language(s); hair colour, hair length and preferred moves not copied yet; reputations from CA 141; playing history could not be rebuilt - check it; profile from FM18 - redo by hand"
 Czech,571595722721245,133085,Stanislav Vlček,real,player,purple,profile from FM19 - redo by hand
 Czech,59008555693483,13739,Suchopárek,real,player,purple,profile from FM18 - redo by hand
-Czech,2815429413236800625,,Svatopluk Pluskal,created,player,green,
+Czech,2815429413236800625,,Svatopluk Pluskal,created,player,dropped,"Svatopluk Pluskal: twice in the file, the FM24 record is the one (newer) - user, 2026-12-19"
 Czech,4135307901640801311,,Svatopluk Pluskal,created,player,green,
 Czech,1009088587992038412,,Tomas Votava,created,player,green,
 Czech,1581118523183889414,,Tomás Repka,created,player,green,
@@ -3298,7 +3298,7 @@ Greece,399480397262175566,93011278,Mattias Johansson,real,player,purple,born 16/
 Greece,60907356440519403,14181099,Maximiliano Lovera,real,player,green,
 Greece,3865475602103772083,36034927,Michalis Bakakis,recreated,player,blue,"recreated as new player 3865475602103772083 (already missing in FM26); from FM24: height 175, home-grown 1 club(s), 1 nation(s), nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet"
 Greece,3790034574477261935,,Michalis Delavinias,created,player,green,
-Greece,1290599045427526769,,Michalis Kapsis,created,player,green,
+Greece,1290599045427526769,,Michalis Kapsis,created,player,dropped,"Michalis Kapsis: twice in the file, the FM24 record is the one (newer) - user, 2026-12-19"
 Greece,2387298642150718498,,Michalis Kapsis,created,player,green,
 Greece,8625453973546190,2008270,Michalis Kasapis,real,player,purple,profile from FM19 - redo by hand; club set to AEK Athens (his open club spell)
 Greece,188992040631442554,,Michalis Konstantinou,created,player,green,
@@ -4764,7 +4764,7 @@ Netherlands,158995085129997616,37018928,Zakaria Labyad,real,player,green,
 Netherlands,81644738450689909,19009397,Éric Botteghin,real,player,green,
 Netherlands,219225043623401476,51042308,Érick Gutiérrez,real,player,green,"empty career, birth date still in FM19's frame: moved +7 (born 15/6/2011)"
 Norway,3293750290527142,766886,Alexander Søderlund,real,player,green,
-Norway,1385110208884555175,,Alo Bärengrub,created,player,yellow,"no club in the file; set to FK Bodø/Glimt, where the squad sheets list him (Noruega / Eliteserien - Histórica: Alo Bärengrub), FM27 had no club"
+Norway,1385110208884555175,,Alo Bärengrub,created,player,dropped,"Alo Bärengrub: twice in the file, the real record is kept over the created one - user, 2026-12-19"
 Norway,22419772240012970,5220010,Alo Bärengrub,real,player,purple,profile from FM18 - redo by hand
 Norway,347199106515106834,,Arne Brustad,created,player,green,
 Norway,4257110266462501911,,Arni Gautur Arason,created,player,green,
@@ -4783,7 +4783,7 @@ Norway,3905649523512999043,,Claus Eftevaag,created,player,green,
 Norway,42318312777341,9853,Daniel Berg Hestad,real,player,purple,profile from FM19 - redo by hand; not in the squad sheet - club left as FM27 has it
 Norway,227878608157906531,53057123,Daniel Chima Chukwu,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 Norway,2456667900193963119,,Einar Gundersen,created,player,green,PA 142 -> -75
-Norway,2802770778815888405,,Einar Gundersen,created,player,green,PA 143 -> -75
+Norway,2802770778815888405,,Einar Gundersen,created,player,dropped,"Einar Gundersen: twice in the file, the FM24 record is the one (newer) - user, 2026-12-19"
 Norway,1349643751847001096,,Einar Jan Aas,created,player,green,
 Norway,3865475945701155843,5220157,Enar Jääger,recreated,player,purple,"recreated as new player 3865475945701155843 (already missing in FM26); from FM24: nationality, birth city, personality, skin tone, 3 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM21 - redo by hand"
 Norway,228229773274043845,53138885,Erik Botheim,real,player,green,"empty career, birth date still in FM19's frame: moved +7 (born 10/1/2011)"
@@ -4843,7 +4843,7 @@ Norway,3294493319869523,767059,Per-Egil Flo,real,player,purple,"staff in FM27: m
 Norway,48279727385577,11241,Petter Rudi,real,player,purple,profile from FM19 - redo by hand; not in the squad sheet - club left as FM27 has it; PA 127 -> -7
 Norway,727567788361956776,,Raio Piiroja,created,player,green,
 Norway,2516943110448774159,,Reidar Osvald Kvammen,created,player,green,
-Norway,3922702433463729169,,Roald Jensen,created,player,green,PA 153 -> -8
+Norway,3922702433463729169,,Roald Jensen,created,player,dropped,"Roald Jensen: kept in two files, Scotland's is the one (newest work) - user, 2026-12-19"
 Norway,1876214730975771658,,Roar Johansen,created,player,green,
 Norway,52647709126626,12258,Roar Strand,real,player,purple,"staff in FM27: made a player first, retirements cleared; body type not copied yet; born 2/2/1997: FM26's date moved by the career's +27; profile from FM19 - redo by hand"
 Norway,3865475984355861516,1638,Runar Berg,recreated,player,purple,"recreated as new player 3865475984355861516 (already missing in FM26); from FM17: nationality, birth city, personality, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM20 - redo by hand; the squad sheets list him at another club (Noruega / Eliteserien - Histórica: Runar Berg at Lillestrom) - kept until you decide"
@@ -8017,7 +8017,7 @@ Russia,2056443226705491,478803,Andrey Arshavin,real,player,purple,profile from F
 Russia,1318604980976516259,,Andrey Dikan',created,player,yellow,"no club in the file; set to PFC Kuban Krasnodar, where the squad sheets list him (Rússia / Russian Premier League: Andrey Dikan), FM27 had no club"
 Russia,3865475198376846165,482123,Andrey Karyaka,recreated,player,purple,"recreated as new player 3865475198376846165; from FM26: nationality, birth city, personality, skin tone, 2 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM19 - redo by hand"
 Russia,2319282698237672471,,Andrey Starostin,created,player,green,
-Russia,2604544753771641877,,Andrey Starostin,created,player,green,
+Russia,2604544753771641877,,Andrey Starostin,created,player,dropped,"Andrey Starostin: twice in the file, the FM24 record is the one (newer) - user, 2026-12-19"
 Russia,8653495815028303,2014799,Andrey Tikhonov,real,player,purple,profile from FM18 - redo by hand; the squad sheet spells him Andrei Tikhonov
 Russia,3865475138247304007,8077904,Anton Shunin,recreated,player,blue,"recreated as new player 3865475138247304007 (already missing in FM26); from FM24: height 194, home-grown 1 club(s), 1 nation(s), nationality, birth city, personality, skin tone; hair colour, hair length and preferred moves not copied yet; history from FM24's database, +15 (as his date of birth): 7 season(s); contract joined date set to 1/7/2019, the career's open spell; not in the squad sheet - club left as FM27 has it"
 Russia,249199766418052574,58021342,Anton Sosnin,real,player,green,"staff in FM27: made a player first, retirements cleared, 43 attribute(s) and positions from FM24; from FM26: height 178 (FM24); body type not copied yet"
@@ -8330,7 +8330,7 @@ Serbia,266600955270866984,62072872,Milan Jevtović,real,player,yellow,"club set 
 Serbia,568688029861176,132408,Milan Jovanović,real,player,purple,profile from FM18 - redo by hand
 Serbia,24736202722107762,5759346,Milan Smiljanić,real,player,green,club set to FK Partizan Beograd (his open club spell)
 Serbia,140122747391351922,,Milko Djurovski,created,player,green,
-Serbia,3865476130384749614,7583684,Milko Djurovski,recreated,player,purple,"recreated as new player 3865476130384749614 (already missing in FM26); from FM17: nationality, birth city, personality, skin tone; hair colour, hair length and preferred moves not copied yet; profile from FM18 - redo by hand"
+Serbia,3865476130384749614,7583684,Milko Djurovski,recreated,player,dropped,"Milko Djurovski: twice in the file, the FM24 record is the one - user, 2026-12-19"
 Serbia,846084481727380915,,Milos Sestic,created,player,green,
 Serbia,1275752816659037209,,Milovan Jaksic,created,player,green,
 Serbia,64526583647780502,15023766,Miloš Degenek,real,player,green,
@@ -9701,7 +9701,7 @@ Switzerland,24567565126158354,5720082,Jörg Stiel,real,player,purple,profile fro
 Switzerland,12104529720540165,,Karl Odermatt,created,player,green,
 Switzerland,98939154416500899,23036067,Kim Chang-Hyok,real,player,dropped,not in the Comparativo nor in any squad sheet at his club - every change dropped
 Switzerland,3785634775619501060,,Kubilay Türkyılmaz,created,player,green,
-Switzerland,958816713136577625,,Kubilay Türkyılmaz,created,player,green,
+Switzerland,958816713136577625,,Kubilay Türkyılmaz,created,player,dropped,"Kubilay Türkyılmaz: twice in the file, the other record is the one (more changes) - user, 2026-12-19"
 Switzerland,264410236125092954,,Louis Crayton,created,player,green,
 Switzerland,296365001329665638,69002854,Luca Zuffi,real,player,green,not in the squad sheet - club left as FM27 has it
 Switzerland,3865476293593506900,2018635,Marco Pascolo,recreated,player,purple,"recreated as new player 3865476293593506900; from FM26: body type, nationality, birth city, personality, 2 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM18 - redo by hand"
@@ -9906,7 +9906,7 @@ USA,3865476581356315799,979166,Freddy Adu,recreated,player,purple,"recreated as 
 USA,21501559771521934,5006222,Giles Barnes,real,player,blue,"staff in FM27: made a player first, retirements cleared, 24 attribute(s) and positions from FM17; from FM26: height 188 (FM17); body type not copied yet; born 5/8/2001: FM26's date moved by the career's +13; profile from FM19, its empty attributes filled from FM24 - check it"
 USA,1109652472679005297,,Harut Karapetyan,created,player,green,
 USA,3865476551291544720,1700713,Heath Pearce,recreated,player,purple,"recreated as new player 3865476551291544720; from FM26: nationality, birth city, personality, skin tone, 2 language(s); hair colour, hair length and preferred moves not copied yet; profile from FM16 - redo by hand"
-USA,3865476546996577423,14003039,Hernán Bernardello,recreated,player,blue,"recreated as new player 3865476546996577423 (already missing in FM26); from FM17: height 174, nationality, birth city, personality, ethnicity, skin tone; hair colour, hair length and preferred moves not copied yet"
+USA,3865476546996577423,14003039,Hernán Bernardello,recreated,player,dropped,"Hernán Bernardello: kept in two files, Spain's is the one (newest work, then most changes) - user, 2026-12-19"
 USA,1797447418768948229,,Hugo Pérez,created,player,green,
 USA,4032708206835178562,,Janusz Michallik,created,player,green,
 USA,1139327501325352324,,Jean-Pierre Tokoto,created,player,green,
