@@ -31,3 +31,22 @@ def test_a_kept_legend_is_changed_by_his_own_file_alone():
     have = {"lukebakio": 3, "mine": 3, "nobody's": 3, "big": 9}
     drop, more = DL.small_changes(have, here={"mine"}, elsewhere={"lukebakio", "big"})
     assert drop == {"lukebakio"} and more == {"big"}
+
+
+def test_the_user_can_send_a_bigger_one_out_too():
+    """The six legends with 6-10 changes in another file go too, once the user has
+    seen them (Perica, Neymar, Sancho, Dimata, Emery, Dilrosun - user, 2026-12-19)."""
+    have = {"perica": 10, "big": 9, "mine": 12}
+    drop, more = DL.small_changes(have, here={"mine"}, elsewhere={"perica", "big"}, also={"perica"})
+    assert drop == {"perica"} and more == {"big"}
+
+
+def test_a_player_whose_history_one_file_writes_belongs_to_that_file():
+    """Ukra has no status (Part 2 placed him in Portugal), but Portugal writes his history,
+    so Other Nations' one change on him goes (user, 2026-12-19)."""
+    idx = [{"file": "Portugal", "uid": "ukra", "legend": "yes"},
+           {"file": "Other Nations", "uid": "ukra", "legend": ""}]
+    owners = DL.history_owners(idx)
+    assert owners == {"Portugal": {"ukra"}}
+    drop, more = DL.small_changes({"ukra": 1}, here=set(), elsewhere=owners["Portugal"])
+    assert drop == {"ukra"} and not more

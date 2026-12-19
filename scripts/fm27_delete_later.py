@@ -3,7 +3,7 @@ they do not belong to (legends/part2_delete_later.json) go out of those files.
 
     py scripts/fm27_delete_later.py [--dry-run] [Country ...]
     py scripts/fm27_delete_later.py --decisions [--dry-run] [Country ...]
-    py scripts/fm27_delete_later.py --kept-elsewhere [--dry-run] [Country ...]
+    py scripts/fm27_delete_later.py --kept-elsewhere [--dry-run] [--also id,id] [--history] [Country ...]
 
 With --decisions it applies the user's "remove" decisions (legends/<country>_decisions.json)
 to the finished files instead, without rerunning Part 1: the record goes with its creation,
@@ -11,7 +11,11 @@ and its row in legends/fm27_status.csv reads "dropped" with the reason.
 
 With --kept-elsewhere a legend kept in one country's file is changed by that file alone:
 what the others change on him (5 changes or fewer, old squad clean-up such as a
-retirement) goes. More than 5 is listed and left for the user.
+retirement) goes. More than 5 is listed and left for the user; --also takes the ids the user
+has looked at and wants out whatever the count (Perica, Neymar, Sancho - user, 2026-12-19).
+--history also counts as kept the records whose playing history a file writes
+(legends/players_index.csv, "legend" yes) that have no status: current players Part 2 placed,
+such as Ukra, whom Other Nations still touched (user, 2026-12-19).
 
 A record is left alone, and listed, when it is a kept legend in that file or when it
 no longer has the number of changes it had when it was listed. Each file is copied to
@@ -84,14 +88,24 @@ def write_file(country, tree, changes, drop, tag):
     os.replace(path + ".tmp", path)
 
 
-def small_changes(have, here, elsewhere, limit=SMALL):
-    """(ids whose few changes go, ids with more than that) among the legends another
-    file keeps and this one does not."""
+def small_changes(have, here, elsewhere, limit=SMALL, also=()):
+    """(ids whose changes go, ids with more than the limit, left) among the legends another
+    file keeps and this one does not. An id in `also` goes whatever its count."""
     mine = {u for u in have if u in elsewhere and u not in here}
-    return {u for u in mine if have[u] <= limit}, {u for u in mine if have[u] > limit}
+    return ({u for u in mine if have[u] <= limit or u in also},
+            {u for u in mine if have[u] > limit and u not in also})
 
 
-def apply_kept_elsewhere(countries, dry_run, skip=()):
+def history_owners(index_rows):
+    """{file: record ids whose playing history that file writes} from players_index.csv."""
+    out = defaultdict(set)
+    for r in index_rows:
+        if r["legend"] == "yes":
+            out[r["file"]].add(r["uid"])
+    return out
+
+
+def apply_kept_elsewhere(countries, dry_run, skip=(), also=(), history=False):
     kept, names = defaultdict(set), {}
     with open(os.path.join(paths.ROOT, "legends", "fm27_status.csv"), encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
@@ -99,13 +113,23 @@ def apply_kept_elsewhere(countries, dry_run, skip=()):
         if r["status"] != "dropped":
             kept[r["file"]].add(r["uid"])
             names[r["uid"]] = "%s, kept in %s" % (r["name"], r["file"])
+    if history:
+        with open(os.path.join(paths.ROOT, "legends", "players_index.csv"), encoding="utf-8") as fh:
+            idx = list(csv.DictReader(fh))
+        dropped = {(r["file"], r["uid"]) for r in rows if r["status"] == "dropped"}
+        for f, ids in history_owners(idx).items():
+            for u in ids:
+                if (f, u) not in dropped:
+                    kept[f].add(u)
+                    names.setdefault(u, "%s, history written in %s" % (next(
+                        (r["name"] for r in idx if r["uid"] == u and r["file"] == f), u), f))
     total = Counter()
     for country in countries or sorted({r["file"] for r in rows}):
         tree = ET.parse(paths.fm27_file(country))
         changes = tree.getroot().find('list[@id="db_changes"]')
         have = Counter(uid_of(r) for r in changes if uid_of(r))
         elsewhere = set().union(*(v for f, v in kept.items() if f != country))
-        drop, more = small_changes(have, kept[country], elsewhere - set(skip))
+        drop, more = small_changes(have, kept[country], elsewhere - set(skip), also=set(also))
         n = sum(have[u] for u in drop)
         print("%s: %d legends of other files, %d changes out" % (country, len(drop), n), flush=True)
         for u in sorted(more):
@@ -162,11 +186,13 @@ def main():
     ap.add_argument("--decisions", action="store_true", help="apply the \"remove\" decisions instead of the list")
     ap.add_argument("--kept-elsewhere", action="store_true", help="drop small changes on legends another file keeps")
     ap.add_argument("--skip", default=[], type=lambda v: v.split(","), help="record ids to leave alone (--kept-elsewhere)")
+    ap.add_argument("--history", action="store_true", help="also count records whose history a file writes as kept there (--kept-elsewhere)")
+    ap.add_argument("--also", default=[], type=lambda v: v.split(","), help="record ids whose changes go whatever their count (--kept-elsewhere)")
     a = ap.parse_args()
     import writer_lock
     writer_lock.hold('fm27_delete_later')
     if a.kept_elsewhere:
-        return apply_kept_elsewhere(a.countries, a.dry_run, a.skip)
+        return apply_kept_elsewhere(a.countries, a.dry_run, a.skip, a.also, a.history)
     if a.decisions:
         return apply_decisions(a.countries, a.dry_run)
     legends = os.path.join(paths.ROOT, "legends")

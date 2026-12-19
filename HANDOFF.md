@@ -135,6 +135,10 @@ the squad sheets (`fill`), 9 blank Leagues set to the club's country. Still blan
 Pedrinho's country, CA/PA of 8 legends with none in the file (Riquelme, Bonner, Dikan', Sergen, Sukru, Pavlovic, Gogh,
 Ogris' PA), 3 China free agents. Grid 9,500 rows, colour rules to 9500. Builder: `work/batch25/build_all.py`.
 Not done: the Staff tab for every country but Portugal.
+Repeated records, checked 2026-12-19: no legend is kept in two files. The six kept legends with 6-10 changes in
+another file (Perica, Neymar, Sancho, Dimata, Emery, Dilrosun) lost them (`fm27_delete_later.py --kept-elsewhere --also`),
+55 changes on 10 legends in Belgium, England, France and Other Nations. Miroslav Curcic is one man: Portugal's dead real
+record (gone from FM26/27) is out, Serbia's created one kept. Then the records whose history one file writes but that have no status (current players, not legends): their 1-4 small changes in other files went too (`--kept-elsewhere --history`, 43 changes on 34 players, mostly Other Nations; Felipe Lopes' club and Stefan Radu's PA among them). No record now has its history written in two files, or changes in a file that does not own it.
 The Players tab is edited by others too (owner and other writers): on 2026-12-18 it had been sorted by CA and 22
 rows deleted or emptied (9 rows keep only the name). Not ours, left as found; always re-read the tab and match by
 content, never by yesterday's row numbers. `work/players_now_20261217.json` is the copy from before that.
