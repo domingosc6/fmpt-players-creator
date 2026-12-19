@@ -119,6 +119,11 @@ Union Brescia row (the Teams tab calls it "Brescia", a different club from our o
 no rebuilt row carries, 39 names that appear twice, and 26 rows with no League (clubs with no nation and no
 competition rows: Ajax Cape Town (ABC), FC Dnipro, Tecos, Royal Engineers..., and 10 free agents). Daugava Riga got
 "Soviet Union" from its competitions (Anashkin, row 6613). Plan script: `work/teamfix_plan.py`.
+The Netherlands is in the Comparativo (2026-12-19): 260 new rows (6688-6947), read back with 0 differences; no
+existing row was a Netherlands legend. Romario stays in the Netherlands (Brazil's record out, `remove` in its decisions);
+Hofland and Brandts got D C, Jongbloed Netherlands, Vonk South Africa (`fill`), all from the squad sheet; Behich reads
+Melbourne Heart / Australia and Sainsbury's League China (sheet only). The grid is now 7,500 rows and the eight colour
+rules cover rows 2-7500. Staff (Co Adriaanse, Jacques Ruts) not in the Staff tab yet. 25 countries left.
 The Players tab is edited by others too (owner and other writers): on 2026-12-18 it had been sorted by CA and 22
 rows deleted or emptied (9 rows keep only the name). Not ours, left as found; always re-read the tab and match by
 content, never by yesterday's row numbers. `work/players_now_20261217.json` is the copy from before that.

@@ -16,5 +16,23 @@
  },
  "remove": {
   "236524991507091002": "Rafael Ramos: kept in two files, Portugal's is the one (newest work, then most changes) - user, 2026-12-17"
+ },
+ "fill": {
+  "518187804383050": {
+   "why": "Kevin Hofland: position missing in the file, D C from the Paises Baixos squad sheet - approved by the user, 2026-12-19",
+   "position": "Pdce"
+  },
+  "2583461483851173": {
+   "why": "Ernie Brandts: position missing in the file, D C from the Paises Baixos squad sheet - approved by the user, 2026-12-19",
+   "position": "Pdce"
+  },
+  "3865475069527827255": {
+   "why": "Jan Jongbloed: nationality missing in the file, Netherlands from the Paises Baixos squad sheet - approved by the user, 2026-12-19",
+   "nation": 784
+  },
+  "3865475009398285097": {
+   "why": "Hans Vonk: nationality missing in the file, South Africa (RSA) from the Paises Baixos squad sheet - approved by the user, 2026-12-19",
+   "nation": 45
+  }
  }
 }
