@@ -27,7 +27,7 @@ rules that keep two people from overwriting each other.
 
 ## Current status
 
-As of 2026-12-15:
+As of 2026-12-21:
 
 | Stage | Done | Open |
 |---|---|---|
@@ -38,7 +38,7 @@ As of 2026-12-15:
 | Comparativo, Staff tab | Portugal | Spain, Italy and England; the other 29 not started |
 | Part 2, squads at the legendary clubs | every country (Bulgaria, China, Japan, Mexico and USA had nothing to change) | |
 | Changes to delete in other files | done 2026-12-17: 821 players, 1,456 changes out of 27 files (`fm27_delete_later.py`) | six legends with 6 to 10 changes in another file; about 2,900 records no file keeps, changed in several |
-| Players-for-script rows | written to the sheet for every country; the creator ran for about 1,080 players (Portugal and Spain batches, December 8 and 9) | the creator run for the rest |
+| Players-for-script rows | written to the sheet for every country; the creator ran on the 4,067 negative-PA rows and they are merged into the 28 country files (2026-12-21, `fm27_pfs_creator.py`); the sheet's Created column says which rows are in a file | the 210 rows marked No (positive or blank PA), checked by the user |
 
 The details per country, and the open questions, are in [`HANDOFF.md`](HANDOFF.md).
 
@@ -325,12 +325,8 @@ applied to the Google sheets with the Sheets API (`spreadsheets.batchUpdate` /
 `values.update`), or copied in by hand from `plan.txt`. Changes Part 2 finds in
 other countries' files go to `legends/part2_delete_later.json`.
 
-The players-for-script rows are then built by the Legends Creator:
-
-```bash
-py -X utf8 scripts/pfs_to_csv.py work/pfs/players_for_script.xlsx work/pfs
-py -X utf8 creator/create_legends.py work/pfs/Portugal.csv --target-season 2026
-```
+The players-for-script rows are then built by the Legends Creator and merged
+into the country files by `scripts/fm27_pfs_creator.py` (runbook section 10).
 
 ## Legends Creator
 
@@ -737,12 +733,33 @@ py -X utf8 creator/create_legends.py "creator/inputs/<sheet>.csv" --only "Player
 
 Retire a player: a row with `RET` in Team and his database id in Exists.
 
-Players-for-script sheet to creator CSVs (download the sheet as `.xlsx` first):
+The players-for-script rows, into the FM27 country files (`scripts/fm27_pfs_creator.py`,
+rules in its docstring). Download the sheet as `.xlsx` first and split it into one CSV per
+tab; then build one creator CSV per country (negative PA only, Livorno and Salamanca left out,
+rows the Created column marks Yes skipped), run the creator, and merge:
 
 ```powershell
-py -X utf8 scripts/pfs_to_csv.py work/pfs/players_for_script.xlsx work/pfs
-py -X utf8 creator/create_legends.py work/pfs/<Tab>.csv --target-season 2026
+py -X utf8 scripts/pfs_to_csv.py work/pfs2/players_for_script.xlsx work/pfs2
+py -X utf8 scripts/fm27_pfs_creator.py csv
+py -X utf8 scripts/fm27_pfs_creator.py run
+py -X utf8 scripts/fm27_pfs_creator.py merge --all --dry-run
+py -X utf8 scripts/fm27_pfs_creator.py merge --all
 ```
+
+`run` takes country names to run only those (long: run it in the background with
+`FMPT_QUIET=1`). Pull before `run` (it can mint ids) and push `creator/ids.json` after.
+`merge` copies each file to `backup/` first ("before pfs creator <date>"), never replaces a
+career the file already has, and refuses to merge the same output twice. A row two countries
+wrote is left out until `work/pfs_run/owners.json` names its country.
+
+The sheet's Created column ("Yes (<file>)" / "No", column O; I on Livorno and Salamanca):
+
+```powershell
+py -X utf8 scripts/fm27_pfs_creator.py created
+```
+
+writes `work/pfs_run/created.json` (one value per row, per tab) from the files; it is then
+written to the sheet with the Sheets API.
 
 ### 11. Placements for a sheet
 
@@ -763,7 +780,8 @@ py -3.14 -X utf8 comparativo/club_fields.py comparativo/club_fields.json
 3. Check Spain, Italy and England in the FM27 editor.
 4. Done 2026-12-17: the delete-later run (`py -X utf8 scripts/fm27_delete_later.py`,
    `--dry-run` to look first; safe to run again).
-5. The creator on all the Part 2 players-for-script rows (section 10).
+5. Done 2026-12-21: the creator on the negative-PA players-for-script rows, merged into
+   the country files (section 10). Left: the 210 rows the Created column marks No.
 6. The Staff tab of the Comparativo for Spain, Italy and England.
 
 ## Repository layout

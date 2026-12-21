@@ -1,4 +1,4 @@
-# Handoff - FM27 conversion of FMPT Legends (2026-12-17)
+# Handoff - FM27 conversion of FMPT Legends (2026-12-21)
 
 Read this first, then `CLAUDE.md` (§2 for how the user wants the work done, §5g
 to §5j for the FM27 rules) and `README.md` (every command). If you are not
@@ -160,6 +160,27 @@ players-for-script rows. Sheet downloaded 2026-12-19 to `work/pfs2/` (xlsx + one
 Also seen: Fullkrug is on the Alemanha tab twice (same row); 22 rows failed in December (missing source, a
 crash on a None) - expect some again. About 1.5-2 hours in the background with FMPT_QUIET=1.
 The Staff tab later.
+
+**Done 2026-12-20/21: the creator on the players-for-script rows, merged into the files.**
+`scripts/fm27_pfs_creator.py` (`csv`, `run`, `merge`, `created`; rules in its docstring, tests in
+`tests/test_pfs_creator.py`).
+- Run: 4,067 negative-PA players, 28 countries, no errors. Outputs and logs in `work/pfs_run/`
+  (`<Country>.csv`, `run.log`, `owners.json` for rows two countries wrote, `<Country>.merged` stamps
+  that refuse a second merge).
+- Merged into the 28 files, each copied first to `backup/... - before pfs creator 2026-12-21.xml`.
+  Checked against the backups: nothing lost but the planned replacements (Portugal 126, Spain 61:
+  the parked players' old club and retirement changes), every creator change present. One new id
+  minted: Vincent Manuba (FM27 lost his record), ledger pushed.
+- A player whose record already has a playing history in a file is never merged again: six Spain
+  players (Diego Llorente, Mariano, David Costas, Sandro, Jese, Alex Munoz) kept their careers, and
+  their 334 creator changes were left out.
+- The sheet has a new "Created" column ("Yes (<file>)" / "No"): column O on the nation tabs, I on
+  Livorno and Salamanca. Computed by `created` from the files (a recreated player is found under his
+  new id through `creator/ids.json`), written to all 103 tabs and read back, 0 differences.
+  After the merge: 4,071 Yes, 210 No. The No rows are for the user to check: 134 with a positive PA,
+  76 with a blank PA (most of Livorno and Salamanca among them). `csv` skips a row marked Yes.
+- Local copies of the tabs (`work/pfs2/*.csv`) carry the same column.
+- Not checked yet: the merged players in the FM27 editor.
 
 The Staff tab was not redone for Spain, Italy or England.
 
@@ -446,10 +467,9 @@ were rerun after the fix and are all written: do not rerun them.)
    rows of the 29 countries. Ask about each doubt before changing anything.
 2. **The user checks Spain, Italy and England in the FM27 editor.**
 3. **Part 2 is done for every country** (2026-12-15). Do not rerun `plan` or `xml`.
-4. The creator on the Part 2 players-for-script rows. Already run, as separate files never merged into the
-   country files: 409 players on 2026-12-08 (`creator/out/fm27/`) and 670 of Spain's on 2026-12-09
-   (`creator/out/fm27_spain/`). Not run: every row written since (about 3,200), and the rows that failed
-   then. Whether the old outputs still match the sheet and today's creator was not checked. (The delete-later run is done, 2026-12-17:
+4. Done 2026-12-21: the creator on the negative-PA players-for-script rows, merged into the country
+   files (see above; the old `creator/out/fm27*` outputs are superseded). Left: the 210 rows the
+   Created column marks No, which the user checks. (The delete-later run is done, 2026-12-17:
    `fm27_delete_later.py`, 821 players and 1,456 changes out of 27 files, each checked against its copy
    in `backup/`, "before delete-later". `fm27_repair.py` now refuses to rerun on those files: its saved
    copy is from before this.)
