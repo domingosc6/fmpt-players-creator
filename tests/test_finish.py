@@ -42,3 +42,11 @@ def test_shift_record_moves_a_season_ahead_back(tmp_path):
     rows = ci.replay([r for r in rs if FN.prop(r) == "Plhs"])
     assert [(r["year"], r["apps"]) for r in rows] == [(2023, 26), (2024, 29), (2025, 33), (2026, 0)]
     assert tuple(int(x) for x in CE.dtup(rows[0]["join"])) == (1, 7, 2023)
+
+
+def test_finish_never_clears_caps():
+    """A legend keeps his caps, goals and debut dates whatever his age (user,
+    2026-12-21: 709 legends' caps had been set to 0)."""
+    import inspect
+    src = inspect.getsource(FN)
+    assert '"Piap", "Pigl", "Puia", "Puig"' not in src

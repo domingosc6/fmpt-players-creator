@@ -17,9 +17,10 @@ ten Spain players, 2026-12-10). Per kept player:
 3. Names by custom: Second Name = the first surname for a Spanish-speaking nationality,
    the last surname otherwise, for every record whose Second Name holds more than one
    surname (Javi Guerrero, Francisco / Javier Garcia Guerrero). The full name is kept.
-4. Youth players (born 2005 or later, or listed in a squad sheet's youth tab):
-   international caps, goals, youth caps and goals 0, debut and first-goal dates
-   cleared, a positive PA turned into its negative code (Iban Salvador, Diego Llorente).
+4. Young legends (under 21 on 1 July 2026): a positive PA turned into its negative code
+   (Iban Salvador, Diego Llorente). Until 2026-12-21 this took everyone born in 2005 or
+   later or listed in a youth tab, and also cleared international caps, goals and debut
+   dates: the user had both undone (Pele -10, 709 legends' caps).
 0. Records the user found built a season ahead (`legends/<country>_decisions.json`
    "shift": {uid: {"years": -1, "why": ...}}): every date of birth, contract and loan
    date and every playing-history and club-spell year moves by that many years, before
@@ -52,7 +53,6 @@ import progress                      # noqa: E402
 import rebuild_lost_records as rlr   # noqa: E402
 
 SEASON = 2026
-YOUNG_FROM = 2005
 S = 4294967297
 fa.CACHE = os.path.join(ROOT, "creator", "cache", "fm27_achievements.json.gz")
 fa.DB_DIR = fm26_install.db_dir(27)
@@ -439,23 +439,11 @@ def main(argv=None):
         born = tup(last(rs, "Pdob"))
         if born is None and d and fm27.has(d):
             born = fm27.dob(d)
-        youth_tab = (mem.get(u) or {}).get("how") == "youth"
-        if (born and born[2] >= YOUNG_FROM) or youth_tab:
-            caps = fm27.intl_caps(d) if (d and not new_rec and fm27.has(d)) else None
-            vals = {p_: (int(last(rs, p_).get("value")) if last(rs, p_) is not None
-                         and (last(rs, p_).get("value") or "").lstrip("-").isdigit() else None)
-                    for p_ in ("Piap", "Pigl", "Puia", "Puig")}
-            for p_, i in zip(("Piap", "Pigl", "Puia", "Puig"), range(4)):
-                if vals[p_] is None and caps:
-                    vals[p_] = caps[i]
-            dates = [tup(last(rs, p_)) for p_ in ("Pidd", "Pigd")]
-            if any(v for v in vals.values()) or any(dates):
-                for p_, v in vals.items():
-                    tail.append(build.int_op(u, p_, 0, rng, odvl=v or 0))
-                for p_ in ("Pidd", "Pigd"):
-                    tail.append(build.scalar_op(u, p_, ET.Element("null"), rng))
-                youth_done.append((name, vals))
-                count["youth: international data cleared"] += 1
+        # A legend keeps his caps, goals and debut dates whatever his age, and only one
+        # under 21 on 1 July 2026 gets a negative PA (user, 2026-12-21: born 2005 or
+        # later, or listed in a youth tab, had cleared 709 legends' caps and turned
+        # Pele's PA into -10)
+        if F.under_21(born):
             pa = None
             for r in rs:
                 if prop(r) in ("PPAB", "PPAR"):

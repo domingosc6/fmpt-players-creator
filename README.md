@@ -713,6 +713,13 @@ py -X utf8 scripts/part2_compact_youth.py "<Name>"
 py -X utf8 scripts/fm27_part2.py pfs "<Name>"
 ```
 
+If a Part 1 rerun has taken a country's Part 2 XML out of its file (Portugal and Spain,
+2026-12-10), put it back from the written plan, never by re-planning:
+
+```powershell
+py -X utf8 scripts/fm27_part2_reapply.py <Country> <plan.json> [<plan.json> ...] --dry-run
+```
+
 Finish with `written` for each country and for the merged name. The XML and the
 delete-later entries always come from each country's own plan.
 

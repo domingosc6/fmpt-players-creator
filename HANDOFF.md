@@ -182,6 +182,39 @@ The Staff tab later.
 - Local copies of the tabs (`work/pfs2/*.csv`) carry the same column.
 - Not checked yet: the merged players in the FM27 editor.
 
+**Found and fixed 2026-12-21: Portugal's and Spain's Part 2 XML was gone.** The Part 1 reruns of
+2026-12-10 restart from `old/` and took it out (Porto's youth-threshold players were still in the
+squad): 0 of Portugal's 1,152 retirements and 8 of Spain's 904 were in the files. Every other
+country's Part 2 was written after its last rerun and is intact. Put back by
+`scripts/fm27_part2_reapply.py` from the written plans (Portugal `work/part2_plan_written_batch2.json`
++ `work/part2_plan_written_big3.json`, Spain `work/part2/Spain/plan.json`): retirements as Part 2
+wrote them, and for the "drop small changes" players only the changes they had before the creator
+merge, so the creator careers merged that day stay (backups "before part2 reapply 2026-12-21").
+Checked against the backups: nothing removed outside the planned players, all 1,152 and 904
+retirements present, every creator change on the placed players kept.
+
+**Fixed 2026-12-21: legends and the youth rules.** User's rules: only a player under 21 on
+1 July 2026 gets a negative PA (`fm27_fix.under_21`, used by fix and finish), and finish never
+clears caps. `scripts/fm27_legend_youth_undo.py` ran on all 33 files: the rules' negative PA
+removed from 195 legends of 21 or older (4 raised to CA), the caps group (Piap Pigl Puia Puig Pidd
+Pigd) removed from 905 legends, and Maldini's FM20 pass (build 2961) dropped - it was made on
+Rodney Strasser's record (born 30/3/1990, TPS Turku; user identified him), not Maldini's.
+Checked against the backups ("before legend youth undo 2026-12-21"; China and Poland had nothing
+to change): nothing else removed. Legends under 21 by their transported birth date keep the code.
+Still open: Joel Obi's birth date reads 22/5/2011 (fix moved it), so he stays under 21 with -4.
+
+**In progress 2026-12-21: players Part 2 never judged.** Part 2 listed squads from the name index,
+which files a player out on loan under his loan club, so 1,314 FM27 players contracted at a
+legendary club were never judged (Italy 303, England 218, Spain 112...; Lamine Ballo at Inter,
+Romio and Meneguzzo at Vicenza). `Edition.contract_club` reads the contract club (byte 31), and
+`fm27_part2.py missed [<Country>]` runs the same check on them - dry only, to
+`work/part2/<Country>/missed_dry.json` / `missed_plan.json` / `missed_plan.txt`. Done for
+Argentina, Austria and Belgium; stopped there (about 2-3 minutes a country). Next: run it for the
+other countries (in the background, it is about 1.5 hours), show the user the plans, and only
+then write (an xml step reading `missed_plan.json`, then players-for-script rows and the creator
+for the ones sent to youth clubs). Also noticed: the index's club can be the LOAN club for
+players Part 2 did judge (Fausto Vera, judged at River, contract 314) - not looked into.
+
 The Staff tab was not redone for Spain, Italy or England.
 
 ## Last 19 countries, Part 2, written 2026-12-15

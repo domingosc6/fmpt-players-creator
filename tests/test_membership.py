@@ -272,3 +272,11 @@ def test_dob_pos_ff(name):
 def test_dob_pos_ff_needs_a_nation():
     # no plausible nation id 18 bytes on: not a birth block
     assert F.dob_pos_ff(_ff_record(b"", 301, 1995, 0)) == -1
+
+
+@pytest.mark.parametrize("born,young", [((2, 7, 2005), True), ((1, 7, 2005), False), ((30, 6, 2005), False),
+                                        ((22, 5, 2011), True), ((1, 1, 2005), False), (None, False)])
+def test_under_21_is_the_season_start(born, young):
+    """Only a player under 21 on 1 July 2026 gets a negative PA (user, 2026-12-21: the
+    rule had taken everyone born in 2005, legends of 21 included)."""
+    assert F.under_21(born) is young

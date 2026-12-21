@@ -309,3 +309,11 @@ def test_not_that_club_beats_the_exact_name_test():
     assert (M.fold("Fluminense"), M.as_id(319158)) in M.SHEET_CLUB_NOT
     assert pl.spelling([("Fluminense", "Brazil")], 319158, True) == ""
     assert (M.fold("FC Moskva"), M.as_id(477560)) in M.SHEET_CLUB_NOT
+
+
+def test_missed_players_command_exists():
+    """Players out on loan are judged at the club holding their contract (user,
+    2026-12-21: Lamine Ballo, Inter, filed under AlbinoLeffe by the name index)."""
+    import fm27_part2 as P2
+    import fm27_fix as F
+    assert callable(P2.cmd_missed) and callable(F.Edition.contract_club)

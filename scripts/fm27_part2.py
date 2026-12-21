@@ -1322,13 +1322,91 @@ def cmd_parked(a):
             print("  %4d  %s" % (v, k_))
 
 
+def judged_dbids():
+    """Every player some Part 2 plan already judged, any country (dry runs and the
+    parked players, and Portugal's from before this script)."""
+    out = set()
+    files = (glob.glob(os.path.join(ROOT, "work", "part2", "*", "dry.json"))
+             + glob.glob(os.path.join(ROOT, "work", "part2", "*", "parked_dry.json"))
+             + glob.glob(os.path.join(ROOT, "work", "part2_dry*.json")))
+    for f in files:
+        data = load_json(f)
+        if isinstance(data, dict):
+            data = [e for v in data.values() if isinstance(v, list) for e in v]
+        for e in data or []:
+            if isinstance(e, dict) and str(e.get("dbid") or "").isdigit():
+                out.add(int(e["dbid"]))
+    return out
+
+
+def cmd_missed(a):
+    """Players the plans never saw (user, 2026-12-21). The plans listed a club's squad
+    from the name index, which files a player out on loan under the loan club: Lamine
+    Ballo (Inter, at AlbinoLeffe) and Vicenza's Romio and Meneguzzo were never judged.
+    This takes every FM27 player whose CONTRACT is at one of the country's Part 2 clubs
+    (main or B side, `Edition.contract_club`) and no plan judged, and runs the same
+    check on him. Dry only: missed_dry.json, missed_plan.json, missed_plan.txt."""
+    import fm27_fix as F
+    import name_rebuilt_records as nrr
+    seen = judged_dbids()
+    fm27 = F.Edition(27)
+    countries = [a.country] if a.country else sorted(
+        os.path.basename(os.path.dirname(f)) for f in glob.glob(os.path.join(ROOT, "work", "part2", "*", "clubs.json")))
+    for country in countries:
+        clubs = load_json(os.path.join(out_dir(country), "clubs.json")) or {}
+        side = {}                                   # contract club DBID -> (main DBID, label)
+        for cid, v in clubs.items():
+            for tid in v[1]:
+                hit = nrr.search("type_id:=team && id:=%d" % tid, n=1)
+                if hit and str(hit[0].get("fm_id") or "").isdigit():
+                    side[int(hit[0]["fm_id"])] = (int(cid), v[0])
+        found = [(d, side[c]) for d in fm27.db.prows
+                 if fm27.type(d) in (2, 3) and d not in seen and (c := fm27.contract_club(d)) in side]
+        if not found:
+            print("%s: nobody missed" % country)
+            continue
+        p = Planner(country)
+        docs = {}
+        for d, _ in found:
+            hit = nrr.search("type_id:=person && fm_id:=%d" % d, n=1)
+            if hit:
+                docs[d] = hit[0]
+        p.props = p.file_props(set(docs))
+        res = []
+        for k, (d, (cid, label)) in enumerate(found, 1):
+            doc = docs.get(d)
+            progress.say("(%d/%d) %s: %s", k, len(found), country, doc["name"] if doc else d)
+            if not doc:
+                res.append(dict(club=label, name=str(d), dbid=d, case="not in the name index"))
+                continue
+            doc.setdefault("team", {"name": "(none in the index)"})
+            if not doc.get("team"):
+                doc["team"] = {"name": "(none in the index)"}
+            doc["classification_id"] = "player"
+            e = p.check(cid, label, doc)
+            e["index_team"] = doc["team"].get("name") or ""
+            res.append(e)
+        p.build._club_cache_save(p.cache)
+        plan = p.outputs(res)
+        od = out_dir(country)
+        save_json(res, os.path.join(od, "missed_dry.json"))
+        save_json(plan, os.path.join(od, "missed_plan.json"))
+        with open(os.path.join(od, "missed_plan.txt"), "w", encoding="utf-8") as fh:
+            fh.write(report(res, plan, sorted({e["club"] for e in res})))
+        c = Counter(e["case"] for e in res)
+        print("%s: %d missed players -> %s" % (country, len(res), od))
+        for k_, v in c.most_common():
+            print("  %4d  %s" % (v, k_))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name, fn in (("clubs", cmd_clubs), ("plan", cmd_plan), ("xml", cmd_xml), ("youth", cmd_youth),
-                     ("pfs", cmd_pfs), ("written", cmd_written), ("parked", cmd_parked)):
+                     ("pfs", cmd_pfs), ("written", cmd_written), ("parked", cmd_parked),
+                     ("missed", cmd_missed)):
         p = sub.add_parser(name)
-        p.add_argument("country", nargs="?" if name == "parked" else None,
+        p.add_argument("country", nargs="?" if name in ("parked", "missed") else None,
                        help="the file's country, as in 'FMPT Legends - <Country> - target2026.xml'")
         p.set_defaults(fn=fn)
         if name == "plan":

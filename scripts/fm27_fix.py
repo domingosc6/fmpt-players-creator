@@ -47,8 +47,9 @@ Per REAL legend (a created record is its own person and FM27 cannot break it):
   club        Where the file sets none: the Drive squad sheet's (work/<country>_sheet_clubs.json,
               a namesake settled by the club in his own career - Ricardo Velho is
               Farense), else his open club spell; contract dates written after it.
-  PA          A player born in 2005 or later with a fixed PA gets the negative code
-              whose range middle is closest to PA - 5 (Heldon 130 -> -7).
+  PA          A player under 21 on 1 July 2026 with a fixed PA gets the negative code
+              whose range middle is closest to PA - 5 (Heldon 130 -> -7). Born in 2005
+              or later until 2026-12-21, which took legends of 21 (Pele, George Best).
   manual      Flagged, not fixed: a profile whose attributes were last written before
               FM24, and a created career the converter never rebuilt (Acacio).
   positions   Written 20s first: the editor rates a new player 20 at centre back the
@@ -430,6 +431,16 @@ class Edition:
         if d not in self.db.prows:
             return None, None
         return struct.unpack_from("<hh", self.db.people, self.db.prows[d][0] + 11)
+
+    def contract_club(self, d):
+        """The club holding his contract: i32 at byte 31 (FM26 and FM27). A player out
+        on loan is still his parent club's here, while the name index files him under
+        the loan club (Lamine Ballo: Inter here, AlbinoLeffe in the index). Checked
+        2026-12-21 against the club Part 2 judged 10,059 players at: 8,192 the same,
+        most of the rest a B side's id or a loan."""
+        if d not in self.db.prows:
+            return None
+        return struct.unpack_from("<i", self.db.people, self.db.prows[d][0] + 31)[0]
 
     CAPS_ANCHOR = bytes.fromhex("ffffbf00ea07bf00ea070000ffffffff")
 
@@ -874,6 +885,13 @@ NEG_PA = [(-10, 185), (-95, 175), (-9, 165), (-85, 155), (-8, 145), (-75, 135), 
           (-65, 115), (-6, 105), (-55, 95), (-5, 85), (-45, 75), (-4, 65), (-35, 55), (-3, 45),
           (-25, 35), (-2, 25), (-15, 17), (-1, 10)]
 YOUNG_FROM = 2005                    # 21 or younger at the end of 2026
+
+
+def under_21(born):
+    """Under 21 on 1 July 2026, the season's first day: the only legends whose PA is a
+    negative code (user, 2026-12-21: the rule had taken every legend born in 2005 or
+    later, Pele and Ronaldo -10, George Best -95). born = (day, month, year)."""
+    return bool(born) and (born[2], born[1], born[0]) > (2005, 7, 1)
 OLD_PROFILE_BEFORE = 3569            # attributes last written before FM24: redo by hand
 
 
@@ -2350,7 +2368,7 @@ def main(argv=None):
         pa = last_int(wsp, "PPAB")
         has_neg = any(c.rec_prop(r) == "PPAR" for r in wsp) or (pa is not None and pa < 0)
         born = dob_of.get(uid)
-        if role == "player" and pa and pa > 0 and born and born[2] >= YOUNG_FROM and not has_neg:
+        if role == "player" and pa and pa > 0 and under_21(born) and not has_neg:
             code = negative_pa(pa)
             tail.append(build.int_op(int(new_uid), "PPAB", code, rng, odvl=pa))
             obs.append("PA %d -> %d" % (pa, code))
@@ -2413,7 +2431,7 @@ def main(argv=None):
         if ca and pa is not None and 0 < pa < ca:
             pa = ca                     # raised above
         born_ = dob_of.get(uid)
-        if (role == "player" and pa and pa > 0 and born_ and born_[2] >= YOUNG_FROM
+        if (role == "player" and pa and pa > 0 and under_21(born_)
                 and not any(c.rec_prop(r) == "PPAR" for r in ws)):
             pa = negative_pa(pa)        # what the negative-PA rule writes
         if decisions(country).get("set", {}).get(str(uid), {}).get("pa") is not None:
