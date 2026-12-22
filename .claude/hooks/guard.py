@@ -58,6 +58,34 @@ def private_config():
 
 # ---------------------------------------------------------------- PreToolUse
 
+# Commands that only read the files they name. Anything not listed counts as a run,
+# so an unusual way of starting a writer still asks.
+READERS = re.compile(r"(?:(?:do|then|else)\s+|[({!]\s*)*(?:"
+                     r"(?:grep|egrep|fgrep|rg|cat|head|tail|less|more|wc|ls|dir|stat|file|diff|cmp|sed|echo|"
+                     r"Get-Content|gc|Select-String|sls|Get-ChildItem|gci|Get-Item|Test-Path|Write-Output)(?=\s)|"
+                     r"git(?:\s+-C\s+(?:\"[^\"]*\"|\S+))?\s+(?:--no-pager\s+)?"
+                     r"(?:diff|log|show|status|add|blame|grep|ls-files)\b|"
+                     r"(?:py|python3?)(?:\s+-X\s+\S+|\s+-3\S*)*\s+-m\s+(?:py_compile|pytest)\b)", re.I)
+QUOTED = re.compile(r"""\\.|"(?:\\.|[^"\\])*"|'[^']*'""", re.S)
+# the text of a file handed on to something that may execute it
+HANDED_ON = re.compile(r"\bxargs\b|\|\s*(?:py|python3?|sh|bash|iex|Invoke-Expression)(?:\.exe)?"
+                       r"(?:\s+-X\s+\S+)*(?:\s+-)?\s*(?:$|[;&|\n])", re.I)
+
+
+def runs(script, cmd):
+    """True when cmd may run the script, False when it only reads or lists it."""
+    if not script.search(cmd):
+        return False
+    if HANDED_ON.search(cmd):
+        return True
+    # separators inside quotes (grep "a|b") do not end a command
+    masked = QUOTED.sub(lambda m: re.sub(r"[;&|\n]", " ", m.group(0)), cmd)
+    for part in re.split(r"[;&|\n]+", masked):
+        if script.search(part) and (not READERS.match(part.strip()) or re.search(r"[$<>@]\(|`", part)):
+            return True
+    return False
+
+
 HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2\b", re.S)
 
 
@@ -76,10 +104,10 @@ def shell(cmd):
                    "A rerun of plan/xml is Domingos' call - confirm he decided it.")
     if re.search(r"--shift-staff(?!-by-edition)\b", flat):
         pre("ask", "CLAUDE.md: always ask before shifting managers/staff (--shift-staff).")
-    if WRITERS.search(flat) and "--dry-run" not in flat and "--help" not in flat:
+    if runs(WRITERS, cmd) and "--dry-run" not in flat and "--help" not in flat:
         pre("ask", "Rerunning fm27_fix / fm27_purple / fm27_finish on a country can lose Part 2 and hand "
                    "fixes or apply work twice (README Runbook §7). Confirm this run was asked for.")
-    if MINTS.search(flat) and "--dry-run" not in flat and "--no-creator" not in flat:
+    if runs(MINTS, cmd) and "--dry-run" not in flat and "--no-creator" not in flat:
         if git("fetch", "--quiet", timeout=20) is not None:
             behind = git("rev-list", "--count", "HEAD..@{u}")
             if behind and behind != "0":
