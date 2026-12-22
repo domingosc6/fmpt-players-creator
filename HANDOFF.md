@@ -201,7 +201,11 @@ Pigd) removed from 905 legends, and Maldini's FM20 pass (build 2961) dropped - i
 Rodney Strasser's record (born 30/3/1990, TPS Turku; user identified him), not Maldini's.
 Checked against the backups ("before legend youth undo 2026-12-21"; China and Poland had nothing
 to change): nothing else removed. Legends under 21 by their transported birth date keep the code.
-Still open: Joel Obi's birth date reads 22/5/2011 (fix moved it), so he stays under 21 with -4.
+Joel Obi (Italy) gets -75, by name (user, 2026-12-22; `legends/italy_decisions.json` "set"). The -4
+came from his fixed PA of 70. His birth date of 2011 is meant: fix moved an FM17 youth profile +9.
+
+**User, 2026-12-22:** the 210 players-for-script rows with Created = No come after the missed
+players and need the user by hand first. The Comparativo Staff tab waits for a later date.
 
 **In progress 2026-12-21: players Part 2 never judged.** Part 2 listed squads from the name index,
 which files a player out on loan under his loan club, so 1,314 FM27 players contracted at a
