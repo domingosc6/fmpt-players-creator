@@ -13,6 +13,8 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-
 EMAIL_OK = ("users.noreply.github.com", "example.com", "anthropic.com")
 DATA = (".xml", ".fmf", ".dat", ".xlsx", ".pickle", ".pkl", ".bin", ".gz")
 DATA_OK = {"creator/template.xml"}
+PACKED = (".zip", ".7z", ".rar", ".tar", ".tgz")
+ARCHIVE = "archive/fmpt-legends-xml.zip"
 
 
 def git(*args):
@@ -55,6 +57,28 @@ def test_no_fm_data_or_work_files():
            or f == ".claude/settings.local.json"
            or (f.lower().endswith(DATA) and f not in DATA_OK and not f.startswith("tests/fixtures/"))]
     assert not bad, bad
+
+
+def test_the_only_archive_is_the_encrypted_one():
+    """The XML archive (user, 2026-12-23) is the one packed file in the public repo,
+    and nothing in it may be readable without the password."""
+    import xml_archive
+    packed = [f for f in tracked() if f.lower().endswith(PACKED)]
+    assert set(packed) <= {ARCHIVE}, packed
+    for f in packed:
+        assert not xml_archive.problems(os.path.join(ROOT, f))
+
+
+def test_an_unencrypted_archive_is_refused(tmp_path):
+    import zipfile
+    import xml_archive
+    p = tmp_path / "plain.zip"
+    with zipfile.ZipFile(p, "w") as z:
+        z.writestr("FM27/a.xml", "<record/>")
+    assert xml_archive.problems(p) == ["not encrypted: FM27/a.xml"]
+    with zipfile.ZipFile(p, "w"):
+        pass
+    assert xml_archive.problems(p) == ["the zip is empty"]
 
 
 def test_no_hardcoded_install_paths():

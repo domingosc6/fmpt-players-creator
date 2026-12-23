@@ -130,6 +130,9 @@ Copy them into a fresh clone as needed:
 | `placements/xlsx/` | old copies of the squad spreadsheets | Placements |
 | `work/` | shared intermediates: squad sheet exports (`work/squad_sheets/`), Comparativo dumps (`players_now.json`, `staff_now.json`), per-country extracts, Part 2 plans (`work/part2/<Country>/`), purple runs (`work/purple/`) | the FM27 scripts |
 
+The main country files of each edition are also in the repository, in one
+password-protected zip: see `archive/README.md`. `scripts/xml_archive.py` builds it.
+
 The two sibling folders are found next to the repository, wherever it is on the
 disk (`scripts/paths.py`): no script names anybody's folder. If yours are somewhere
 else, set `FM27_FILES_DIR` and `FM26_FILES_DIR`.
@@ -463,7 +466,8 @@ the slow tests skip while the lock is held. `scripts/commit-msg` refuses emojis 
 commit message (`cp scripts/commit-msg .git/hooks/commit-msg`).
 
 `tests/test_repo_hygiene.py` keeps the public repository clean: no spreadsheet or
-Drive ids, no emails but GitHub noreply addresses, no FM data or `work/` files, and a
+Drive ids, no emails but GitHub noreply addresses, no FM data or `work/` files (the
+encrypted zip in `archive/` is the one exception), and a
 `creator/ids.json` that only ever grows. `tests/test_guards.py` covers the guards.
 
 Claude Code sessions in this folder also run `.claude/hooks/guard.py` (wired in
@@ -805,6 +809,7 @@ creator/            Legends Creator
 scripts/            edition converter, FM27 scripts and database readers
   checks/           build validation
   batch/            batch conversion
+archive/            main XML files of each edition, one encrypted zip (tracked)
 legends/            FM27 statuses, players index, per-country decisions (tracked)
 tests/              the test suite (rules, data, slow layers)
 placements/         squad placement research

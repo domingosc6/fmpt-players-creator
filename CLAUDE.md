@@ -188,7 +188,10 @@ never look for a way round it. Hooks live in `.claude/hooks/guard.py` (wired in
   else's machine (session-start hook shows the identity; changing it asks first).
 - On Domingos' machines `gh` runs as `env -u GITHUB_TOKEN gh` (hook).
 - Nothing private in git: no spreadsheet or Drive ids, emails, FM data or `work/`
-  files (`tests/test_repo_hygiene.py`).
+  files (`tests/test_repo_hygiene.py`). One exception (user, 2026-12-23): the main XML
+  files of each edition in `archive/fmpt-legends-xml.zip`, AES encrypted, built by
+  `scripts/xml_archive.py`. The user types the password; never ask for it, store it or
+  put it in a command. The test refuses any other archive and an unencrypted entry.
 - `creator/ids.json` only grows and is never edited by hand; `legends/fm27_status.csv`
   and `legends/players_index.csv` are generated and never edited by hand (permission
   deny rules; the ledger test in `tests/test_repo_hygiene.py`).
