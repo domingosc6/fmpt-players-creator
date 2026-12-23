@@ -89,6 +89,26 @@ def future_move(hist, club, after):
     return any(r["club"] == club and r["join"] and key(r["join"]) > key(after) for r in hist)
 
 
+_FM27 = None
+
+
+def contract_club(dbid):
+    """The club FM27's own database has him contracted to (-1 none), None where it
+    cannot be read or the run is for another edition."""
+    global _FM27
+    if build.fm26_install.EDITION != 27:
+        return None
+    if _FM27 is None:
+        import fm27_fix
+        _FM27 = fm27_fix.Edition(27)
+    return _FM27.contract_club(int(dbid))
+
+
+def at_club(index_club, contract, target):
+    """He is at the target club: the index says so and his contract does not say otherwise."""
+    return index_club == target and contract in (None, target)
+
+
 def shift(d, offset):
     return (d[0], d[1], d[2] + offset) if d else None
 
@@ -207,6 +227,9 @@ def build_fix(row, out_xml):
 
     spells = (spells_from(kept, target_id, prime_season) if kept else
               [{"club": target_id, "join": (1, 7, prime_season), "left": None, "loan": False}])
+    # a youth club FM only knows as "Unknown Club": he is created, but belongs to no
+    # team (user, 2026-12-22: Felix Torres, Jocelin Ta Bi, Prosper Obah)
+    free = target_id == build.UNKNOWN_CLUB
 
     # --- ops, in the order the editor accepts -------------------------------
     ops = []
@@ -217,7 +240,9 @@ def build_fix(row, out_xml):
     # the index says Caracas, the game starts him at La Guaira, so nothing
     # was moved). A move into the target club dated after the summer window
     # has not happened yet: he is not there.
-    already_there = (int((doc.get("team") or {}).get("fm_id") or 0) == target_id
+    # The index also files a player out on loan under the loan club, so in FM27 the
+    # database's contract must agree (2026-12-22: 37 players kept their old club).
+    already_there = (at_club(int((doc.get("team") or {}).get("fm_id") or 0), contract_club(dbid), target_id)
                      and not future_move(hist, target_id, (1, 10, target_season)))
     if is_non_player:
         # moved to the target club BEFORE the type change: the editor applies
@@ -283,10 +308,14 @@ def build_fix(row, out_xml):
 
     shifted_spells = [{"club": s["club"], "join": shift(s["join"], offset),
                        "left": shift(s["left"], offset), "loan": s["loan"]} for s in spells]
+    if free:
+        shifted_spells = free_spells(shifted_spells if kept else [], target_season)
     ops.extend(build.emit_pnph(uid, shifted_spells, rng))
 
     nation_of = build.nation_resolver({r["club"]: r["divi"] for r in kept if r["club"] and r["divi"]})
-    club_days, nation_days, unknown = build.days_at(shifted_spells, (1, 7, target_season), nation_of)
+    club_days, nation_days, unknown = build.days_at(
+        [s for s in shifted_spells if s["club"] != build.UNKNOWN_CLUB] if free else shifted_spells,
+        (1, 7, target_season), nation_of)
     for cl in unknown:
         flags.append("Club %s has no nation in the index: its days count for the club only." % cl)
     days_entries = list(club_days.items()) + list(nation_days.items())
@@ -294,7 +323,8 @@ def build_fix(row, out_xml):
 
     hg_clubs, hg_nations, hg_fell_back = [], [], False
     if dob:
-        hg_rows = [{"club": r["club"], "year": r["year"]} for r in kept]
+        hg_rows = [{"club": r["club"], "year": r["year"]} for r in kept
+                   if not (free and r["club"] == build.UNKNOWN_CLUB)]
         hg_clubs, hg_nations, hg_fell_back = rtc.home_grown(
             # the sheet's nation: the index's "nation" is his current club's
             # country (Emmanuel Boateng, at Hapoel Tel-Aviv, came out Israeli)
@@ -309,9 +339,13 @@ def build_fix(row, out_xml):
     else:
         flags.append("No DOB: homegrown not recomputed, FM26's own grids stand.")
 
-    open_spell = next(s for s in shifted_spells if s["left"] is None)
-    target_join = open_spell["join"]
-    if already_there:
+    target_join = None if free else next(s for s in shifted_spells if s["left"] is None)["join"]
+    if free:
+        flags.append("Youth club is FM's Unknown Club: left without a team, no contract.")
+        ops.append(no_club_op(uid, doc, rng))
+        ops.append(build.scalar_op(uid, "Psnu", ET.Element("null"), rng))
+        written = []
+    elif already_there:
         # FM26 already has him at the target club: his real contract stays
         # (Viseu's current squad, prime = target season), but the day he
         # joined follows the rebuilt career (user, 2026-10-27)
@@ -324,13 +358,14 @@ def build_fix(row, out_xml):
         # his squad number belongs to the club he leaves: cleared (user,
         # 2026-10-13); the Legends files null it the same way
         ops.append(build.scalar_op(uid, "Psnu", ET.Element("null"), rng))
-    written, _ = (written, None) if already_there else c.sync_contract_dates(
+    written, _ = (written, None) if already_there or free else c.sync_contract_dates(
         str(uid), {}, ET.fromstring('<date day="%d" month="%d" year="%d" time="0"/>' % target_join),
         build.BUILD, target_season, seasons=c.Seasons(build._names()),
         club=target_id)
     ops.extend(written)
-    nation_joined = build.nation_join(shifted_spells, target_id, target_join, nation_of)
-    ops.append(build.date_op(uid, "PCNj", nation_joined, rng))
+    nation_joined = None if free else build.nation_join(shifted_spells, target_id, target_join, nation_of)
+    if nation_joined:
+        ops.append(build.date_op(uid, "PCNj", nation_joined, rng))
 
     # achievements from the chosen season on go, like the playing history
     # (user, 2026-10-22: season 2009 with titles in 2005, 2008, 2013 keeps
@@ -392,7 +427,9 @@ def write_report(path, res, row):
     else:
         L.append("- Achievements: none from %s on, left as FM26 has them" % row["prime_season"])
     L.append("- Homegrown clubs %s, nations %s" % (res["hg_clubs"] or "none", res["hg_nations"] or "none"))
-    if res.get("already_there"):
+    if res["target_id"] == build.UNKNOWN_CLUB:
+        L.append("- Club cleared (Pcti): a free agent, no contract dates")
+    elif res.get("already_there"):
         L.append("- Contract: kept - FM26 already has him at club %s; Pcjd %s, PCNj %s"
                  % (res["target_id"], fmt(res["target_join"]), fmt(res["nation_joined"])))
     else:
@@ -518,6 +555,23 @@ def achievement_ops(uid, rows, rng):
 RETIRE_DATE = (30, 6, 2024)
 
 
+def free_spells(spells, target_season):
+    """A free agent's spells: the last one ends with the season before the game starts,
+    none stays open."""
+    return [dict(s, left=s["left"] or (30, 6, target_season)) for s in spells]
+
+
+def no_club_op(uid, doc, rng):
+    """His club cleared: a free agent. The old value is the club the index has him at."""
+    team = int((doc.get("team") or {}).get("fm_id") or 0)
+    odvl = None
+    if team:
+        odvl = ET.Element("record")
+        ET.SubElement(odvl, "unsigned", id="id", value="1868854892")
+        ET.SubElement(odvl, "integer", id="Ttea", value=str(team))
+    return build.scalar_op(uid, "Pcti", ET.Element("null"), rng, odvl)
+
+
 def build_retire(row, out_xml):
     """Team RET in the sheet (user, 2026-10-22): the person FM26 has is left
     without a club and gets one retirement, on 30/6/2024. Nothing else is
@@ -531,10 +585,7 @@ def build_retire(row, out_xml):
     team = int((doc.get("team") or {}).get("fm_id") or 0)
     ops = []
     if team:
-        odvl = ET.Element("record")
-        ET.SubElement(odvl, "unsigned", id="id", value="1868854892")
-        ET.SubElement(odvl, "integer", id="Ttea", value=str(team))
-        ops.append(build.scalar_op(uid, "Pcti", ET.Element("null"), rng, odvl))
+        ops.append(no_club_op(uid, doc, rng))
     ops.extend(build.retirement_ops(uid, rng, RETIRE_DATE))
     build.write_changeset(out_xml, ops)
     # replay: the file parses and holds exactly the ops written

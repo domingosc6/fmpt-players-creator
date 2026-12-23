@@ -85,3 +85,38 @@ def test_a_recreated_player_is_found_under_his_new_id():
     assert P.row_uids({"Exists": "2000171013", "Name": "Vincent Manuba", "Season": "2023"}, by_key) == \
         [2000171013 * P.UNIQ, 3865476611421086878]
     assert P.row_uids({"Exists": "N", "Name": "x", "Season": "1"}, by_key) == []
+
+
+def test_a_loaned_player_has_the_loan_cleared_before_his_new_club():
+    """2026-12-22: the missed players were mostly out on loan; the creator writes no loan change."""
+    cre = [change("7", "Ptyp"), change("7", "Pcti"), change("8", "Pcti")]
+    out, _, _ = P.merge([change("7", "PCAB")], cre, loaned={7})
+    assert [(P.uid(r), P.prop(r)) for r in out] == [
+        ("7", "PLcl"), ("7", "Ptyp"), ("7", "PCAB"), ("7", "Pcti"), ("8", "Pcti")]
+
+
+def test_the_missed_plans_say_whose_rows_they_are(tmp_path):
+    for c in ("Italy", "Missed"):
+        (tmp_path / c).mkdir()
+        (tmp_path / c / "missed_plan.json").write_text(json.dumps(
+            {"pfs": {"x": [["PL", "x", "ITA", 1, 2025, "", "5", ""]]}}))
+    assert P.plan_owners(str(tmp_path)) == {"5": {"Italy"}}
+
+
+def test_an_unknown_club_youth_is_a_free_agent():
+    """User, 2026-12-22: youth club FM's "Unknown Club" (Félix Torres) - created, no team."""
+    import random
+    import fix
+    op = fix.no_club_op(7, {"team": {"fm_id": "319"}}, random.Random(1))
+    assert P.prop(op) == "Pcti" and op.find('null[@id="new_value"]') is not None
+    spells = fix.free_spells([{"club": 1, "join": (1, 7, 2024), "left": (30, 6, 2025)},
+                              {"club": 2, "join": (1, 7, 2025), "left": None}], 2026)
+    assert [s["left"] for s in spells] == [(30, 6, 2025), (30, 6, 2026)]
+
+
+def test_a_loan_club_is_not_his_club():
+    """2026-12-22: the index has Jeremías Ledesma at Rosario Central (95), on loan from River
+    (94): his contract decides, so the move to Rosario Central is written."""
+    import fix
+    assert not fix.at_club(95, 94, 95)
+    assert fix.at_club(95, 95, 95) and fix.at_club(95, None, 95) and not fix.at_club(94, 94, 95)

@@ -83,6 +83,18 @@ def test_valdes_club_is_barcelona():
         "1708", str(1708 * 4294967297))
 
 
+def test_corona_stays_at_almeria():
+    """The file had moved him to the dummy club on 1/7/2026; the user named UD Almeria (2026-12-22),
+    where his 2025/26 season already was: that spell stays open and no dummy club is left."""
+    import clean_import as ci
+    cs = changes("Spain")["3491043908282134"]
+    ids = lambda r: [e.get("value") for e in r.iter() if e.get("id") == "Ttea"]
+    assert ids([r for p, r in cs if p == "Pcti"][-1]) == ["1661"]
+    assert not any("2000005223" in ids(r) for _, r in cs)
+    last = ci.replay([r for p, r in cs if p == "Plhs"])[-1]
+    assert last["year"] == 2025 and last["apps"] == 40
+
+
 @pytest.mark.parametrize("country,uid", [("England", "124559325832840716"), ("Portugal", "236283996597089035"),
                                          ("Spain", "287806544550985351")])
 def test_staff_made_player_type_change_comes_first(country, uid):
@@ -148,3 +160,10 @@ def test_denilson_birth_date_fits_his_career():
     """Betis at 20, as in 1998 (user, 2026-12-17)."""
     dobs = [X.dates(r, "new_value")[0] for p, r in changes("Spain")["1284785429235268940"] if p == "Pdob"]
     assert dobs and set(dobs) == {(24, 8, 2005)}
+
+
+def test_joel_obi_potential_is_the_users():
+    """-75, asked for by name, not the youth rule's -4 (user, 2026-12-22)."""
+    pas = [r.find('*[@id="new_value"]').get("value")
+           for p, r in changes("Italy")["184721282109031175"] if p in ("PPAB", "PPAR")]
+    assert pas and pas[-1] == "-75"

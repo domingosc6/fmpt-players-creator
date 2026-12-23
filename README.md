@@ -693,6 +693,9 @@ py -X utf8 scripts/part2_compact_youth.py <Country>   # one pasteData per block,
 py -X utf8 scripts/fm27_part2.py pfs <Country>
 py -X utf8 scripts/fm27_part2.py written <Country>
 py -X utf8 scripts/fm27_part2.py parked [<Country>]      # the parked players, dry
+py -X utf8 scripts/fm27_part2.py missed [<Country>]      # players contracted at a club but never judged, dry
+py -X utf8 scripts/fm27_part2.py missed-xml [<Country>]  # writes those plans to the files, once each
+py -X utf8 scripts/fm27_part2.py missed-rows             # merges them into work/part2/Missed/missed_plan.json, for youth and pfs
 ```
 
 Part 2 needs Part 1 first (`work/<country>_membership.json`) and the squad

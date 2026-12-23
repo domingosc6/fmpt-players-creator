@@ -153,18 +153,24 @@ NO_NATION = {"Grupo Desportivo de Ribeirão": "Portugal", "B-SAD": "Portugal", "
              "FC Karpaty Lviv": "Ukraine", "Pogoń Zduńska Wola": "Poland",
              "Lyon-Duchère Association Sportive": "France", "AFC Câmpulung - Muscel 2022": "Romania",
              "ACSM Politehnica Iaşi": "Romania", "Abuja F.C. (EXT)": "Nigeria", "Wolviston": "England",
-             "Shenzhen FC": "China PR"}
+             "Shenzhen FC": "China PR",
+             # missed players (user, 2026-12-22)
+             "RC Pays de Grasse": "France", "Ancona Calcio Udine": "Italy", "Jersey Express SC": "United States",
+             "AMS Falala Football Academy": "Nigeria", "FK NFA": "Lithuania", "Academia Chişinău": "Moldova",
+             "FK Senica": "Slovakia"}
+# no club to place him at: the index calls his youth club "Unknown Club" (user, 2026-12-22)
+PLACE_BY_HAND = {86057914: "Félix Torres"}
 _AF = ("Cape Verde", "Côte d'Ivoire", "Mozambique", "Cameroon", "The Gambia", "Nigeria", "Guinea-Bissau", "Equatorial Guinea",
        "Angola", "São Tomé & Príncipe", "Cape Verde Islands", "Senegal", "Ghana", "Mali", "Guinea", "Morocco",
        "Algeria", "Tunisia", "Egypt", "South Africa", "DR Congo", "Congo", "Gabon", "Burkina Faso", "Togo",
-       "Benin", "Zambia", "Zimbabwe", "Kenya", "Sierra Leone", "Liberia", "Niger", "Central African Republic")
+       "Benin", "Zambia", "Zimbabwe", "Kenya", "Sierra Leone", "Liberia", "Niger", "Central African Republic", "Rwanda")
 _SA = ("Colombia", "Peru", "Chile", "Uruguay", "Paraguay", "Ecuador", "Bolivia", "Venezuela")
 _EU = ("Bosnia and Herzegovina", "Slovenia", "Montenegro", "North Macedonia", "Albania", "Kosovo", "Belarus",
        "Lithuania", "Latvia", "Estonia", "Finland", "Iceland", "Republic of Ireland", "The Republic of Ireland", "Northern Ireland", "Wales",
        "Cyprus", "Israel", "Georgia", "Armenia", "Azerbaijan", "Moldova", "Luxembourg", "Malta", "Andorra")
 _AS = ("New Zealand", "Australia", "Korea Republic", "South Korea", "The Republic of Korea", "Kyrgyzstan", "The United Arab Emirates",
-       "United Arab Emirates")
-_NA = ("The Dominican Republic", "Dominican Republic", "Canada", "Costa Rica", "Honduras", "Panama", "Jamaica", "Haiti", "El Salvador", "Guatemala")
+       "United Arab Emirates", "Tajikistan")
+_NA = ("The Dominican Republic", "Dominican Republic", "Canada", "Costa Rica", "Honduras", "Panama", "Jamaica", "Haiti", "El Salvador", "Guatemala", "Trinidad and Tobago")
 CONTINENT = {**{n: "África" for n in _AF}, **{n: "América do Sul" for n in _SA},
              **{n: "Europa" for n in _EU}, **{n: "América do Norte" for n in _NA},
              **{n: "Ásia e Oceânia" for n in _AS}}
@@ -198,7 +204,8 @@ PT_COUNTRY = {"Benin": "Benim", "Bolivia": "Bolívia", "Armenia": "Arménia", "A
               "South Korea": "Coreia do Sul", "Zimbabwe": "Zimbabué",
               "Kazakhstan": "Cazaquistão", "Kenya": "Quénia", "Northern Ireland": "Irlanda do Norte",
               "Honduras": "Honduras", "Jordan": "Jordânia", "Moldova": "Moldávia", "Gabon": "Gabão",
-              "Lithuania": "Lituânia", "Finland": "Finlândia", "Sierra Leone": "Serra Leoa"}
+              "Lithuania": "Lituânia", "Finland": "Finlândia", "Sierra Leone": "Serra Leoa",
+              "Trinidad and Tobago": "Trindade e Tobago", "Rwanda": "Ruanda", "Tajikistan": "Tajiquistão"}
 CODE_EN = {"CRO": "Croatia", "GRE": "Greece", "SVK": "Slovakia", "BUL": "Bulgaria", "MEX": "Mexico", "UZB": "Uzbekistan",
            "GER": "Germany", "ZAM": "Zambia", "CZE": "Czechia", "NED": "Netherlands", "CMR": "Cameroon",
            "GAM": "The Gambia", "NGA": "Nigeria", "GNB": "Guinea-Bissau", "EQG": "Equatorial Guinea", "ANG": "Angola",
@@ -226,7 +233,10 @@ PT_NATION = {"EST": "Estónia", "GUI": "Guiné", "KEN": "Quénia", "CUB": "Cuba"
              # the last 19 countries (2026-12-15)
              "MKD": "Macedónia do Norte", "CRC": "Costa Rica", "TOG": "Togo", "MAD": "Madagáscar", "KOS": "Kosovo",
              "UGA": "Uganda", "HON": "Honduras", "IRN": "Irão", "RWA": "Ruanda", "LTU": "Lituânia", "LVA": "Letónia",
-             "AZE": "Azerbaijão", "MDA": "Moldávia"}
+             "AZE": "Azerbaijão", "MDA": "Moldávia",
+             # missed players (2026-12-22)
+             "TRI": "Trindade e Tobago", "TJK": "Tajiquistão", "LBR": "Libéria", "LBY": "Líbia",
+             "LIE": "Liechtenstein", "SKN": "São Cristóvão e Neves"}
 # youth tabs this project created, as the squad-sheet export may predate them
 NEW_TABS = {"Noruega": "Noruega - Camadas Jovens", "Polónia": "Polónia - Camadas Jovens",
             "Croácia": "Croácia - Camadas Jovens", "Grécia": "Grécia - Camadas Jovens",
@@ -355,6 +365,17 @@ def names_another_club(t, rid, cid, clubs, fam, namer):
     return near
 
 
+_SHARED = {}
+
+
+def shared(key, make):
+    """The big read-only tables, loaded once a process: `missed` builds one Planner per
+    country, and reloading them took most of its two minutes a country."""
+    if key not in _SHARED:
+        _SHARED[key] = make()
+    return _SHARED[key]
+
+
 class Planner:
     def __init__(self, country):
         import fm27_fix as F
@@ -366,15 +387,16 @@ class Planner:
         import fm26_history
         self.F, self.M, self.sheets, self.nrr, self.build = F, M, fm27_sheets, nrr, build
         self.country = country
-        self.fm27 = F.Edition(27)
-        self.fm26 = F.Edition(26)        # date of birth when FM27's record defeats every reader (Irankunda)
+        self.fm27 = shared("fm27", lambda: F.Edition(27))
+        self.contract_here = set()      # `missed`: the clubs whose contract makes him theirs
+        self.fm26 = shared("fm26", lambda: F.Edition(26))        # date of birth when FM27's record defeats every reader (Irankunda)
         self.namer = fm_names.Names()
         self.cache = build._club_cache()
         self.clubs = M.Clubs(self.namer, self.resolve)
         self.fam = lambda a, b: F.club_family(a, b, self.namer)
-        self.hist = fm26_history.History(27)
+        self.hist = shared("hist27", lambda: fm26_history.History(27))
         self.neg = [c for c, _ in F.NEG_PA]
-        self.sheet = fm27_sheets.load()
+        self.sheet = shared("sheets", fm27_sheets.load)
         self.nation_sheet = {v: k for k, v in F.SHEET_NATION.items()}
         self.struct = {}
         self.ours = ours()
@@ -432,12 +454,14 @@ class Planner:
                         return pid
         return c
 
-    def file_props(self, dbids):
+    def file_props(self, dbids, fresh=False):
         """Each small record's changes per file (property names, club refs), cached
         in work/part2/props.json."""
         path = os.path.join(ROOT, "work", "part2", "props.json")
         have = load_json(path, {})
-        need = {d for d in dbids if str(d) not in have}
+        need = {d for d in dbids if fresh or str(d) not in have}
+        for d in need:                   # fresh: what the files hold now, not what was cached
+            have.pop(str(d), None)
         if need:
             import fm_names
             S = fm_names.UID_SCALE
@@ -501,6 +525,14 @@ class Planner:
         else:
             nid = struct.unpack_from("<I", rec, i + self.fm27.lay["nation"])[0]
         self.namer.fetch([("nation", nid)])
+        if not self.namer.entry("nation", nid):         # an FM27 block that does not read (Anai, Robert Renan)
+            for ed in (26, 24):
+                old = shared("Edition%d" % ed, lambda: self.F.Edition(ed)) if ed != 26 else self.fm26
+                blk = old.birth_block(d) if old.has(d) else None
+                if blk and blk["nation"]:
+                    nid = blk["nation"]
+                    self.namer.fetch([("nation", nid)])
+                    break
         en = self.namer.entry("nation", nid) or {}
         codes = [t.upper() for t in en.get("t") or [] if len(t) == 3 and t.isalpha() and t == t.lower()]
         return codes[0] if codes else en.get("n", "")
@@ -710,7 +742,10 @@ class Planner:
             e["case"] = "edited (>5 changes) - skipped"
             return e
         last = max((r["year"] for r in rows), default=None)
-        if any(r["year"] == last and r["onln"] and r["club"] and self.fam(r["club"], cid) for r in rows):
+        # his contract in the FM27 database wins over a loan row in his history (user,
+        # 2026-12-21: read the squads from the database)
+        if fm27.contract_club(d) not in self.contract_here and any(
+                r["year"] == last and r["onln"] and r["club"] and self.fam(r["club"], cid) for r in rows):
             e["case"] = "loaned in - his contracting club's responsibility"
             return e
         props = self.props.get(str(d), {})
@@ -912,13 +947,46 @@ def cmd_plan(a):
 
 
 # -------------------------------------------------------------------- xml ---
+def loan_clear(uid, rng):
+    """No loan club, as the author's own retirements of loaned-out players write it
+    before the club goes (Ttea -1; 44 in the files, 2026-12-22)."""
+    v = ET.Element("record")
+    ET.SubElement(v, "unsigned", id="id", value=str(int.from_bytes(b"nwvl", "big")))
+    ET.SubElement(v, "large", id="Ttea", value="-1")
+    import build
+    return build.scalar_op(uid, "PLcl", v, rng)
+
+
+def cmd_missed_xml(a):
+    """Write the `missed` plans (user, 2026-12-22): cmd_xml on each missed_plan.json, one
+    file after another. A plan is written once: missed_written_<date>.json marks it."""
+    base = os.path.join(ROOT, "work", "part2")
+    countries = [a.country] if a.country else sorted(
+        os.path.basename(os.path.dirname(f)) for f in glob.glob(os.path.join(base, "*", "missed_plan.json")))
+    for country in countries:
+        plan = os.path.join(out_dir(country), "missed_plan.json")
+        if glob.glob(os.path.join(out_dir(country), "missed_written_*.json")):
+            print("%s: already written" % country)
+            continue
+        if not load_json(plan)["xml"] and not load_json(plan)["later"]:
+            print("%s: nothing to write" % country)
+            continue
+        cmd_xml(argparse.Namespace(country=country, plan=plan))
+        shutil.copy2(plan, os.path.join(out_dir(country), "missed_written_%s.json"
+                                        % datetime.datetime.now().strftime("%Y%m%d-%H%M")))
+
+
 def cmd_xml(a):
     """Back the file up, drop the small changes of the placed players, add a
     backdated retirement (no club + one PErt on 30/6/2024) for those removed."""
     import build
+    import fm27_fix as F
     import fm_names
     import name_rebuilt_records as nrr
     S = fm_names.UID_SCALE
+    fm27 = shared("fm27", lambda: F.Edition(27))
+    namer = fm_names.Names()
+    loans = 0
     plan = load_json(a.plan or os.path.join(out_dir(a.country), "plan.json"))
     path = country_xml(a.country)
     backup = os.path.join(files_dir(), "backup", "FMPT Legends - %s - target2026 - before part2 %s.xml"
@@ -949,6 +1017,13 @@ def cmd_xml(a):
         rng = random.Random(uid)
         progress.say("retiring %s (no club, retired 30/6/2024)", (docs.get(d) or {}).get("name") or d)
         team = int(((docs.get(d) or {}).get("team") or {}).get("fm_id") or 0)
+        # his contract decides; the index may only know the club he is on loan at
+        own = fm27.contract_club(d) or 0
+        if own > 0 and team and team != own and not F.club_family(team, own, namer):
+            changes.append(loan_clear(uid, rng))
+            added += 1
+            loans += 1
+        team = own if own > 0 else team
         if team:
             odvl = ET.Element("record")
             ET.SubElement(odvl, "unsigned", id="id", value="1868854892")
@@ -959,8 +1034,8 @@ def cmd_xml(a):
             changes.append(op)
             added += 1
     tree.write(path, encoding="unicode", xml_declaration=False)
-    print("removed %d records (%d players), added %d (%d retirements); backup %s"
-          % (gone, len(drop | retire_uids), added, len(retire), backup))
+    print("%s: removed %d records (%d players), added %d (%d retirements, %d with the loan cleared); backup %s"
+          % (a.country, gone, len(drop | retire_uids), added, len(retire), loans, backup), flush=True)
     # the changes in other files go to the delete-later list
     dl_path = os.path.join(ROOT, "legends", "part2_delete_later.json")
     dl = load_json(dl_path, [])
@@ -1026,7 +1101,8 @@ SPELL = {("Espanha", "Mallorca"): "Real Mallorca", ("Espanha", "Alavés"): "Depo
 ORDEM = {"GR": 1, "DC": 2, "DD": 3, "DE": 4, "Mdef": 5, "MDef": 5, "MC": 6, "MAC": 7, "MO": 7, "ED": 8, "EE": 9, "PL": 10}
 EN_POS = {"GR": "GK", "DC": "CB", "DD": "RB", "DE": "LB", "Mdef": "DM", "MDef": "DM", "MC": "CM", "MAC": "AM",
           "MO": "AM", "ED": "RW", "EE": "LW", "PL": "ST"}
-EN_NAT = {"Portugal": "Portugal", "Espanha": "Spain", "Inglaterra": "England", "Escócia": "Scotland",
+EN_NAT = {"São Cristóvão e Neves": "Saint Kitts and Nevis", "Trindade e Tobago": "Trinidad and Tobago",
+          "Tajiquistão": "Tajikistan", "Líbia": "Libya", "Portugal": "Portugal", "Espanha": "Spain", "Inglaterra": "England", "Escócia": "Scotland",
           "Áustria": "Austria", "Colômbia": "Colombia", "Bélgica": "Belgium", "França": "France", "Brasil": "Brazil",
           "Timor-Leste": "Timor-Leste", "Macau": "Macau", "Nigéria": "Nigeria", "Gana": "Ghana", "Irlanda": "Ireland",
           "País de Gales": "Wales", "Alemanha": "Germany", "Países Baixos": "Netherlands", "Itália": "Italy",
@@ -1259,7 +1335,8 @@ def cmd_pfs(a):
 
 def tag(a):
     """'parked_' for a parked plan, so its outputs never overwrite the squad run's."""
-    return "parked_" if a.plan and os.path.basename(a.plan).startswith("parked") else ""
+    name = os.path.basename(a.plan or "")
+    return next((t for t in ("parked_", "missed_") if name.startswith(t)), "")
 
 
 def cmd_written(a):
@@ -1334,7 +1411,10 @@ def judged_dbids():
         if isinstance(data, dict):
             data = [e for v in data.values() if isinstance(v, list) for e in v]
         for e in data or []:
-            if isinstance(e, dict) and str(e.get("dbid") or "").isdigit():
+            # "loaned in" left him to his contracting club: not judged (user's Vicenza
+            # list, 2026-12-22: Meneguzzo, skipped at Atalanta)
+            if (isinstance(e, dict) and str(e.get("dbid") or "").isdigit()
+                    and not (e.get("case") or "").startswith("loaned in")):
                 out.add(int(e["dbid"]))
     return out
 
@@ -1349,40 +1429,42 @@ def cmd_missed(a):
     import fm27_fix as F
     import name_rebuilt_records as nrr
     seen = judged_dbids()
-    fm27 = F.Edition(27)
+    fm27 = shared("fm27", lambda: F.Edition(27))
     countries = [a.country] if a.country else sorted(
         os.path.basename(os.path.dirname(f)) for f in glob.glob(os.path.join(ROOT, "work", "part2", "*", "clubs.json")))
+    at = defaultdict(list)                          # contract club DBID -> players
+    for d in fm27.db.prows:
+        if d not in seen and fm27.type(d) in (2, 3):
+            at[fm27.contract_club(d)].append(d)
+    jobs = {}
     for country in countries:
-        clubs = load_json(os.path.join(out_dir(country), "clubs.json")) or {}
         side = {}                                   # contract club DBID -> (main DBID, label)
-        for cid, v in clubs.items():
+        for cid, v in (load_json(os.path.join(out_dir(country), "clubs.json")) or {}).items():
             for tid in v[1]:
                 hit = nrr.search("type_id:=team && id:=%d" % tid, n=1)
                 if hit and str(hit[0].get("fm_id") or "").isdigit():
                     side[int(hit[0]["fm_id"])] = (int(cid), v[0])
-        found = [(d, side[c]) for d in fm27.db.prows
-                 if fm27.type(d) in (2, 3) and d not in seen and (c := fm27.contract_club(d)) in side]
-        if not found:
-            print("%s: nobody missed" % country)
-            continue
+        # players an earlier run of this command settled are kept as they are
+        old = {e["dbid"]: e for e in load_json(os.path.join(out_dir(country), "missed_dry.json"), [])
+               if not e["case"].startswith(("loaned in", "not in the name index"))}
+        found = [(d, side[c]) for c in side for d in at.get(c, ()) if d not in old]
+        if found:
+            jobs[country] = (side, old, found)
+        else:
+            print("%s: nobody new" % country)
+    fresh = {d for _s, _o, found in jobs.values() for d, _ in found}
+    for country, (side, old, found) in jobs.items():
         p = Planner(country)
-        docs = {}
-        for d, _ in found:
-            hit = nrr.search("type_id:=person && fm_id:=%d" % d, n=1)
-            if hit:
-                docs[d] = hit[0]
-        p.props = p.file_props(set(docs))
-        res = []
+        p.contract_here = set(side)
+        p.props = p.file_props(fresh, fresh=True) if fresh else p.file_props(set())
+        fresh = set()                               # one read of the 33 files does for all
+        res = list(old.values())
         for k, (d, (cid, label)) in enumerate(found, 1):
-            doc = docs.get(d)
-            progress.say("(%d/%d) %s: %s", k, len(found), country, doc["name"] if doc else d)
-            if not doc:
-                res.append(dict(club=label, name=str(d), dbid=d, case="not in the name index"))
-                continue
-            doc.setdefault("team", {"name": "(none in the index)"})
+            hit = nrr.search("type_id:=person && fm_id:=%d" % d, n=1)
+            doc = hit[0] if hit else index_doc(fm27, d)
+            progress.say("(%d/%d) %s: %s", k, len(found), country, doc["name"])
             if not doc.get("team"):
                 doc["team"] = {"name": "(none in the index)"}
-            doc["classification_id"] = "player"
             e = p.check(cid, label, doc)
             e["index_team"] = doc["team"].get("name") or ""
             res.append(e)
@@ -1394,9 +1476,41 @@ def cmd_missed(a):
         with open(os.path.join(od, "missed_plan.txt"), "w", encoding="utf-8") as fh:
             fh.write(report(res, plan, sorted({e["club"] for e in res})))
         c = Counter(e["case"] for e in res)
-        print("%s: %d missed players -> %s" % (country, len(res), od))
+        print("%s: %d missed players (%d new) -> %s" % (country, len(res), len(found), od), flush=True)
         for k_, v in c.most_common():
             print("  %4d  %s" % (v, k_))
+
+
+def cmd_missed_rows(a):
+    """The sheet rows of every `missed` plan in one, work/part2/Missed/missed_plan.json, for
+    `youth` and `pfs` (country "Missed"): each squad sheet is then written once. Clubs whose
+    country was settled after the plan are placed again."""
+    p, res = None, []
+    settled = set(NO_NATION) | {"Unknown Club"}
+    for f in sorted(glob.glob(os.path.join(ROOT, "work", "part2", "*", "missed_dry.json"))):
+        for e in load_json(f):
+            if not e.get("script_row") or e["dbid"] in PLACE_BY_HAND:
+                continue
+            p = p or Planner("Italy")
+            team = int(e["script_row"][3])
+            if e.get("cj") and (e["script_team"] in settled or not e["cj"][2] or p.team_nation(team) in (
+                    "Trinidad and Tobago", "Rwanda", "Tajikistan")):
+                e["cj"] = p.placement(team)
+            res.append(dict(e, undo=[]))
+    plan = p.outputs(res)
+    plan.update(country="Missed", xml=[], later=[])
+    path = os.path.join(out_dir("Missed"), "missed_plan.json")
+    save_json(plan, path)
+    print("youth rows %d in %d tabs, players-for-script rows %d in %d tabs -> %s" % (
+        sum(map(len, plan["cj"].values())), len(plan["cj"]), sum(map(len, plan["pfs"].values())), len(plan["pfs"]), path))
+
+
+def index_doc(fm27, d):
+    """An index entry for a player the name index does not have, from FM27's names."""
+    n = fm27.names(d) or {}
+    full = n.get("Pfln") or " ".join(x for x in (n.get("Pfna"), n.get("Psna")) if x)
+    name = n.get("Pcna") or full or "(unnamed %d)" % d
+    return {"name": name, "fm_id": str(d), "search_terms": [full] if full else [], "team": None}
 
 
 def main():
@@ -1404,9 +1518,10 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name, fn in (("clubs", cmd_clubs), ("plan", cmd_plan), ("xml", cmd_xml), ("youth", cmd_youth),
                      ("pfs", cmd_pfs), ("written", cmd_written), ("parked", cmd_parked),
-                     ("missed", cmd_missed)):
+                     ("missed", cmd_missed), ("missed-xml", cmd_missed_xml),
+                     ("missed-rows", cmd_missed_rows)):
         p = sub.add_parser(name)
-        p.add_argument("country", nargs="?" if name in ("parked", "missed") else None,
+        p.add_argument("country", nargs="?" if name in ("parked", "missed", "missed-xml", "missed-rows") else None,
                        help="the file's country, as in 'FMPT Legends - <Country> - target2026.xml'")
         p.set_defaults(fn=fn)
         if name == "plan":

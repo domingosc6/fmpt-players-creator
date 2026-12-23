@@ -170,7 +170,8 @@ The Staff tab later.
 - Merged into the 28 files, each copied first to `backup/... - before pfs creator 2026-12-21.xml`.
   Checked against the backups: nothing lost but the planned replacements (Portugal 126, Spain 61:
   the parked players' old club and retirement changes), every creator change present. One new id
-  minted: Vincent Manuba (FM27 lost his record), ledger pushed.
+  minted: Vincent Manuba, ledger pushed. Wrong: FM27 still has him (2000171013, Bayern), so he is there twice,
+  FM27's own record and the created one (3865476611421086878, Germany). Left as is (user, 2026-12-23).
 - A player whose record already has a playing history in a file is never merged again: six Spain
   players (Diego Llorente, Mariano, David Costas, Sandro, Jese, Alex Munoz) kept their careers, and
   their 334 creator changes were left out.
@@ -207,17 +208,49 @@ came from his fixed PA of 70. His birth date of 2011 is meant: fix moved an FM17
 **User, 2026-12-22:** the 210 players-for-script rows with Created = No come after the missed
 players and need the user by hand first. The Comparativo Staff tab waits for a later date.
 
-**In progress 2026-12-21: players Part 2 never judged.** Part 2 listed squads from the name index,
-which files a player out on loan under his loan club, so 1,314 FM27 players contracted at a
-legendary club were never judged (Italy 303, England 218, Spain 112...; Lamine Ballo at Inter,
-Romio and Meneguzzo at Vicenza). `Edition.contract_club` reads the contract club (byte 31), and
-`fm27_part2.py missed [<Country>]` runs the same check on them - dry only, to
-`work/part2/<Country>/missed_dry.json` / `missed_plan.json` / `missed_plan.txt`. Done for
-Argentina, Austria and Belgium; stopped there (about 2-3 minutes a country). Next: run it for the
-other countries (in the background, it is about 1.5 hours), show the user the plans, and only
-then write (an xml step reading `missed_plan.json`, then players-for-script rows and the creator
-for the ones sent to youth clubs). Also noticed: the index's club can be the LOAN club for
-players Part 2 did judge (Fausto Vera, judged at River, contract 314) - not looked into.
+**Players Part 2 never judged: done 2026-12-22 (files, sheets, creator). Next: the user checks the files in the FM27 editor.** Part 2 listed squads from
+the name index, which files a player out on loan under his loan club, and skipped him there as
+"loaned in". `Edition.contract_club` reads the contract club (byte 31) and it decides now.
+`fm27_part2.py missed` judged 1,486 players (1,314 never seen, 172 skipped as loaned in):
+690 retired, 673 to place (661 with a negative PA), 88 already retired, 32 with more than 5 changes left.
+- `fm27_part2.py missed-xml` wrote 26 files ("before part2 2026-12-22" backups; plans marked
+  `missed_written_*`). 612 of the retired had a loan, cleared first (`PLcl` Ttea -1, the shape of the
+  author's own retirements) - new, to be checked in the editor: Ballo, Romio, Meneguzzo.
+  `fm27_delete_later.py` took 115 changes on 62 players out of 11 other files. Checked against
+  the backups: nothing outside the plans. Players index rebuilt.
+- Sheets: `fm27_part2.py missed-rows` merges the plans into `work/part2/Missed/missed_plan.json`;
+  656 youth rows went into 36 squad sheets and 672 rows into 68 players-for-script tabs (four new:
+  Jamaica, Trindade e Tobago, Ruanda, Tajiquistao). Every sheet exported again and compared with its
+  export from before (`work/verify_missed.py`): the planned rows are there and no old row changed.
+  `work/squad_sheets/` holds the exports from after the write. Never send these rows again.
+- Done 2026-12-22: the creator on the 660 rows with a negative PA, merged into 27 files (backups "before pfs
+  creator 2026-12-22"). No id minted. Every loaned-out player gets the loan cleared before his new club.
+- Unknown Club (user, 2026-12-22): a youth whose club is FM's "Unknown Club" (16027118) is created with no
+  team - Felix Torres (Brazil), Jocelin Ta Bi (England), Prosper Obah (Ukraine). Steve Noode stays at
+  Unknown Cameroonian Academy, which is a team.
+- Fixed the same day: the creator trusted the name index, which files a loaned player at the loan club, and
+  wrote no club change for 37 players (22 of them from 21 December); 192 players of 21 December still
+  had FM27's loan. `fix.at_club` now needs the contract to agree. All corrected in 25 files (backups
+  "before loan fix 2026-12-22").
+- Done 2026-12-22 (user: "Apply them"): 82 of the 88 players at the dummy club "Unknown Club (Portugal)". 82
+  rows added at the bottom of their players-for-script tabs (`work/unknown88_proposals.csv`). 41 went to
+  their youth club through the creator (Spain's file, Created = Yes (Spain)); 40 have Team RET: no club and
+  one retirement (36 Spain, 4 Portugal), Created stays No since they have no career in a file, nothing left
+  to do. Nabil Touaizi: FM27 has him at Alverca already, so only the old clear-outs went (Spain, England) and
+  Portugal's edits on him stay; his row also reads No. Old clear-outs on these players in Portugal, England
+  and Other Nations went too. Backups "before dummy club 2026-12-22", script `work/apply82.py`: never run again.
+- Done 2026-12-22 (user: "Add them"): the 41 are in the squad sheets' youth tabs (Espanha 36, Inglaterra 2,
+  Brasil, Austria and Avulsos - America do Sul 1 each), read back and compared with the exports taken before.
+  Requests in `work/part2/Unknown88/youth_sent_20261222`: never send them again.
+- Left at the dummy club: Duarte Valente, Mario Mendonca, Pedro Nunes, David Vilan, Gaizka Garcia (not in FM27).
+- Done 2026-12-22: the legend Miguel Angel Corona (812822, Spain) stays at UD Almeria (user), his 2025/26 club: the
+  dummy spell out, the Almeria spell open again, joined 1/8/2025 (`work/apply_corona.py`, never again). His
+  Comparativo row (1896) says Almeria / Spain too; he is still purple (FM20 profile).
+- No nationality in any database: Artur and Nathan Fernandes (tab Brasil). No birth date: those two
+  and Robert Renan. 
+- For the user: Garre, Tche Tche, Ugbo, Paolo Fernandes, Pukki, Goncalo Barata and Robertone (more than
+  5 changes, not legends); Ajayi Oluwaseyi (Bayern) and 2000595017 (Hoffenheim), above the bar with
+  no youth club. All left as they are.
 
 The Staff tab was not redone for Spain, Italy or England.
 

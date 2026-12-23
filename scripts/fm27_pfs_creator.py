@@ -5,7 +5,8 @@ team), all of them with today's creator; the Livorno and Salamanca tabs are left
 player's changes go into the FM27 file whose Part 2 put him on the sheet, so a country stays
 one file.
 
-Which file: the Part 2 plans (`work/part2/<Country>/plan.json` and `parked_plan.json`, and
+Which file: the Part 2 plans (`work/part2/<Country>/plan.json`, `parked_plan.json` and
+`missed_plan.json`, and
 Portugal's own `work/part2_pfs_by_tab.json` + `work/part2_plan.json`) list the sheet rows
 each country wrote, by FM id (the Exists column). A row two countries wrote is settled in
 `work/pfs_run/owners.json` ({"<dbid>": "<Country>"}, the user's answer); until then it is
@@ -15,7 +16,9 @@ Merging, as fm27_purple does: on a player the file already touches (Portugal's p
 players, cleared in FM26), the file's own changes to the properties the creator owns
 (career, spells, club, contract, retirement, type, honours, home-grown, loans) are removed;
 the creator's type change and retirement clears go first in the file, the rest of its
-changes last. Everything else the file has on him stays. The file is copied to backup/
+changes last. Everything else the file has on him stays. A player FM27 has out on loan gets
+the loan cleared before his new club (2026-12-22: the missed players were mostly out on loan,
+and the creator writes no loan change). The file is copied to backup/
 first ("before pfs creator <date>"), and a stamp in work/pfs_run/ refuses a second merge
 of the same creator output.
 
@@ -50,7 +53,7 @@ import paths  # noqa: E402
 WD = os.path.join(ROOT, "work", "pfs_run")
 OUT = os.path.join(ROOT, "creator", "out", "fm27_pfs")
 LEFT_OUT_TABS = {"Livorno", "Salamanca"}
-MERGED = {"Last 19", "Parked"}          # merged plans: the per-country ones say the same, by file
+MERGED = {"Last 19", "Parked", "Missed"}          # merged plans: the per-country ones say the same, by file
 UNIQ = 4294967297
 CREATOR_OWNS = {"Plhs", "Pnph", "Pdob", "Pcti", "Pcjd", "PCNj", "Pcsd", "Pcex", "Ptyp", "PErt",
                 "Pacl", "PPsT", "Pdcn", "Pird", "Pirc", "Pidd", "Pigd", "Phgc", "Phgn", "PLcl", "PLsd", "PLed"}
@@ -133,7 +136,8 @@ def plan_owners(part2_dir, portugal_tabs=None):
                     own[k].add(country)
 
     for f in sorted(glob.glob(os.path.join(part2_dir, "*", "plan.json")) +
-                    glob.glob(os.path.join(part2_dir, "*", "parked_plan.json"))):
+                    glob.glob(os.path.join(part2_dir, "*", "parked_plan.json")) +
+                    glob.glob(os.path.join(part2_dir, "*", "missed_plan.json"))):
         c = os.path.basename(os.path.dirname(f))
         if c in MERGED:
             continue
@@ -244,10 +248,37 @@ def people_table(r):
     return t is not None and t.get("value") == "1"
 
 
-def merge(file_records, creator_records):
+def database_ids(records):
+    """The FM ids of the database players these changes are on (uid = DBID x 4294967297)."""
+    return {int(uid(r)) // UNIQ for r in records if uid(r) and people_table(r) and int(uid(r)) % UNIQ == 0}
+
+
+def on_loan(dbids):
+    """The FM ids FM27 has out on loan: the name index's club is not the contract club nor
+    a side of it - the test fm27_part2's retirements use."""
+    import fm27_fix as F
+    import fm_names
+    import name_rebuilt_records as nrr
+    fm27, namer, docs = F.Edition(27), fm_names.Names(), nrr.people(sorted(dbids))
+    out = set()
+    for d in dbids:
+        team = int(((docs.get(d) or {}).get("team") or {}).get("fm_id") or 0)
+        own = fm27.contract_club(d) or 0
+        if own > 0 and team and team != own and not F.club_family(team, own, namer):
+            out.add(d)
+    return out
+
+
+def loan_clears(uids):
+    import random
+    from fm27_part2 import loan_clear
+    return [loan_clear(u, random.Random(u)) for u in sorted(uids)]
+
+
+def merge(file_records, creator_records, loaned=()):
     """The file's records with the creator's merged in: returns (records, removed, skipped).
     A player whose playing history the file already writes is created: his creator changes
-    are left out (skipped = those uids)."""
+    are left out (skipped = those uids). loaned: the uids whose loan is cleared, first."""
     has_career = {uid(r) for r in file_records if people_table(r) and prop(r) == "Plhs"}
     skipped = {uid(r) for r in creator_records if uid(r) in has_career}
     creator_records = [r for r in creator_records if uid(r) not in skipped]
@@ -259,7 +290,8 @@ def merge(file_records, creator_records):
                     and not (prop(r) == "Pdob" and (uid(r), "Pdob") not in wrote))]
     first = [r for r in creator_records if prop(r) in FIRST]
     rest = [r for r in creator_records if prop(r) not in FIRST]
-    return first + keep + rest, len(file_records) - len(keep), skipped
+    clears = loan_clears({int(u) for u in done if u and int(u) in loaned})
+    return clears + first + keep + rest, len(file_records) - len(keep), skipped
 
 
 def stamp_of(p):
@@ -286,17 +318,20 @@ def cmd_merge(countries, dry):
         tree = ET.parse(fx)
         lst = tree.getroot().find('list[@id="db_changes"]')
         old = list(lst)
-        new, removed, skipped = merge(old, cre)
+        loaned = {d * UNIQ for d in on_loan(database_ids(cre))}
+        new, removed, skipped = merge(old, cre, loaned)
         cre = [r for r in cre if uid(r) not in skipped]
         players = len({uid(r) for r in cre if uid(r)})
-        print("%s: %d players, %d creator changes in, %d of the file's changes replaced (%d -> %d)%s"
-              % (c, players, len(cre), removed, len(old), len(new),
+        print("%s: %d players, %d creator changes in, %d of the file's changes replaced, %d loans cleared (%d -> %d)%s"
+              % (c, players, len(cre), removed, len(loaned - {int(u) for u in skipped}), len(old), len(new),
                  ", %d already created and skipped" % len(skipped) if skipped else ""))
         if dry:
             continue
         backup = os.path.join(paths.fm27_dir(), "backup",
                               "FMPT Legends - %s - target2026 - before pfs creator %s.xml" % (c, today))
         os.makedirs(os.path.dirname(backup), exist_ok=True)
+        if os.path.exists(backup):              # a second merge the same day keeps its own copy
+            backup = backup[:-4] + datetime.datetime.now().strftime(" %H%M.xml")
         shutil.copy2(fx, backup)
         for r in old:
             lst.remove(r)

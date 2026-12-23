@@ -317,3 +317,30 @@ def test_missed_players_command_exists():
     import fm27_part2 as P2
     import fm27_fix as F
     assert callable(P2.cmd_missed) and callable(F.Edition.contract_club)
+
+
+def test_loaned_in_is_not_judged(tmp_path, monkeypatch):
+    """A player skipped as loaned in still belongs to his contracting club's plan (user's
+    Vicenza list: Meneguzzo, skipped at Atalanta, contract at Vicenza)."""
+    import json
+    import fm27_part2 as P2
+    od = tmp_path / "work" / "part2" / "Italy"
+    od.mkdir(parents=True)
+    (od / "dry.json").write_text(json.dumps([
+        {"dbid": 1, "case": "loaned in - his contracting club's responsibility"},
+        {"dbid": 2, "case": "not a member - retire (youth threshold)"}]), encoding="utf-8")
+    monkeypatch.setattr(P2, "ROOT", str(tmp_path))
+    assert P2.judged_dbids() == {2}
+
+
+def test_loan_clear_is_the_authors_shape():
+    """A loaned-out player's retirement clears the loan as the author's own do (user,
+    2026-12-22): PLcl, a record of code 1853322860 with Ttea -1."""
+    import random
+    import fm27_part2 as P2
+    r = P2.loan_clear(5, random.Random(1))
+    nv = r.find('record[@id="new_value"]')
+    assert r.find("unsigned[@id='property']").get("value") == "1347183468"
+    assert nv.find("unsigned[@id='id']").get("value") == "1853322860"
+    assert nv.find("large[@id='Ttea']").get("value") == "-1"
+    assert r.find("integer[@id='db_random_id']") is not None
