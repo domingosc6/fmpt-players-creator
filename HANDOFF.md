@@ -1,4 +1,4 @@
-# Handoff - FM27 conversion of FMPT Legends (2026-12-21)
+# Handoff - FM27 conversion of FMPT Legends (2026-12-23)
 
 Read this first, then `CLAUDE.md` (§2 for how the user wants the work done, §5g
 to §5j for the FM27 rules) and `README.md` (every command). If you are not
@@ -55,7 +55,29 @@ uniform +1 year, `convert_edition.py --offset 1 --from-season 2025`) into
 | Bulgaria, China, Japan, Mexico, USA | Part 1 run 2026-12-11 | - | nothing to do (empty plans) |
 
 The user checked the probes of 2026-12-15 and 2026-12-17, and the repairs they asked for are in all 33
-country files (next section). None of the 29 has Comparativo rows yet: that is the next step.
+country files (next section). The Comparativo Players rows of all 33 countries are written (2026-12-19);
+the "-" in the table above is from before that.
+
+## Done 2026-12-23: the XML archive
+
+- The main XML files of FM26 and FM27 (33 countries each) are in this repository, in one zip encrypted
+  with AES-256: `archive/fmpt-legends-xml.zip`, 55.2 MB, commit `5370917`. User's choice: this public
+  repository, one zip for all editions, with a password. `archive/README.md` says how to open and update
+  it; `archive/contents.csv` lists every file with its checksum.
+- `scripts/xml_archive.py` builds it, about a minute. 7-Zip asks for the password twice (pack, then check).
+  Only Domingos has the password: never ask for it, store it or put it in a command.
+- The "no FM data in git" rule now has this one exception. `tests/test_repo_hygiene.py` refuses any other
+  zip and any file in this one that is not encrypted.
+- The FM27 files in it are the ones of 22 December, before the user's editor check. If the check changes any,
+  build it again and push when the user asks. Each version adds about 55 MB to the repository for good, so
+  only at milestones.
+- Not in it: FM17, FM18, FM19 and FM24. This computer has only their `.fmf` files. Their XMLs go in
+  `FM <nn> XML Files/` at the root, then the same command. GitHub refuses a file over 100 MB, so two or three
+  more editions may need a second zip.
+- The full check of 22 December, answered to the user: every agreed fix is in all 33 files. Vincent Manuba
+  stays twice in Germany (user: "Leave him").
+- The FM27 editor data folder has an `.fmf` of all 33 countries saved on 23 December, so the user has started
+  on the editor. No result reported yet.
 
 ## Repairs run on all 33 files (2026-12-17)
 
@@ -532,18 +554,17 @@ were rerun after the fix and are all written: do not rerun them.)
 
 ## Next steps, in order
 
-1. **The repairs from the probe** (the probe itself was checked 2026-12-15): the four
-   steps under "Repairs from the probe, ready to run", ending with the Comparativo
-   rows of the 29 countries. Ask about each doubt before changing anything.
-2. **The user checks Spain, Italy and England in the FM27 editor.**
-3. **Part 2 is done for every country** (2026-12-15). Do not rerun `plan` or `xml`.
-4. Done 2026-12-21: the creator on the negative-PA players-for-script rows, merged into the country
-   files (see above; the old `creator/out/fm27*` outputs are superseded). Left: the 210 rows the
-   Created column marks No, which the user checks. (The delete-later run is done, 2026-12-17:
-   `fm27_delete_later.py`, 821 players and 1,456 changes out of 27 files, each checked against its copy
-   in `backup/`, "before delete-later". `fm27_repair.py` now refuses to rerun on those files: its saved
-   copy is from before this.)
-5. The Staff tab of the Comparativo for Spain, Italy and England.
+1. **The user checks the files in the FM27 editor**, Spain first. Spain: Corona (Almeria, joined 1/8/2025),
+   Peio Canales (Athletic Bilbao), Arnau Puigmal (Manchester United), Aaron Romero (retired 30/6/2024, no
+   club). Portugal: Daniel Azevedo (retired). Italy: Ballo, Romio, Meneguzzo (no longer on loan). Brazil:
+   Felix Torres (no team). The 33 XML files must not be saved over from the editor.
+2. Ask about each doubt the check raises before changing anything. Fixes go through `fm27_repair.py` or a
+   step of their own, never a rerun of Part 1 or of Part 2 `plan` / `xml`.
+3. **The user's manual pass on the players-for-script rows with Created = No**: 222 with a positive PA (the 210,
+   and 12 newer). Do not run the creator on them before that.
+4. The user redoes the purple legends by hand, and decides on the players listed "For the user" above.
+5. The archive: build it again if step 1 changes files; add the older editions when their XMLs are here.
+6. Later (user): the Staff tab of the Comparativo for every country but Portugal.
 
 ## Open questions and doubts to raise with the user
 
