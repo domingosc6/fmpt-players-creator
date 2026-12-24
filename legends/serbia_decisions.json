@@ -14,6 +14,14 @@
   "3865476130384749614": "Milko Djurovski: twice in the file, the FM24 record is the one - user, 2026-12-19"
  },
  "fill": {
+  "3865476108909913129": {
+   "why": "Dragan Džajić: club never set in the file, his open spell is at FK Crvena zvezda Beograd (user, 2026-12-24)",
+   "club": 1955
+  },
+  "3865476143269651505": {
+   "why": "Momčilo Vukotić: club never set in the file, his open spell is at FK Partizan Beograd (user, 2026-12-24)",
+   "club": 1952
+  },
   "1732083001468754": {"why": "Damir Čakar: nationality missing in the file, from the Sérvia squad sheet (MNE at Borac Cacak) - approved by the user, 2026-12-19", "nation": 62002127},
   "568688029861176": {"why": "Milan Jovanović: nationality missing in the file, from the Sérvia squad sheet (MNE at Radnicki Nis) - approved by the user, 2026-12-19", "nation": 62002127},
   "266519600000327210": {"why": "Slobodan Marović: nationality missing in the file, from the Sérvia squad sheet (MNE at Red Star Belgrade) - approved by the user, 2026-12-19", "nation": 62002127}

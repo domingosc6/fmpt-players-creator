@@ -159,5 +159,35 @@
       ],
       "now": "1/1/2026"
     }
+  },
+  "fill": {
+    "3865472342223593660": {
+      "why": "first or last name lost at the recreation (user, 2026-12-24)",
+      "first": "Roberto"
+    },
+    "3865472363698430145": {
+      "why": "first or last name lost at the recreation (user, 2026-12-24)",
+      "first": "Andrija"
+    },
+    "3865471861187256396": {
+      "why": "Bruno: club never set in the file, his open spell is at Villarreal (user, 2026-12-24)",
+      "club": 1777
+    },
+    "3865471985741308009": {
+      "why": "Francisco: club never set in the file, his open spell is at Sevilla (user, 2026-12-24)",
+      "club": 1759
+    },
+    "3865472243439345829": {
+      "why": "Pedro Alba: club never set in the file, his open spell is at R. Santander (user, 2026-12-24)",
+      "club": 1728
+    },
+    "3865472294978953393": {
+      "why": "Carlos Cuartero: club never set in the file, his open spell is at Zaragoza (user, 2026-12-24)",
+      "club": 1749
+    },
+    "1184006864902978673": {
+      "why": "Óscar Sonejee: club never set in the file, his open spell is at F.C. Andorra (user, 2026-12-24)",
+      "club": 1709
+    }
   }
 }

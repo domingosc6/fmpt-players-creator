@@ -14,6 +14,10 @@
   "2604544753771641877": "Andrey Starostin: twice in the file, the FM24 record is the one (newer) - user, 2026-12-19"
  },
  "fill": {
+  "3865475138247304007": {
+   "why": "Anton Shunin: club never set in the file, his open spell is at Dinamo Moscow (user, 2026-12-24)",
+   "club": 1520
+  },
   "24671078132983351": {"why": "Mitar Novaković: nationality missing in the file, from the Rússia squad sheet (MNE at Amkar Perm) - approved by the user, 2026-12-19", "nation": 62002127},
   "3865475116772467522": {"why": "Vladislav Ignatjev: nationality missing in the file, from the Rússia squad sheet (RUS at Kuban Krasnodar) - approved by the user, 2026-12-19", "nation": 791}
  }

@@ -1,5 +1,9 @@
 {
  "fill": {
+  "3865476396672722028": {
+   "why": "Artur Jędrzejczyk: club never set in the file, his open spell is at Legia Warszawa (user, 2026-12-24)",
+   "club": 1456
+  },
   "2446878252387171336": {
    "why": "Jerzy Dudek: position missing in the file, from the Polónia squad sheet (GR at Concordia Knurów) - approved by the user, 2026-12-19",
    "position": "Pgoa"
@@ -9,8 +13,9 @@
    "nation": 62002127
   },
   "3865476405262656622": {
-   "why": "Žvirgždauskas: position missing in the file, from the Polónia squad sheet (DC at Polonia Warsaw) - approved by the user, 2026-12-19",
-   "position": "Pdce"
+   "why": "Žvirgždauskas: position missing in the file, from the Polónia squad sheet (DC at Polonia Warsaw) - approved by the user, 2026-12-19; first or last name lost at the recreation (user, 2026-12-24)",
+   "position": "Pdce",
+   "first": "Tomas"
   }
  }
 }

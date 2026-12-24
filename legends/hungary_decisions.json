@@ -1,4 +1,13 @@
 {
+ "remove": {
+  "2965288866667985872": "nameless second copy of József Varga (210677364784004153): same attributes, CA/PA, club, birthday and nine seasons - user, 2026-12-24"
+ },
+ "shift": {
+  "210677364784004153": {
+   "years": 8,
+   "why": "József Varga: career and birth date 8 years behind, his nameless copy had them in the right years - user, 2026-12-24"
+  }
+ },
  "repair_shift": {
   "2838849689513262023": {
    "years": -1,

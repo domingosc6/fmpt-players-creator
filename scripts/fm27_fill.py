@@ -1,7 +1,7 @@
 """Fill what a finished country file leaves out of a legend: the "fill" decisions of
 legends/<country>_decisions.json, written into the FM27 file in place.
 
-    py -X utf8 scripts/fm27_fill.py <Country> [--dry-run]
+    py -X utf8 scripts/fm27_fill.py <Country> [--only UID,UID] [--dry-run]
 
     "fill": {uid: {"why": ..., "position": "Pdce", "nation": 139, "dob": "20/11/1995",
                    "first": "Tomasz", "second": "Zdebel"}}
@@ -9,6 +9,7 @@ legends/<country>_decisions.json, written into the FM27 file in place.
 position is the FourCC of his main position (written as 20), nation FM's own nation id.
 "club" (FM's club id) goes in before his contract dates: setting a club wipes them.
 The earlier changes on a filled property go, so running it twice changes nothing more.
+--only takes those legends alone: a country already filled is not written again.
 The file is copied to backup/ first. Nothing else in it is touched.
 """
 import argparse
@@ -89,10 +90,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("country")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--only", help="record ids, comma separated")
     a = ap.parse_args()
     import writer_lock
     writer_lock.hold('fm27_fill')
     wanted = F.decisions(a.country).get("fill", {})
+    if a.only:
+        only = a.only.split(",")
+        unknown = [u for u in only if u not in wanted]
+        if unknown:
+            raise SystemExit("no fill decision for %s" % ", ".join(unknown))
+        wanted = {u: wanted[u] for u in only}
     path = paths.fm27_file(a.country)
     tree = ET.parse(path)
     lst = tree.getroot().find('list[@id="db_changes"]')

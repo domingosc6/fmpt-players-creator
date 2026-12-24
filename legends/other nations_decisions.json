@@ -149,6 +149,30 @@
   "3865473592059077087": "Yura Movsisyan: kept in Denmark (more work) - user, 2026-12-18"
  },
  "fill": {
+  "4114974869331541303": {
+   "why": "Konstantinos Makridis: club never set in the file, his open spell is at APOEL Nicosia (user, 2026-12-24)",
+   "club": 451
+  },
+  "760316493000506698": {
+   "why": "Jens Kristian Hansen: club never set in the file, his open spell is at Bóltfelagið 1936 (user, 2026-12-24)",
+   "club": 1300342
+  },
+  "2753945032249212266": {
+   "why": "Kevin Sammut: club never set in the file, his open spell is at Sliema Wanderers FC (user, 2026-12-24)",
+   "club": 1247
+  },
+  "3865473952836330035": {
+   "why": "Alon Harazi: club never set in the file, his open spell is at Maccabi Haifa (user, 2026-12-24)",
+   "club": 1093
+  },
+  "3456309160326897051": {
+   "why": "Emmanuel Moh: club never set in the file, his open spell is at Africa Sports d'Abidjan (user, 2026-12-24)",
+   "club": 5341063
+  },
+  "3865474073095414351": {
+   "why": "Ronald Raldes: club never set in the file, his open spell is at Club Deportivo y Cultural Oriente Petrolero (user, 2026-12-24)",
+   "club": 120991
+  },
   "1791705116298354219": {
    "why": "Abel Muteji: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
    "nation": 55
@@ -215,8 +239,10 @@
    "first": "Aidas"
   },
   "3865474120340054618": {
-   "why": "Raul Toro Julio: missing in the file, from the squad sheets - approved by the user, 2026-12-18",
-   "nation": 1652
+   "why": "Raul Toro Julio: missing in the file, from the squad sheets - approved by the user, 2026-12-18; first or last name lost at the recreation (user, 2026-12-24)",
+   "nation": 1652,
+   "first": "Raúl",
+   "second": "Toro"
   },
   "3865473879821885986": {
    "why": "Risto Kallaste: missing in the file, from the squad sheets - approved by the user, 2026-12-18",

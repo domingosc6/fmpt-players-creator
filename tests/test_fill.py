@@ -36,6 +36,19 @@ def test_a_legend_who_is_not_in_the_file_stops_the_run():
         A.fill([change("8", "PCAB", 1)], {"7": {"position": "Pgoa"}})
 
 
+def test_a_recreated_legend_gets_the_names_the_file_leaves_to_fm():
+    """The file changed only the full name (Terry Butcher) or one half (Milan Baros), and
+    FM27 has no record behind it: the editor showed no name at all (user, 2026-12-24)."""
+    lost = A.F.lost_names
+    butcher = {"Pfna": "Terry", "Psna": "Butcher"}
+    assert lost({"Pfln", "PCAB"}, [{}, butcher]) == butcher
+    assert lost({"Psna"}, [{"Pfna": "Milan", "Psna": "Baros"}]) == {"Pfna": "Milan"}
+    assert lost({"Pfln"}, [{}, {}], {"name": "Bobby Charlton"}) == {"Pfna": "Bobby", "Psna": "Charlton"}
+    assert lost({"Pfna", "Psna"}, [butcher]) == {}
+    assert lost({"Pcna"}, [butcher]) == butcher      # Bruno Alves: a common name typed, then cleared
+    assert lost({"Pfln"}, [{}], None) == {}
+
+
 def test_a_club_goes_ahead_of_the_contract_dates():
     """Setting a club wipes the contract dates after it in time (Jean-Claude Osman)."""
     rs = [change("7", "PCAB", 127), build.date_op("7", "Pcjd", (1, 7, 2018), random.Random(1)),

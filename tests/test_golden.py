@@ -167,3 +167,14 @@ def test_joel_obi_potential_is_the_users():
     pas = [r.find('*[@id="new_value"]').get("value")
            for p, r in changes("Italy")["184721282109031175"] if p in ("PPAB", "PPAR")]
     assert pas and pas[-1] == "-75"
+
+
+def test_jozsef_varga_is_one_record_in_the_right_years():
+    """His nameless second copy is gone and his own career runs 2017-2025, not
+    2009-2017, with the birth date moved along (user, 2026-12-24)."""
+    hungary = changes("Hungary")
+    assert "2965288866667985872" not in hungary
+    his = hungary["210677364784004153"]
+    assert [X.dates(r, "new_value")[0] for p, r in his if p == "Pdob"] == [(9, 10, 1997)]
+    years = [int(e.get("value")) for p, r in his if p == "Plhs" for e in r.iter("integer") if e.get("id") == "year"]
+    assert years == list(range(2017, 2026))

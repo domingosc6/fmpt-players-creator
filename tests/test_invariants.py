@@ -28,6 +28,7 @@ def test_fm27_file(path):
     record the file creates has its ADDR before its first change."""
     root = ET.parse(path).getroot()
     created, seen, bad, plhs = set(), set(), [], {}
+    players, names, clubs, spells = set(), {}, set(), {}
     for r in root.find('.//list[@id="db_changes"]'):
         p = r.find('unsigned[@id="property"]')
         prop = X.unfourcc(p.get("value")) if p is not None else None
@@ -37,19 +38,36 @@ def test_fm27_file(path):
         if r.find('integer[@id="db_random_id"]') is None and prop not in EDITOR_NO_RANDOM:
             bad.append("no db_random_id: %s on %s" % (prop, uid))
         if prop == "ADDR":
-            created.add(r.find('record[@id="new_value"]/large[@id="db_unique_id"]').get("value"))
+            made = r.find('record[@id="new_value"]/large[@id="db_unique_id"]').get("value")
+            created.add(made)
+            kind = r.find('record[@id="new_value"]/unsigned[@id="dcty"]')
+            if kind is not None and kind.get("value") == "2":
+                players.add(made)
             continue
         seen.add(uid)
         if prop == "Pwes":
             bad.append("FM24 weight on %s" % uid)
         if prop == "Plhs":
             plhs.setdefault(uid, []).append(r)
+        if prop in ("Pfna", "Psna", "Pcna"):
+            names.setdefault(uid, {})[prop] = (r.find('*[@id="new_value"]').get("value") or "").strip()
+        if prop == "Pcti":
+            clubs.add(uid)
+        if prop == "Pnph":
+            spells.setdefault(uid, []).append(r)
     # a career's FINAL state, replayed as the editor does: a row may pass through a
     # later season on its way to an earlier one (Ingesson's FM17 relabels, +10)
     for uid, ops in plhs.items():
         years = [row["year"] for row in ci.replay(ops) if row["year"] not in CE.SENTINELS]
         if years and max(years) > 2026:
             bad.append("career ends %d on %s" % (max(years), uid))
+    # a player the file creates has no FM record to lend him a name or a club (user,
+    # 2026-12-24: seven nameless legends in England, Bobby Charlton with no club)
+    for uid in players & set(plhs):
+        if not any(names.get(uid, {}).values()):
+            bad.append("no name on %s" % uid)
+        if uid not in clubs and any(s["left"] is None for s in CE.replay_spells(spells.get(uid, []))):
+            bad.append("his spell is open but no club is set on %s" % uid)
     assert not bad, bad[:10]
 
 

@@ -1,5 +1,28 @@
 {
  "remove": {
   "24682111903969344": "Miroslav Ćurčić: the same man as Serbia's created record, which is kept; this real record is gone from FM26 and FM27 - user, 2026-12-19"
+ },
+ "fill": {
+  "3865471556244578309": {
+   "why": "first or last name lost at the recreation (user, 2026-12-24)",
+   "first": "Bruno",
+   "second": "Alves"
+  },
+  "3865471612079153170": {
+   "why": "first or last name lost at the recreation (user, 2026-12-24)",
+   "first": "Vlado"
+  },
+  "3865470791740399443": {
+   "why": "João Cardoso: club never set in the file, his open spell is at Sporting Clube de Braga (user, 2026-12-24)",
+   "club": 1488
+  },
+  "3865470813215235928": {
+   "why": "Manuel Fernandes: club never set in the file, his open spell is at Sporting Clube de Portugal (user, 2026-12-24)",
+   "club": 1489
+  },
+  "2148331669819801976": {
+   "why": "Marco Freitas: club never set in the file, his open spell is at Futebol Clube de Alverca - SAD (user, 2026-12-24)",
+   "club": 2391
+  }
  }
 }

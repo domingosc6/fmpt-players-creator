@@ -3,6 +3,22 @@
   "1290599045427526769": "Michalis Kapsis: twice in the file, the FM24 record is the one (newer) - user, 2026-12-19"
  },
  "fill": {
+  "1986567060878687243": {
+   "why": "Georgios Vlachos: club never set in the file, his open spell is at Panathinaikos AO (user, 2026-12-24)",
+   "club": 983
+  },
+  "3865475516204426143": {
+   "why": "Dimitris Saravakos: club never set in the file, his open spell is at Panathinaikos AO (user, 2026-12-24)",
+   "club": 983
+  },
+  "330245225625320463": {
+   "why": "Mimis Domazos: club never set in the file, his open spell is at Panathinaikos AO (user, 2026-12-24)",
+   "club": 983
+  },
+  "3865475567744033707": {
+   "why": "Tasos Mitropoulos: club never set in the file, his open spell is at Olympiacos SF Piraeus (user, 2026-12-24)",
+   "club": 981
+  },
   "3865475520499393440": {"why": "Antonis Antoniadis: nationality missing in the file, from the Grécia squad sheet (GRE at Panathinaikos) - approved by the user, 2026-12-19", "nation": 772},
   "3865475572039001004": {"why": "Antonis Minou: nationality missing in the file, from the Grécia squad sheet (GRE at AEK) - approved by the user, 2026-12-19", "nation": 772},
   "3865475580628935598": {"why": "Thodoris Zagorakis: nationality missing in the file, from the Grécia squad sheet (GRE at AEK) - approved by the user, 2026-12-19", "nation": 772}

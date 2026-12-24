@@ -1476,6 +1476,20 @@ def shown_name(rs, fallback, db=None):
     return M.rule_name(got, fallback)
 
 
+def lost_names(props, books, doc=None):
+    """{property: name} a legend recreated as a new record must be given: his first and
+    second name come from FM's own record, which he no longer has, and the file often
+    changes the full name alone, or one half (Terry Butcher, Milan Baros - user,
+    2026-12-24). props: what the file writes. books: Edition.names() of each release,
+    newest first; else the name index's own name."""
+    out = {}
+    for got in list(books) + [dict(zip(("Pfna", "Psna"), ((doc or {}).get("name") or "").split(" ", 1)))]:
+        for p in ("Pfna", "Psna"):
+            if p not in props and p not in out and got.get(p):
+                out[p] = got[p]
+    return out
+
+
 def short_club_name(entry):
     """FM's short name for a club, from its name-index entry (n: full name, t: search
     terms): a term whose every word starts a word of the full name ("Estrela Amadora",
@@ -2188,6 +2202,9 @@ def main(argv=None):
                 elif not ({"Pfna", "Psna", "Pcna", "Pfln"} & props):
                     st = RED
                     obs.append("no name anywhere - name him by hand")
+                else:
+                    for p, v in lost_names(props, [ed.names(d) for ed in (fm26, fm24, fm17)], doc).items():
+                        h.append(nrr.string_op(new, p, v, rng))
                 # FM26's record, else FM24's (user, 2026-11-13: Secretario), else
                 # FM17's for the oldest (user, 2026-11-14: Bosingwa, created with no
                 # nationality because no newer release has him)

@@ -1,5 +1,13 @@
 {
  "fill": {
+  "3865476216284095554": {
+   "why": "Markus Rosenberg: club never set in the file, his open spell is at Malmö FF (user, 2026-12-24)",
+   "club": 1816
+  },
+  "3865476224874030148": {
+   "why": "Per Karlsson: club never set in the file, his open spell is at AIK (user, 2026-12-24)",
+   "club": 1780
+  },
   "3865476242053899336": {
    "why": "Daniel Tjernström: nationality missing in the file, from the Suécia squad sheet (SWE at AIK Solna) - approved by the user, 2026-12-19",
    "nation": 797
@@ -9,8 +17,10 @@
    "position": "Pace"
   },
   "3865476246348866633": {
-   "why": "Hans Krister Nordin: nationality missing in the file, from the Suécia squad sheet (SWE at AIK Solna) - approved by the user, 2026-12-19",
-   "nation": 797
+   "why": "Hans Krister Nordin: nationality missing in the file, from the Suécia squad sheet (SWE at AIK Solna) - approved by the user, 2026-12-19; first or last name lost at the recreation (user, 2026-12-24)",
+   "nation": 797,
+   "first": "Krister",
+   "second": "Nordin"
   }
  }
 }
