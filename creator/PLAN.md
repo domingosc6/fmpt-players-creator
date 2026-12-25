@@ -117,6 +117,7 @@ report.
 ```
 creator/
   create_legends.py      CLI: CSV in, changeset + report out
+  full_sheet.py          the full sheet (.xlsx): every profile field, moves, relations (2026-12-25)
   sources/nft.py  bdfutbol.py  carriere.py  wikipedia.py  zerozero.py
   browser.py             Chrome + CDP for zerozero
   model.py               Profile / Season / Spell, merge + flags

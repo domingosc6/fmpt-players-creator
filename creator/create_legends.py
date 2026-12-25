@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""CLI: a CSV of players in, one changeset + report per player out.
+"""CLI: a sheet of players in (CSV, or the full sheet as .xlsx), one changeset + report per player out.
 
 Usage:
     create_legends.py inputs/probe.csv            (writes to out/probe/)
     create_legends.py inputs/probe.csv --out-dir somewhere/else
+    create_legends.py "Players for script - full.xlsx" --target-season 2026
+                                                  (every field of the profile: full_sheet.py)
 """
 import argparse
 import collections
@@ -28,6 +30,7 @@ if _ts and not os.environ.get("FMPT_EDITION"):
     os.environ["FMPT_EDITION"] = str(int(_ts) - 1999)
 
 import build
+import full_sheet
 import progress
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -159,7 +162,7 @@ def sheet_row(raw, target_season):
     Season is the prime season's first year (1995 = 1995/96). Exists Y/Yes
     means FM26 already has him: fixed in place, found by name unless an id is
     given, in an Id column or in Exists itself. Every column whose header holds Website/Link/URL (alternate_website too) is a source."""
-    r = {(k or "").strip().lower(): (v or "").strip() for k, v in raw.items()}
+    r = {(k or "").strip().lower(): (v or "").strip() for k, v in raw.items() if k != "_relations"}
     if "prime_season" in r:                       # probe format
         r.setdefault("nation", "Italy")
         r["urls"] = r.get("urls", "").split()
@@ -168,8 +171,8 @@ def sheet_row(raw, target_season):
         return r
     urls = []
     for k, v in r.items():
-        # Website, alternate_website, Link 2, URL...
-        if re.search(r"website|link|url", k) and v:
+        # Website, alternate_website, Link 2, URL... but not the preferred move "Curls Ball"
+        if re.search(r"website|link|\burls?\b", k.replace("_", " ")) and v:
             urls.extend(v.split())
     exists = r.get("exists", "").lower() in ("y", "yes", "s", "sim", "true")
     # an FM26 id in the Exists cell (4200972) both says he exists and names him
@@ -195,7 +198,9 @@ def sheet_row(raw, target_season):
             # Team RET: retire the person FM26 has (user, 2026-10-22)
             "mode": "retire" if r.get("team", "").upper() == "RET" else
                     "fix" if exists or dbid else "create",
-            "ratings": {k: r.get(k, "") for k in ("ca", "pa", "cr", "hr", "wr")}}
+            "ratings": {k: r.get(k, "") for k in ("ca", "pa", "cr", "hr", "wr")},
+            # everything else the editor holds, when this is the full sheet (None on the simple one)
+            "full": full_sheet.parse(raw)}
 
 
 def target_ids(rows):
@@ -275,12 +280,18 @@ def main():
         import_downloads(a.import_downloads)
     import fix
     done, summary = [], []
-    with open(a.csv_path, newline="", encoding="utf-8-sig") as fh:
-        sample = fh.read(4096)
-        fh.seek(0)
-        dialect = csv.Sniffer().sniff(sample, delimiters=",;\t")
-        rows = [sheet_row(r, a.target_season) for r in csv.DictReader(fh, dialect=dialect)]
-        rows = [r for r in rows if r["name"]]
+    if a.csv_path.lower().endswith((".xlsx", ".xlsm")):
+        raw_rows, relations = full_sheet.read_workbook(a.csv_path)
+        for lost in full_sheet.attach_relations(raw_rows, relations):
+            print("WARNING", lost)
+    else:
+        with open(a.csv_path, newline="", encoding="utf-8-sig") as fh:
+            sample = fh.read(4096)
+            fh.seek(0)
+            dialect = csv.Sniffer().sniff(sample, delimiters=",;\t")
+            raw_rows = list(csv.DictReader(fh, dialect=dialect))
+    rows = [sheet_row(r, a.target_season) for r in raw_rows]
+    rows = [r for r in rows if r["name"]]
     target_ids([r for r in rows if r["mode"] != "retire"])
     # two people with one name (Serginho the goalkeeper and Serginho the
     # winger) need their own files, or the second overwrites the first
@@ -304,6 +315,8 @@ def main():
             continue
         # one player's failure is reported and the batch goes on
         try:
+            if row.get("full") and mode != "retire" and not row["prime_season"].isdigit():
+                raise SystemExit("no Season: the full sheet still needs his prime season (first year) and a Website")
             # an id FM26's history or the site index still names, but whose
             # person is gone: every op would land on "Record not found"
             import fm26_people
@@ -331,6 +344,9 @@ def main():
             summary.append((name, mode, "ERROR", str(e).splitlines()[0][:200], 0))
             print("ERROR", name, e)
             continue
+        if result.get("full_sheet"):
+            with open(out_xml[:-4] + ".md", "a", encoding="utf-8") as fh:
+                fh.write("\n## From the full sheet\n" + "".join("- %s\n" % x for x in result["full_sheet"]))
         problems = result["verify"]["problems"]
         summary.append((name, mode, "FAIL" if problems else "PASS",
                         "; ".join(problems)[:200], len(result["flags"])))

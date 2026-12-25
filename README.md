@@ -369,6 +369,23 @@ Examples are in `creator/inputs/`.
 | `CA, PA, CR, HR, WR` | current/potential ability and current/home/world reputation (0-200; `PA` may be negative); written only when filled. A fix never changes position or nationality |
 | `DOB` | date of birth (`30/10/1975`), used by a fix when no source gives one |
 
+**The full sheet.** The same columns plus the whole profile: names, looks, personality, a rating
+per position, the 54 attributes, one Yes/No column per preferred move, job preferences, and a
+`Relations` tab (favourite and disliked clubs and people, languages). Pass the workbook itself:
+
+```
+py -X utf8 creator/create_legends.py "Players for script - full.xlsx" --target-season 2026
+```
+
+- Season and Website are still needed: the career comes from them. What the sheet holds wins over
+  what the sources give.
+- An empty cell writes nothing. When the player is created, `No` writes nothing either; on a player
+  FM already has, `No` switches the move off.
+- Rate at least one position 20, or the editor makes him a 20 at centre back.
+- `Relations`: `Player` is the name in the Players tab; people need their FM id and a reason, clubs
+  can go by name. Rows are added to the ones FM has, never replacing them.
+- A value off the editor's scale or an unknown column is reported in the player's `.md`, not written.
+
 Supported sources: national-football-teams.com, Wikipedia (any language),
 carrierecalciatori.it, foradejogo.net, zerozero.pt and bdfutbol.com.
 
@@ -382,6 +399,7 @@ bookmarklet to save it, and run with `--import-downloads`.
 | Module | Role |
 |---|---|
 | `create_legends.py` | command-line entry point |
+| `full_sheet.py` | the full sheet: its columns, their codes, reading and writing them |
 | `build.py`, `fix.py`, `model.py` | creating a player, fixing an existing one, the shared row model |
 | `fm26_people.py`, `fm26_world.py`, `fm26_history.py`, `fm26_leagues.py`, `fm26_achievements.py` | database extracts (dates of birth, cities, playing history, league history, achievements), cached in `creator/cache/` |
 | `fm26_install.py` | locates the editor (`db_dir(edition)`) and decompresses its database |

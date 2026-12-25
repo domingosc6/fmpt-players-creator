@@ -380,6 +380,11 @@ def build_fix(row, out_xml):
     if ach_dropped:
         ops.extend(achievement_ops(uid, ach_kept, rng))
 
+    # the full sheet's own fields; what it leaves empty stays as FM has it
+    import full_sheet
+    ops, full_lines = full_sheet.apply(ops, uid, row.get("full"), rng, flags, nation=row.get("nation") or None,
+                                       created=False)
+
     build.write_changeset(out_xml, ops)
     contract = {c.rec_prop(o): c.dtup(o.find("*[@id='new_value']")) for o in written}
     import verify
@@ -394,7 +399,7 @@ def build_fix(row, out_xml):
         "club_days": club_days, "nation_days": nation_days,
         "row_position": (row.get("position") or "").strip().upper(), "height": height,
         "ratings": ratings_written, "ach_dropped": ach_dropped, "ach_kept": ach_kept,
-        "already_there": already_there,
+        "already_there": already_there, "full_sheet": full_lines,
     }
 
 
@@ -463,9 +468,9 @@ def write_report(path, res, row):
                                             fmt(s["join"]), fmt(s["left"]) if s["left"] else "open"))
     flags = list(res["flags"])
     if res["non_player"]:
-        flags.append("Converted from a non-player: position %s and height %s written; attributes "
-                     "stay empty until set by hand." % (res["row_position"] or "-",
-                                                         "%d cm" % res["height"] if res["height"] else "-"))
+        flags.append("Converted from a non-player: position %s and height %s written%s." % (res["row_position"] or "-",
+                                                         "%d cm" % res["height"] if res["height"] else "-",
+                                                         "" if res["full_sheet"] else "; attributes stay empty until set by hand"))
     L += ["", "## Flags"] + (["- " + f for f in flags] or ["- none"])
     open(path, "w", encoding="utf-8").write("\n".join(L) + "\n")
 

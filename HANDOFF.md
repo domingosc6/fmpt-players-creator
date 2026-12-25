@@ -58,6 +58,20 @@ The user checked the probes of 2026-12-15 and 2026-12-17, and the repairs they a
 country files (next section). The Comparativo Players rows of all 33 countries are written (2026-12-19);
 the "-" in the table above is from before that.
 
+## Done 2026-12-25: the full players-for-script sheet
+
+The creator reads a workbook that holds the whole profile (`creator/full_sheet.py`, README
+"The full sheet"). The user checked Fernando Gomes and Américo in the FM27 editor: right. That
+file had no career, as their Season and Website are still empty in the sheet. The career comes
+from the same code as before.
+
+- The workbook is `work/full_profiles/Players for script - full (draft).xlsx`, on the owner's
+  machine only; `build_draft.py` next to it rebuilds it and would overwrite rows typed into it.
+- Its RCA column is an estimate of the editor's Recommended Current Ability (`rca_weights.py`),
+  fitted on the legends and on test players read off the editor. On legends left out of the fit
+  95% of those with several positions are within 5 points, 75% within 2.
+- Open: António Bentes has CA 138 in the Portugal file and 142 in the user's editor.
+
 ## Done 2026-12-23: the XML archive
 
 - The main XML files of FM26 and FM27 (33 countries each) are in this repository, in one zip encrypted

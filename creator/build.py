@@ -1779,6 +1779,10 @@ def build_changeset(row, cache_dir, ids_path, out_xml, out_report):
                                 target_hit["id"], target_join, nation_of)
     ops.append(date_op(uid, "PCNj", nation_joined, rng))
 
+    # the full sheet's own fields, over what the sources gave
+    import full_sheet
+    ops, full_lines = full_sheet.apply(ops, uid, row.get("full"), rng, flags, nation=born_in)
+
     write_changeset(out_xml, ops)
 
     return {
@@ -1791,7 +1795,7 @@ def build_changeset(row, cache_dir, ids_path, out_xml, out_report):
         "hg_clubs": hg_clubs, "hg_nations": hg_nations, "hg_fell_back": hg_fell_back,
         "target_hit": target_hit, "target_join": target_join, "nation_joined": nation_joined, "plhs_rows": plhs_rows,
         "row_divs": row_divs,
-        "shifted_spells": shifted_spells, "ops": ops, "ratings": ratings_written,
+        "shifted_spells": shifted_spells, "ops": ops, "ratings": ratings_written, "full_sheet": full_lines,
     }
 
 
