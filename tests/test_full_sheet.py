@@ -148,3 +148,34 @@ def test_the_workbook(tmp_path):
     assert (row["target_club"], row["prime_season"], row["dob"]) == ("1478", "1983", (22, 11, 1956))
     assert row["full"]["attributes"] == {"PDfn": 18} and len(row["full"]["relations"]) == 1
     assert not row["full"]["problems"] and len(lost) == 1 and "Gomez" in lost[0]
+
+
+def test_the_notes_on_a_row_are_not_unknown_columns():
+    """Country Tab, Created and Profile From say where a row copied from the first sheet came from."""
+    notes = {"Country Tab": "Chile", "Created": "No", "Profile From": "FM27", "XML File": "Brazil"}
+    assert F.parse(dict(SIMPLE, **notes)) is None
+    assert cl.sheet_row(dict(SIMPLE, **notes), 2026)["xml_file"] == "Brazil"
+    assert F.parse(dict(notes, Finishing="18"))["problems"] == []
+
+
+def test_one_xml_per_country(tmp_path):
+    """The XML File column decides, not the tab he came from; nobody ends up in two files."""
+    import xml.etree.ElementTree as ET
+    done = []
+    for i, (name, country) in enumerate([("Pulgar", "Brazil"), ("Gomes", "Portugal"), ("Neto", "brazil "),
+                                         ("Hwang", ""), ("Typo", "Spian")]):
+        p = str(tmp_path / (name + ".xml"))
+        build.write_changeset(p, [build.int_op(100 + i, "Phes", 180, random.Random(i))])
+        done.append((name, country, p))
+
+    def written():
+        return {f.name: sorted(x.get("value") for x in ET.parse(f).getroot().iter("large")
+                               if x.get("id") == "db_unique_id") for f in (tmp_path / "by country").iterdir()}
+
+    known = {"Brazil", "Portugal", "Spain"}
+    groups, left = cl.split_by_file(done, str(tmp_path), "s", known)
+    assert groups == {"Brazil": ["Pulgar", "Neto"], "Portugal": ["Gomes"]} and left == ["Hwang", "Typo"]
+    assert written() == {"FMPT Legends - Brazil - s.xml": ["100", "102"], "FMPT Legends - Portugal - s.xml": ["101"]}
+    done[1] = ("Gomes", "Spain", done[1][2])                       # moved: his old country's file goes
+    cl.split_by_file(done, str(tmp_path), "s", known)
+    assert set(written()) == {"FMPT Legends - Brazil - s.xml", "FMPT Legends - Spain - s.xml"}

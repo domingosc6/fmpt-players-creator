@@ -92,9 +92,10 @@ FIGURES = {"Height": ("Phes", 100, 230), "Preferred Number": ("Ppsq", 1, 99), "W
            "Hair Colour": ("Phcl", HAIR_COLOUR), "Hair Length": ("Phln", HAIR_LENGTH)}
 FIGURES.update({h: (code, 0, 20) for t in (PERSONALITY, JOBS) for h, code in t.items()})
 SECOND_NATIONS, CITY = "Second Nations", "City Of Birth"
-# the simple sheet's columns, and the two the workbook calculates
+# the simple sheet's columns, the two the workbook calculates, and its notes on each row
 SIMPLE = {"position", "name", "nation", "team", "team id", "season", "website", "exists", "alternatewebsite",
-          "ca", "pa", "cr", "hr", "wr", "dob", "id", "rca", "ca - rca"}
+          "ca", "pa", "cr", "hr", "wr", "dob", "id", "rca", "ca - rca",
+          "created", "country tab", "profile from", "xml file"}
 YES, NO = {"yes", "y", "s", "sim", "true", "1", "x"}, {"no", "n", "nao", "não", "false", "0"}
 
 CLUB_REASONS = {"Supporter": 1, "Player": 2, "Manager": 3, "Backroom Staff": 4}

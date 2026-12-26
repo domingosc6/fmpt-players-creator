@@ -384,6 +384,9 @@ py -X utf8 creator/create_legends.py "Players for script - full.xlsx" --target-s
 - Rate at least one position 20, or the editor makes him a 20 at centre back.
 - `Relations`: `Player` is the name in the Players tab; people need their FM id and a reason, clubs
   can go by name. Rows are added to the ones FM has, never replacing them.
+- `XML File`: the country file a player goes into (`Spain`, `Other Nations`...). When the sheet has it, the
+  output is one XML per country in `by country/` instead of one file with everyone; a player
+  whose cell is empty is listed and left out of them.
 - A value off the editor's scale or an unknown column is reported in the player's `.md`, not written.
 
 Supported sources: national-football-teams.com, Wikipedia (any language),

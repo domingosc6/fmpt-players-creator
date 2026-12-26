@@ -70,6 +70,17 @@ from the same code as before.
 - Its RCA column is an estimate of the editor's Recommended Current Ability (`rca_weights.py`),
   fitted on the legends and on test players read off the editor. On legends left out of the fit
   95% of those with several positions are within 5 points, 75% within 2.
+- `work/full_profiles/Players for script - full.xlsx` (made by `fill_pfs.py`) is the one to edit: the 223
+  players-for-script rows with Created = No and a club (the 40 RET rows left out), each with his
+  FM27 profile. 149 have FM27 attributes, 7 an older FM's (yellow cells), 67 none. The user edits
+  them before the creator runs.
+- Its XML File column says which country file each player goes into (145 from the Part 2 plans; the
+  Livorno tab Italy, Salamanca Spain, Argentina Argentina; Nabil Touaizi and Hwang In-Beom are for
+  the user). The creator then writes one XML per country in `by country/`. Merging those into the
+  country files is not built: `fm27_pfs_creator.py merge` knows the simple sheet only.
+- Never save that workbook with openpyxl: it drops the list dropdowns. Use Excel (COM).
+- Windows Defender blocks the 11 cached carrierecalciatori.it pages (Trojan:HTML/Miner.A!AMTB), so
+  11 Livorno creations fail. The user leaves them for now (2026-12-25). Do not work around it.
 - Open: António Bentes has CA 138 in the Portugal file and 142 in the user's editor.
 
 ## Done 2026-12-23: the XML archive

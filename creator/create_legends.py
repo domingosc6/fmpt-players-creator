@@ -10,6 +10,7 @@ Usage:
 import argparse
 import collections
 import csv
+import glob
 import os
 import re
 import sys
@@ -200,7 +201,9 @@ def sheet_row(raw, target_season):
                     "fix" if exists or dbid else "create",
             "ratings": {k: r.get(k, "") for k in ("ca", "pa", "cr", "hr", "wr")},
             # everything else the editor holds, when this is the full sheet (None on the simple one)
-            "full": full_sheet.parse(raw)}
+            "full": full_sheet.parse(raw),
+            # the country file he goes into, on the full sheet
+            "xml_file": r.get("xml file", "")}
 
 
 def target_ids(rows):
@@ -254,6 +257,41 @@ def import_downloads(folder):
             os.remove(os.path.join(folder, f))
     if not newest:
         print("no bookmarklet files in", folder)
+
+
+def write_merged(paths_in, out_xml):
+    """The players' changesets as one importable XML."""
+    import merge_changesets as mc
+    head, _, tail = mc.split(paths_in[0])
+    with open(out_xml, "w", encoding="utf-8") as fh:
+        fh.write(head + "".join(mc.body(p) for p in paths_in) + "\n\t" + tail)
+
+
+def country_files():
+    """The countries that have an FM27 file, or none where the files are not on this machine."""
+    import paths
+    return paths.fm27_countries() if os.path.isdir(paths.fm27_dir()) else []
+
+
+def split_by_file(done, out_dir, base, known=()):
+    """One XML per country from the sheet's XML File column (user, 2026-12-25), in "by country".
+    `done`: (player, his XML File cell, his changeset). Returns ({country: players}, left out).
+    The folder is rebuilt every time, or a player moved to another country would stay in both."""
+    folder = os.path.join(out_dir, "by country")
+    os.makedirs(folder, exist_ok=True)
+    for old in glob.glob(os.path.join(glob.escape(folder), "FMPT Legends - * - *.xml")):
+        os.remove(old)
+    spelling = {k.lower(): k for k in known}
+    groups, left = {}, []
+    for name, country, path in done:
+        country = spelling.get(country.strip().lower(), "" if known else country.strip())
+        if country:
+            groups.setdefault(country, []).append((name, path))
+        else:
+            left.append(name)
+    for country, players in groups.items():
+        write_merged([p for _, p in players], os.path.join(folder, "FMPT Legends - %s - %s.xml" % (country, base)))
+    return {c: [n for n, _ in players] for c, players in groups.items()}, left
 
 
 def main():
@@ -310,7 +348,7 @@ def main():
             if mode == "fix" and not os.path.exists(out_xml) and os.path.exists(alt):
                 out_xml, mode = alt, "create"
             if os.path.exists(out_xml):
-                done.append(out_xml)
+                done.append((name, row["xml_file"], out_xml))
                 summary.append((name, mode, "KEPT", "not rebuilt this run", 0))
             continue
         # one player's failure is reported and the batch goes on
@@ -351,16 +389,28 @@ def main():
         summary.append((name, mode, "FAIL" if problems else "PASS",
                         "; ".join(problems)[:200], len(result["flags"])))
         if not problems:
-            done.append(out_xml)
+            done.append((name, row["xml_file"], out_xml))
         print("wrote", out_xml)
 
     base = os.path.splitext(os.path.basename(a.csv_path))[0]
-    if done:
-        import merge_changesets as mc
-        head, _, tail = mc.split(done[0])
-        merged = os.path.join(a.out_dir, "FMPT Legends - %s - all.xml" % base)
-        open(merged, "w", encoding="utf-8").write(
-            head + "".join(mc.body(p) for p in done) + "\n\t" + tail)
+    merged = os.path.join(a.out_dir, "FMPT Legends - %s - all.xml" % base)
+    files = []
+    if any(row["xml_file"] for row in rows):
+        # no "all" file beside the country ones: importing both would write everyone twice
+        if os.path.exists(merged):
+            os.remove(merged)
+        groups, left = split_by_file(done, a.out_dir, base, country_files())
+        files = ["", "## XML per country", ""] + ["- %s: %d (%s)" % (c, len(g), ", ".join(g))
+                                                  for c, g in sorted(groups.items())]
+        if left:
+            files.append("- In no country file, XML File is empty or not one of the countries: %s" % ", ".join(left))
+        for c, g in sorted(groups.items()):
+            print("%s: %d players" % (c, len(g)))
+        print("country files -> %s" % os.path.join(a.out_dir, "by country"))
+        if left:
+            print("WARNING no country file for: %s" % ", ".join(left))
+    elif done:
+        write_merged([p for _, _, p in done], merged)
         print("merged %d players -> %s" % (len(done), merged))
     lines = ["# Batch %s" % base, "",
              "%d players: %d passed, %d kept from an earlier run, %d failed verification, %d errors. "
@@ -370,6 +420,7 @@ def main():
                                       sum(s[2] == "ERROR" for s in summary)), "",
              "| player | mode | result | flags | detail |", "|---|---|---|---|---|"]
     lines += ["| %s | %s | %s | %d | %s |" % (n, m, r, f, d.replace("|", "/")) for n, m, r, d, f in summary]
+    lines += files
     open(os.path.join(a.out_dir, "FMPT Legends - %s - summary.md" % base), "w",
          encoding="utf-8").write("\n".join(lines) + "\n")
 
